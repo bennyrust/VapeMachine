@@ -1,41 +1,32 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VapeMachine</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>VapeMachine</title>
 <style>
-*{box-sizing:border-box}body{background:#f4f3ed;color:#142e43;font:15px system-ui;margin:3vw auto;padding:0 3%;max-width:1250px}h1{font:normal clamp(36px,6vw,78px) Georgia;margin:10px 0;letter-spacing:-2px}small,b,output,button{font:14px monospace}section,aside,details{background:white;padding:18px;border:1px solid #ccd2d2;border-radius:12px;margin:10px 0}main{display:grid;grid-template-columns:2fr 1fr;gap:15px}@media(max-width:800px){main{display:block}}button,select{padding:9px;border:1px solid #bcc7ca;border-radius:6px;color:inherit;background:white;cursor:pointer;margin:3px 0}button:hover,#run{background:#16374b;color:white}select,input{width:100%;accent-color:#087b71}label{display:block;margin:10px 0}output{float:right}svg{width:100%}path{fill:none;stroke:#057d76;stroke-width:3;stroke-dasharray:7 5}text{fill:#15354b;font:15px monospace}#warnings{color:#994019}a{color:#087b71}p,li{line-height:1.45}summary{cursor:pointer}#stats{display:block;line-height:1.7}
+*{box-sizing:border-box}body{margin:0;color:#222421;background:#fafaf8;font:13px Arial,sans-serif;font-variant-numeric:tabular-nums}main{display:grid;grid-template-columns:1fr 308px;height:100dvh}article{position:relative;overflow:hidden;background:#e6e5e2}canvas{display:block;touch-action:none;cursor:grab}nav,footer{position:absolute;left:18px;right:18px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}nav{top:18px}footer{bottom:18px}button,select{font:inherit;border:1px solid #dddcd7;color:inherit;background:#fafaf8;padding:8px 10px;border-radius:5px;cursor:pointer}button:hover,button.on,#run{color:white;background:#232421;border-color:#232421}aside{padding:22px;overflow:auto;border-left:1px solid #ccc}h1{font-size:22px;letter-spacing:-1px;margin:0}small,summary{font:11px monospace;letter-spacing:.04em;text-transform:uppercase}small{color:#62625e}header,section{display:flex;align-items:center;justify-content:space-between;gap:3px}section{margin:18px 0}label{display:block;margin:15px 0}output{float:right;font:13px monospace}input,select{display:block;margin-top:8px;width:100%;accent-color:#222}input{height:5px;margin-bottom:23px}details,#inventory{border-top:1px solid #dadbd7;padding:13px 0;line-height:1.6}summary{cursor:pointer}a{color:inherit}#warnings{color:#a34500;margin-bottom:10px}#clock{font:12px monospace;margin-left:auto}#hint{margin-left:auto;font-size:11px}#pin{position:absolute;bottom:65px;left:18px;background:#fff;padding:7px;pointer-events:none;border-radius:3px}#pin:empty{display:none}#inventory div{display:flex;justify-content:space-between}b{font:13px monospace}svg{width:100%}svg text{font:25px monospace}#stats,#compare{font:11px monospace}#key{position:absolute;top:65px;left:20px;font:11px monospace;pointer-events:none}i{display:inline-block;width:8px;height:8px;background:#ce6709;border-radius:100%;margin:0 4px}i+i{background:#247997}@media(max-width:760px){main{display:block;height:auto}article{height:60dvh}aside{padding:16px}nav,footer{left:9px;right:9px}#hint{display:none}button{padding:8px;font-size:12px}#key{left:12px;top:95px}}
 </style>
-<small>BEN MICHALSKY &nbsp; / &nbsp; SPECULATIVE SYSTEM &nbsp; • &nbsp; 2025 → PROTOTYPE STUDY</small>
-<h1>VapeMachine</h1><i>When They Upload Us to The Cloud, Will Robots Vape For Us?</i>
-<p>What keeps consumption going when the consumer is gone? Follow a finite charge of fictional, nicotine-free fluid. The photographed assemblage did not operate.</p>
-<button id=run>▶ Run</button> <button id=pause>Ⅱ Pause</button> <button id=reset>Reset state</button> <button id=advance>+60 s</button> &nbsp; <b id=clock></b>
-<main><div><section><small>01 &nbsp; PROPOSED CIRCUIT &nbsp; / &nbsp; inventories in g · flows in g/min</small>
-<svg viewBox="0 0 650 303" id=diagram></svg>
-<b id=stats></b><p id=warnings></p></section>
-<section><small>02 &nbsp; RESERVOIR / g &nbsp; · &nbsp; <span style="color:#007e75">● Current</span> &nbsp; <span style="color:#b85821">┄ Fixed baseline</span></small>
-<svg viewBox="0 0 640 180" id=plot></svg><b id=compare></b></section></div>
-<aside><small>03 &nbsp; TRIALS / RESTART AT ZERO</small><p><button id=base>Baseline</button> <button id=weak>Low cooling</button> <button id=openloop>No return</button></p>
-<small>LIVE CONTROLS / KEEP STATE</small><div id=controls></div><small>Generic values and all conversion factors are assumptions. Named parts supply ceilings only. Media, pressure and system compatibility unverified.</small></aside></main>
-<details><summary>Model, limits & uncertainty</summary>
-<p>Each tick is one second. Starting charge 100 g. Assume 1 g/mL and a fictional effective phase energy of 1000 J/g. Heater and cooling ratings are scaled by the adjustable coupling fraction. Vaporization takes the least of requested mass, available A and coupled heat divided by phase energy. Gas transport caps condensation at pump L/min × assumed 3 g/L loading. Condensation also requires airborne stock, cooling energy and free collector space. Residual airborne mass loses the selected fraction per minute to inaccessible deposits. D drains to E at up to 3 g/min. E returns liquid to A at its selected limit. All transfers are sequential, with no transit delay.</p>
-<p>Mass check sums A, airborne, D, E and deposits against 100 g. Energy check counts only effective phase energy used, subtracting recovered heat, airborne energy and energy carried to deposits. No sensible heat, pressure, electrical consumption, degradation, exposure or fluid chemistry. E is unbounded. No build guidance or guarantee of sustained operation. Try coupling 2–10% to see how assumed transfer changes the bottleneck. Baseline always starts at defaults. Reset retains controls. Live edits affect future seconds only.</p></details>
-<details><summary>Source index · drawing, photographs & parts</summary><p>The proposed prototype imagines automated consumption after human consciousness has been uploaded. The model excludes nicotine and does not use measured performance data.</p>
-<p><a href="https://michalsky.myportfolio.com/will-the-robots-vape-for-us">Adobe Portfolio</a> · Installation photographs show a pole, boom, clamps, plinth, transparent vessels, tubing and amber liquid. Supports position the assembly and have no modeled dynamics. Identity of contents and any hidden connections remain unknown.</p>
-<p><a href="https://bennyrust.github.io/BETA/pieces/vape%20machine/vapediagram_wallversion%20copy.pdf">BETA wall sheet</a> · “I’m Worried About Getting Lung Cancer” with an editing note. Its A–E legend identifies enema bag 1, vape, air pump, dropping funnel and enema bag 2. Traces appear to link A–B–C–D and go down from D toward the plinth. E’s placement and internal plumbing remain ambiguous. No explicit E–A line, dedicated cooler or flow arrows. AI first revision sheet 6 and second revision preview show similar outlines without the complete textual key. DXFs use different geometry structures, no verified functional changes. The June 2025 wall diagram matches the linked copy.</p>
-<p>Interpretation only · A feeds B. C limits transport from B to D. A hypothetical heat sink converts airborne stock to liquid at D, D feeds E, E feeds A. Tube holdup and pump location effects are omitted. A and E are generic inventory states. A <a href="https://www.thermofisher.com/order/catalog/product/3005-70">Nalgene 3005-70</a> 500 mL PETG storage bottle offers a capacity comparison only, with no evidence of bag equivalence. No specific vape or tubing match established.</p>
-<ul><li><a href="https://www.ika.com/en/Products-LabEq/Hot-Plates-pg212/C-MAG-HP-4-3581600/Technical-Data-cptd.html">IKA C-MAG HP 4 · 250 W hot plate heat output, proxy only for B energy ceiling</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-03">KNF NMP 03 · maximum gas flow 0.33 L/min, C</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-05">KNF NMP 05 · maximum gas flow 0.45 L/min, C</a></li><li><a href="https://www.julabo.com/en-us/products/refrigerated-circulators/refrigerated-heating-circulators/corio-cd-200f">JULABO CD-200F · 220 W cooling at +20 °C, D</a></li><li><a href="https://www.julabo.com/sites/default/files/article/2020-02/JULABO-CORIO-Brochure-en.pdf#page=46">JULABO CD-300F · 310 W at +20 °C, D (brochure rating, version uncertain)</a></li><li><a href="https://ecatalog.corning.com/life-sciences/b2c/US/en/Glassware/Funnels/Funnels%2C-Glass/PYREX%C2%AE-Cylindrical-Separatory-Funnels%2C-PTFE-Product-Standard-Stopcock%2C-Glass-Standard-Taper-Stopper%2C-Graduated-from-PTFE-Stopcock/p/pyrexFunnelAdditionCylindricalPYREXStopperPTFEStopcockGraduatedFromPTFE">PYREX 6383-125 · 125 mL separatory funnel, PTFE stopcock, D capacity proxy only</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-liquid-pump-nf-5">KNF NF 5 · liquid maximum 70 mL/min, hypothetical E return</a></li></ul><p>Manufacturer catalog bounds only. No verified suitability for wet gas, condensate or heat. Coupling is assumed, as is a 1% duty factor for NF 5. D capacity matters only when inflow exceeds drainage. Part changes can be masked by tighter limits.</p></details>
-<script>
+<main><article id=stage><nav><button id=home>Overview</button><button id=feed>Supply</button><button id=atom>Vaporizer</button><button id=catcher>Condenser</button><button id=inside>Return pump</button></nav>
+<div id=key><i></i>Liquid <i></i>Airborne</div><span id=pin></span>
+<footer><button id=flow class=on>Flow</button><button id=minus>−</button><button id=plus>+</button><span id=hint>Drag to orbit · Scroll to zoom · Select a part</span></footer></article>
+<aside><header><h1>VapeMachine</h1><small>3D · Proposal</small></header>
+<section><button id=run>Run</button><button id=pause>Pause</button><button id=reset>Reset</button><button id=advance>+60 s</button><span id=clock></span></section>
+<div id=live></div><div id=warnings></div><div id=inventory></div>
+<details><summary>Components</summary><button id=kit>Candidate set</button> <button id=stock>Generic set</button><p>Selections focus the part. Overview shows the full assembly.</p><div id=controls></div></details>
+<details><summary>Trials & balance</summary><p><button id=base>Baseline</button> <button id=weak>Low cooling</button> <button id=openloop>No return</button></p>Supply · g / s<svg viewBox="0 0 640 190" id=plot></svg><div id=compare></div><p id=stats></p></details>
+<details><summary>Technical notes</summary>Approximate geometry. Proposed condenser, solid return plinth and return line. Component models are visual estimates. IKA is a heat reference only. JULABO cabinets use nominal brochure envelopes. Hose routes, adapters, details and placements are illustrative. <a href="https://www.julabo.com/sites/default/files/article/2020-03/JULABO-CORIO-Broschuere.pdf#page=48">Cabinet dimensions</a>. Tracers show direction and relative throughput, not transit times. Bag fill is schematic. Nicotine-free surrogate. No exposure or hardware validation.<p>100 g initial · 1 g/mL · 1000 J/g · 3 g/L gas loading · 3 g/min collector drain. One-second steps. Heat and cooling ceilings use the coupling slider. Missing material accumulates as deposits. Energy tracks phase changes only.</p><ul><li><a href="https://www.ika.com/en/Products-LabEq/Hot-Plates-pg212/C-MAG-HP-4-3581600/Technical-Data-cptd.html">IKA C-MAG HP 4 · 250 W hot plate heat output, proxy only for B energy ceiling</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-03">KNF NMP 03 · maximum gas flow 0.33 L/min, C</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-05">KNF NMP 05 · maximum gas flow 0.45 L/min, C</a></li><li><a href="https://www.julabo.com/en-us/products/refrigerated-circulators/refrigerated-heating-circulators/corio-cd-200f">JULABO CD-200F · 220 W cooling at +20 °C, D</a></li><li><a href="https://www.julabo.com/sites/default/files/article/2020-02/JULABO-CORIO-Brochure-en.pdf#page=46">JULABO CD-300F · 310 W at +20 °C, D (brochure rating, version uncertain)</a></li><li><a href="https://ecatalog.corning.com/life-sciences/b2c/US/en/Glassware/Funnels/Funnels%2C-Glass/PYREX%C2%AE-Cylindrical-Separatory-Funnels%2C-PTFE-Product-Standard-Stopcock%2C-Glass-Standard-Taper-Stopper%2C-Graduated-from-PTFE-Stopcock/p/pyrexFunnelAdditionCylindricalPYREXStopperPTFEStopcockGraduatedFromPTFE">PYREX 6383-125 · 125 mL separatory funnel, PTFE stopcock, D capacity proxy only</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-liquid-pump-nf-5">KNF NF 5 · liquid maximum 70 mL/min, hypothetical E return</a></li></ul></details>
+</aside></main>
+<script src="three.min.js"></script><script>
 const $=id=>document.getElementById(id)
 const defs={
-v:['Vaporization · g/min',1,0,4,.05],q:['Cooling request · W',20,0,60,1],
-h:['B / heat proxy · W',400,{'Generic':400,'IKA C-MAG HP 4':250}],
-c:['D / cooler · W',500,{'Generic':500,'JULABO CD-200F':220,'JULABO CD-300F':310}],
-f:['C / gas ceiling · L/min',.6,{'Generic':.6,'KNF NMP 03':.33,'KNF NMP 05':.45}],
-d:['D / collector · mL',5,{'Generic':5,'Micro generic':.01,'PYREX 6383-125':125}],
-pump:['Return ceiling · g/min',3,{'Generic':3,'KNF NF 5 × 1%':.7}],r:['E → A / return · g/min',1.5,0,3,.05],
+v:['Vaporization · g/min',1,0,4,.05],q:['Cooling · W',20,0,60,1],
+h:['Heat reference · W',400,{'Generic':400,'IKA C-MAG HP 4':250}],
+c:['Cooler · W',500,{'Generic':500,'JULABO CD-200F':220,'JULABO CD-300F':310}],
+f:['Gas pump · L/min',.6,{'Generic':.6,'KNF NMP 03':.33,'KNF NMP 05':.45}],
+d:['Collector · mL',5,{'Generic':5,'Micro generic':.01,'PYREX 6383-125':125}],
+pump:['Return ceiling · g/min',3,{'Generic':3,'KNF NF 5 × 1%':.7}],r:['Return · g/min',1.5,0,3,.05],
 k:['Heat coupling · %',5,1,15,1],l:['Deposition · %/min',2,0,10,.5]}
 const defaults={},p={}
 for(let [id,[name,val,a,b,s]] of Object.entries(defs)){
 defaults[id]=val
-$('controls').insertAdjacentHTML('beforeend','<label>'+name+' <output id=o'+id+'></output>'+(s?'<input type=range min='+a+' max='+b+' step='+s+' id='+id+'>':'<select id='+id+'>'+Object.entries(a).map(([n,x])=>'<option value='+x+'>'+n+' · '+x+'</option>').join('')+'</select>')+'</label>')
-$(id).oninput=()=>{p[id]=+$(id).value;draw()}
+$(['v','q','r'].includes(id)?'live':'controls').insertAdjacentHTML('beforeend','<label>'+name+' <output id=o'+id+'></output>'+(s?'<input type=range min='+a+' max='+b+' step='+s+' id='+id+'>':'<select id='+id+'>'+Object.entries(a).map(([n,x])=>'<option value='+x+'>'+n+' · '+x+'</option>').join('')+'</select>')+'</label>')
+$(id).oninput=()=>{p[id]=+$(id).value;if(!s){view(id);if(innerWidth<=760)stage.scrollIntoView()}draw()}
 }
 function fresh(){return {A:100,G:0,D:0,E:0,L:0,R:0,H:0,Q:0,t:0,z:[0,0,0,0],history:[100]}}
 function tick(x,a){
@@ -50,24 +41,250 @@ x.H+=1000*V;x.Q+=1000*C;x.z=[V,C,F,R].map(n=>60*n);x.t++
 x.history.push(x.A);if(x.history.length>601)x.history.shift()
 }
 let x,y,running=false
-const nodes=[[100,65,'A · Supply'],[325,65,'B · Cloud'],[545,65,'D · Catch'],[325,232,'E · Receiver']]
-const lines=['M182 65H243','M407 65H463','M545 104V232H407','M243 232H100V104']
+const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(33,1,.02,35),renderer=new T.WebGLRenderer({antialias:true}),el=renderer.domElement,stage=$('stage'),V=(...a)=>new T.Vector3(...a)
+stage.prepend(el);renderer.setPixelRatio(Math.min(devicePixelRatio,1.75))
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+scene.background=new T.Color(0xe9e8e6)
+scene.add(new T.HemisphereLight(0xffffff,0xfff4e6,1.85))
+const sun=new T.DirectionalLight(0xfffaf4,2.1);sun.position.set(-3,6,3);scene.add(sun);sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2});sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.002;sun.shadow.radius=4
+const soft=new T.DirectionalLight(0xe2eeff,1.3);soft.position.set(3,2,-4);scene.add(soft)
+const mat=(color,opacity=1,metalness=0)=>new T.MeshStandardMaterial({color,metalness,roughness:.32,transparent:opacity<1,opacity,depthWrite:opacity==1})
+const white=mat(0xe7e6e2),black=mat(0x16181a),steel=mat(0x93999e,1,.67),glass=mat(0xb8d8e8,.25),edge=mat(0x91a6ac,.6),amber=mat(0xdc690a,.92),red=mat(0xd33818),blue=mat(0x1963be),hose=mat(0x77949c,.46)
+let tag='',targets=[]
+function mesh(g,m,pos){let o=new T.Mesh(g,m);o.position.set(...pos);o.castShadow=!m.transparent;o.receiveShadow=true;scene.add(o);if(tag){o.name=tag;targets.push(o)}return o}
+const box=(p,s,m)=>mesh(new T.BoxGeometry(...s),m,p),ball=(p,r,m)=>mesh(new T.SphereGeometry(r,24,16),m,p)
+function rod(a,b,r,m,r2=r){let u=V(...a),v=V(...b),o=mesh(new T.CylinderGeometry(r2,r,u.distanceTo(v),32),m,u.clone().lerp(v,.5).toArray());o.quaternion.setFromUnitVectors(V(0,1,0),v.sub(u).normalize());return o}
+const post=(a,b,c,d,r,m,r2)=>rod([a,b,c],[a,d,c],r,m,r2)
+box([0,-.051,0],[21,.1,21],mat(0xb7b5b1))
+for(let i=0;i<4;i++){let o=box([0,2.5,0],[21,5,.08],mat(0xf4f6f8));o.rotation.y=i*Math.PI/2;o.translateZ(-9);o.userData.wall=true}
+// IV pole with caster forks
+post(1.16,.09,0,1.37,.017,steel);post(1.16,1.28,0,2.02,.011,steel)
+for(let a of [.115,1.28,1.365,2.02])post(1.16,a,0,a+.04,.022,black)
+for(let i=0;i<5;i++){let a=i*1.257,u=1.16+.33*Math.sin(a),z=.33*Math.cos(a)
+rod([1.16,.137,0],[u,.095,z],.019,steel);post(u,.036,z,.098,.009,steel)
+rod([u,.035,z-.016],[u,.035,z+.016],.035,black);rod([u,.035,z-.017],[u,.035,z+.017],.013,steel)}
+rod([.94,2.04,0],[1.38,2.04,0],.008,steel)
+for(let a of [.94,1.38]){post(a,1.98,0,2.04,.007,steel);rod([a,1.98,0],[a-.023,2.005,0],.006,steel)}
+function bag(u,y,z){
+let body=box([u,y+.146,z],[.195,.292,.064],glass)
+for(let i of [-1,1]){post(u+i*.097,y,z,y+.29,.0025,edge);rod([u+i*.097,y,z],[u,y-.028,z],.002,edge);rod([u+i*.097,y+.29,z],[u,y+.335,z],.002,edge)}
+box([u,y+.315,z],[.15,.047,.015],glass)
+post(u,y-.045,z,y,.008,white)
+let liquid=box([u,y,z],[.191,1,.06],amber)
+return n=>{liquid.visible=n>.00001;liquid.scale.y=.0016*n;liquid.position.y=y+.0008*n}}
+tag='feed';let supply=bag(.94,1.645,0)
+for(let i=1;i<11;i++)box([.88,1.65+i*.024,.034],[i%2?.014:.028,.0014,.001],edge)
+// boom and tripod
+tag='';post(.17,.035,.04,.91,.014,black)
+for(let i=0;i<3;i++){let a=i*2.094;rod([.17,.12,.04],[.17+.39*Math.sin(a),.015,.04+.39*Math.cos(a)],.014,black)}
+for(let a of [.06,.54,.86])post(.17,a,.04,a+.065,.022,black)
+rod([.49,.57,.04],[-.31,1.395,.04],.011,black)
+rod([.49,.57,.04],[.42,.642,.04],.029,black)
+rod([.17,.9,0],[.17,.9,.09],.042,black)
+tag='atom';box([-.31,1.43,.04],[.125,.083,.086],black).rotation.z=-.36
+rod([-.385,1.46,.04],[-.245,1.46,.04],.021,steel)
+let led=ball([-.295,1.435,.086],.006,red)
+// plinth, laboratory support, gas pump
+tag='';const cover=box([-1,.435,0],[.78,.87,.62],white)
+box([-1,.88,0],[.79,.02,.63],white)
+box([-1.18,.9,-.035],[.27,.02,.29],black);post(-1.26,.91,-.12,1.7,.008,steel)
+let rotor
+const candidates=[],teal=mat(0x00abc4),navy=mat(0x163985),graphite=mat(0x35383a),ceramic=mat(0xfafafa)
+function variant(key,value,make){
+ const start=scene.children.length;tag=key;make()
+ candidates.push({key,value,objects:scene.children.slice(start)})
+ tag=''
+}
+function tube(points,r,m){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(a=>V(...a))),40,r,10),m,[0,0,0])}
+function badge(text,x,y,z,w){
+ const page=document.createElement('canvas');page.width=512;page.height=96
+ const ctx=page.getContext('2d');ctx.fillStyle='#222a30';ctx.fillRect(0,0,512,96);ctx.fillStyle='white';ctx.font='bold 59px Arial';ctx.textAlign='center';ctx.fillText(text,256,69)
+ const map=new T.CanvasTexture(page);map.colorSpace=T.SRGBColorSpace
+ mesh(new T.PlaneGeometry(w,w*96/512),new T.MeshBasicMaterial({map}),[x,y,z])
+}
+function bolts(x,y,z,w,d,r){
+ for(let i of [-1,1])for(let j of [-1,1]){
+ post(x+i*w,y,z+j*d,y+r*.5,r,steel)
+ box([x+i*w,y+r*.51,z+j*d],[r*1.4,r*.05,r*.22],black)
+ }}
+// Heat reference on condenser pedestal, beside receiver
+variant('h',250,()=>{
+ const a=-.89,b=.16
+ box([a,.942,b],[.15,.092,.26],navy)
+ box([a,.987,b-.035],[.134,.007,.157],steel)
+ box([a,.991,b-.035],[.10,.008,.10],ceramic)
+ for(let j=0;j<5;j++)box([a+.075,.924+j*.009,b-.04],[.002,.003,.115],black)
+ rod([a+.035,.943,b+.13],[a+.035,.943,b+.148],.022,graphite)
+ box([a+.035,.952,b+.149],[.002,.016,.002],white)
+ badge('C-MAG HP 4',a-.029,.949,b+.131,.074)
+ ball([a-.054,.926,b+.131],.004,red)
+})
+for(let [rating,w,d,h,title] of [[220,.23,.39,.65,'CD-200F'],[310,.24,.42,.66,'CD-300F']])variant('c',rating,()=>{
+ let u=-1.64,z=.35,f=z+d/2
+ box([u,(h-.195)/2,z],[w,h-.195,d],white)
+ box([u,h-.204,z],[w+.004,.018,d+.003],steel)
+ box([u,h-.1,z-.085],[.185,.19,.158],ceramic)
+ box([u,h-.087,z-.004],[.165,.11,.008],graphite)
+ box([u,h-.069,z+.001],[.115,.035,.003],navy)
+ for(let i=-1;i<2;i++)ball([u+i*.031,h-.117,z+.004],.009,white)
+ box([u,h-.186,z+.10],[.16,.013,.137],graphite)
+ box([u,.185,f],[w-.02,.29,.005],graphite)
+ for(let j=0;j<22;j++)box([u,.048+j*.013,f+.004],[w-.015,.005,.005],steel)
+ badge(title,u,.378,f+.003,.157)
+ for(let j of [-1,1])tube([[u+j*.05,h-.075,z-.15],[-1.45,1+j*.05,-.23],[-1.31,1.34+j*.13,-.2],[-1.18,1.335+j*.14,0],[-1.11,1.335+j*.14,0]],.006,teal)
+})
+for(let [rating,long] of [[.33,false],[.45,true]])variant('f',rating,()=>{
+ const u=-.704,z=.19,y=long?.906:.899,w=long?.009:.007
+ const top=y+(long?.017:.014)
+ rod([u,y,z],[u,y,z-(long?.034:.028)],w,steel)
+ rod([u,y,z-.028],[u,y,z-(long?.036:.03)],w+.0005,black)
+ if(long){box([u,.891,z+.006],[.022,.002,.032],graphite);box([u,.900,z-.006],[.021,.019,.003],black)}
+ box([u,y,z+.003],[2*w,.013,.014],long?black:mat(0x328ce8))
+ if(long)rod([u,y,z+.01],[u,y,z+.013],.006,navy)
+ box([u,top-.004,z+.003],[2*w+.003,.008,.018],graphite)
+ bolts(u,top,z+.003,w-.001,.006,.00135)
+ for(let i of [-1,1]){
+ rod([u+i*.0035,top-.003,z],[u+i*.0035,top-.003,z-.012],.0016,black)
+ tube([[u+i*.0035,top-.003,z-.012],[u+i*.012,top+.02,.15],i==1?[-.68,1.04,.015]:[-.78,1.06,.015]],.0018,hose)}
+})
+variant('pump',.7,()=>{
+ let u=-.54,y=.336,z=.72
+ box([u,y,z-.026],[.026,.031,.028],steel)
+ box([u,y,z-.04],[.025,.03,.003],black)
+ box([u,y-.002,z],[.024,.027,.024],graphite)
+ rod([u,y-.002,z+.012],[u,y-.002,z+.014],.007,black)
+ box([u,y+.011,z],[.024,.005,.023],teal)
+ box([u,y+.015,z],[.024,.004,.023],black);bolts(u,y+.017,z,.009,.008,.0015)
+ for(let i of [-1,1]){
+ rod([u+i*.005,y+.011,z+.011],[u+i*.005,y+.011,z+.021],.002,teal)
+ tube([[u+i*.005,y+.011,z+.021],[u+i*.032,y+.028,z+.046],[u+i*.12,.43,.7]],.002,hose)}
+})
+for(let [rating,r] of [[125,.021],[.01,.009]])variant('d',rating,()=>{
+ const a=-1.11,y=1.245,h=rating===125?.16:.06
+ post(a,y,0,y+h,r,glass);post(a,y+h,0,y+h+.025,r,glass,r*.45);post(a,y+h+.025,0,y+h+.044,r*.5,edge)
+ post(a,y+h+.044,0,y+h+.052,r*.65,glass)
+ post(a,y+h+.052,0,1.68,.004,hose)
+ post(a,y-.03,0,y,.004,glass,r);post(a,.966,0,y-.03,.003,edge)
+ rod([a-.024,y-.045,0],[a+.03,y-.045,0],.006,white)
+ box([a+.026,y-.045,0],[.009,.035,.009],rating===125?blue:red)
+ for(let j=1;j<16;j++)box([a,y+j*h/16,r],[j%5?.007:.016,.001,.0006],steel)
+ rod([-1.26,y+h*.6,-.12],[a-r,y+h*.6,0],.005,steel)
+ post(a,y+h*.6,0,y+h*.6+.007,r+.002,steel)
+})
+let signature=''
+function swap(){
+ const next=candidates.map(v=>p[v.key]===v.value).join()
+ if(next===signature)return
+ signature=next
+ const radial=p.d===5?1:p.d===125?.42:.24
+ jacket.scale.set(radial,1,radial)
+ jacket.position.x=-1.11*(1-radial)
+
+ for(let v of candidates)for(let o of v.objects)o.visible=p[v.key]===v.value
+ renderer.shadowMap.needsUpdate=true
+ views.f=p.f===.6?[-.78,.98,.015,.48]:[-.704,.91,.19,.115]
+ views.pump=p.pump===3?[-.54,.43,.7,.79]:[-.54,.338,.71,.156]
+ views.d=p.d===5?[-1.11,1.34,0,1.56]:[-1.11,1.31,0,.84]
+ views.h=p.h===400?views.atom:[-.89,.94,.16,.68]
+ views.c=p.c===500?views.catcher:[-1.64,.335,.35,1.63]
+}
+
+
+tag='catcher'
+variant('d',5,()=>{
+for(let a of [1.15,1.5]){rod([-1.26,a,-.12],[-1.11,a,0],.01,steel);box([-1.26,a,-.12],[.06,.045,.043],black);rod([-1.24,a,.03],[-1.045,a,.03],.006,steel);ball([-1.045,a,.03],.014,a>1.2?red:blue)}
+post(-1.11,1.12,0,1.56,.066,glass);post(-1.11,1.56,0,1.63,.066,glass,.023);post(-1.11,1.63,0,1.68,.023,edge)
+post(-1.11,1.06,0,1.12,.009,glass,.066);post(-1.11,.966,0,1.06,.007,edge)
+rod([-1.15,1.03,0],[-1.07,1.03,0],.012,white);box([-1.07,1.03,0],[.014,.055,.014],blue)
+for(let a of [1.12,1.56])post(-1.11,a,0,a+.005,.067,edge)
+})
+const coil=[];for(let i=0;i<181;i++)coil.push(V(-1.11+.074*Math.cos(i*.21),1.19+i*.00157,.074*Math.sin(i*.21)))
+let jacket=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coil),250,.003,8),mat(0x5493a8,.8),[0,0,0])
+let pool=post(-1.11,0,0,1,.062,amber)
+variant('f',.6,()=>{
+post(-.78,.89,.015,1.035,.064,black);post(-.78,1.034,.015,1.06,.066,steel)
+for(let j=0;j<6;j++)post(-.78,.915+.015*j,.015,.92+.015*j,.067,black)
+rod([-.78,1.04,.015],[-.68,1.04,.015],.018,black)
+})
+// Solid return plinth
+box([-.72,.16,.68],[.79,.32,.46],white)
+tag='inside'
+post(-1.035,.32,.59,.865,.008,steel)
+rod([-1.035,.855,.59],[-.905,.855,.7],.007,steel)
+post(-.905,.795,.7,.855,.006,steel)
+let receiver=bag(-.905,.47,.7)
+variant('pump',3,()=>{
+box([-.54,.43,.68],[.24,.22,.28],steel)
+rod([-.54,.43,.82],[-.54,.43,.86],.081,black)
+rotor=box([-.54,.43,.865],[.115,.018,.012],white)
+for(let u of [-.66,-.42])rod([u-.022,.43,.7],[u+.022,.43,.7],.014,black)
+})
+tag=''
+let tracks=[]
+function line(points,k,gas=false,r=.007){
+let curve=new T.CatmullRomCurve3(points.map(p=>V(...p)))
+mesh(new T.TubeGeometry(curve,100,r,10),gas?edge:hose,[0,0,0])
+let count=Math.ceil(curve.getLength()*6),dots=[]
+for(let i=0;i<count;i++)dots.push(ball([0,0,0],gas?.012:.009,new T.MeshBasicMaterial({color:gas?0x227e9f:0xe67a10})))
+tracks.push({curve,dots,k,phase:0})}
+line([[.94,1.6,0],[.86,1.1,.06],[.54,.83,.14],[.18,1.02,.16],[-.13,1.55,.08],[-.245,1.46,.04]],0)
+line([[-.385,1.46,.04],[-.47,1.42,.03],[-.53,1.12,.05],[-.68,1.04,.015]],0,true)
+line([[-.78,1.06,.015],[-.83,1.33,-.04],[-.96,1.73,-.04],[-1.11,1.68,0]],0,true)
+line([[-1.11,1.12,0],[-1.11,.966,0],[-1.08,.945,.26],[-.97,.904,.53],[-.87,.805,.7]],2)
+line([[-.905,.425,.7],[-.84,.364,.74],[-.748,.402,.74],[-.66,.43,.7]],3)
+line([[-.42,.43,.7],[-.29,.39,.7],[-.21,.07,.63],[-.09,.018,.57],[.56,.018,.53],[1.16,.026,.39],[1.24,.05,.19],[1.19,.36,-.04],[1.19,1.88,-.04],[1.03,1.97,0],[.99,1.935,0]],3)
+const mist=Array.from({length:36},()=>ball([0,0,0],.012,mat(0xceeaf0,.22)))
+const views={h:[],c:[],f:[],d:[],pump:[],home:[-.12,.99,.12,5.18],feed:[.98,1.75,0,1.38],atom:[-.31,1.39,.04,1.14],catcher:[-1,1.32,0,1.85],inside:[-.72,.52,.68,1.85]}
+let yaw=.26,pitch=.145,zoom=1,focus='home',drag,prev=0,sim=0
+function view(id){focus=id;yaw=.26;pitch=.145;zoom=1;if(['f','pump','h'].includes(id))pitch=.47;if(id==='f')yaw=.74;if(id==='pump')yaw=-.65;for(let n in views)$(n)?.classList.toggle('on',n==id);}
+for(let n of ['home','feed','atom','catcher','inside'])$(n).onclick=()=>view(n)
+for(let n of ['flow'])$(n).onclick=()=>$(n).classList.toggle('on')
+const active=n=>$(n).classList.contains('on')
+function scale(a){zoom=Math.min(1.9,Math.max(.26,zoom*a))}
+$('plus').onclick=()=>scale(.8);$('minus').onclick=()=>scale(1.25)
+el.onwheel=e=>{e.preventDefault();scale(Math.exp(e.deltaY*.001))}
+el.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];el.setPointerCapture(e.pointerId)}
+el.onpointermove=e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*.006;pitch=Math.max(-.08,Math.min(1.36,drag[3]+(e.clientY-drag[1])*.005))}
+el.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){let ray=new T.Raycaster(),b=el.getBoundingClientRect();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam);let obj=ray.intersectObjects(targets.filter(t=>t.visible))[0];if(obj)view(obj.object.name)}drag=null}
+el.onpointercancel=()=>drag=null
+new ResizeObserver(()=>{cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix();renderer.setSize(stage.clientWidth,stage.clientHeight)}).observe(stage)
+function frame(now){
+let dt=Math.min(.1,(now-prev)/1000);prev=now
+if(running)sim+=dt
+let [a,b,c,r]=views[focus],dist=r*zoom*Math.max(1,(focus=='home'?1.27:.76)/cam.aspect)
+cam.position.set(a+dist*Math.sin(yaw)*Math.cos(pitch),Math.max(.06,b+dist*Math.sin(pitch)),c+dist*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(a,b,c);scene.children.filter(o=>o.userData.wall).forEach(o=>o.visible=o.position.dot(cam.position)<78)
+$('key').style.display=active('flow')?'':'none'
+supply(x.A);receiver(x.E);pool.visible=x.D>0;pool.scale.set(p.d===5?1:p.d===125?.3:.12,(p.d===5?.4:p.d===125?.16:.06)*x.D/p.d,p.d===5?1:p.d===125?.3:.12);pool.position.y=(p.d===5?1.12:1.245)+pool.scale.y/2
+rotor.rotation.z=-x.R*5;led.material=x.z[0]?red:black;jacket.material.opacity=x.z[1]?.9:.28
+for(let t of tracks){if(running)t.phase+=dt*.24*x.z[t.k]/t.curve.getLength();t.dots.forEach((o,i)=>{o.visible=active('flow')&&x.z[t.k]>0;if(o.visible)o.position.copy(t.curve.getPointAt((t.phase+i/t.dots.length)%1))})}
+mist.forEach((o,i)=>{o.scale.setScalar(p.d===5?1:.28);o.visible=i<Math.min(36,x.G*20)&&x.G>0;o.position.set(-1.11+.035*jacket.scale.x*Math.cos(i*7+sim),1.18+.36*((i*.17+sim*.12)%1),.035*jacket.scale.x*Math.sin(i*7+sim))})
+renderer.render(scene,cam);requestAnimationFrame(frame)}
+view('home');requestAnimationFrame(frame)
 function fmt(n){return n.toFixed(2)}
 function draw(){
+swap()
+$('pin').textContent=defs[focus]&&$(focus).tagName==='SELECT'?$(focus).selectedOptions[0].textContent.split(' · ')[0]:''
+
 for(let i in p)$('o'+i).value=p[i]
-$('clock').textContent=x.t+' s · '+(running?'Running ×10':'Paused')
-$('diagram').innerHTML=lines.map((d,i)=>'<path d="'+d+'" style="opacity:'+(x.z[i]?1:.2)+';stroke-dashoffset:'+(running&&x.z[i]?-x.t*3:0)+';stroke-width:'+Math.min(8,1+2*x.z[i])+'"/>').join('')+
-nodes.map(([u,v,n],i)=>'<g transform="translate('+u+' '+v+')" text-anchor="middle"><rect x="-82" y="-38" width="164" height="76" rx="14" fill="'+(i==1?'#ffe6c6':'#dcf1ea')+'"/><text y="-8">'+n+'</text><text y="19">'+fmt([x.A,x.G,x.D,x.E][i])+' g</text></g>').join('')+
-[[212,48,'→'],[435,48,'→'],[579,160,'↓'],[175,217,'←']].map(([u,v,n],i)=>'<text text-anchor="middle" x="'+u+'" y="'+v+'">'+fmt(x.z[i])+n+'</text>').join('')+
-'<text x="325" y="139" text-anchor="middle">C · Gas transport ≤ '+p.f+' L/min</text><text x="325" y="164" text-anchor="middle">B → D includes assumed cooling</text><text x="175" y="259" text-anchor="middle">Assumed return</text>'
+$('clock').textContent=x.t+' s'
+$('pause').classList.toggle('on',!running)
+$('run').textContent=running?'10×':'Run'
+$('inventory').innerHTML=Object.entries({'Supply':x.A,'Airborne':x.G,'Collector':x.D,'Receiver':x.E,'Deposits':x.L,'Total returned':x.R}).map(([n,v])=>'<div>'+n+'<b>'+fmt(v)+' g</b></div>').join('')+'<hr style="border:0;border-top:1px solid #ddd"><small>Actual · g/min</small>'+['Vaporized','Condensed','Drained','Returned'].map((n,i)=>'<div>'+n+'<b>'+fmt(x.z[i])+'</b></div>').join('')
 $('stats').innerHTML='Returned '+fmt(x.R)+' g · Deposits '+fmt(x.L)+' g · Heat in / out '+fmt(x.H/1000)+' / '+fmt(x.Q/1000)+' kJ<br>Residuals '+(x.A+x.G+x.D+x.E+x.L-100).toExponential(1)+' g · '+(x.H-x.Q-1000*(x.G+x.L)).toExponential(1)+' J'
-$('warnings').textContent=[p.v>p.h*p.k*.0006&&'Heat limited',p.q>p.c*p.k/100&&'Cooling request clipped',p.v>3*p.f&&'Gas ceiling below demand',p.v>p.q*.06&&'Cooling below demand',Math.min(p.r,p.pump)<p.v&&'Return below demand',x.A<.01&&'Supply depleted',x.D>=p.d-.05&&'Collector full'].filter(Boolean).join(' · ')
+$('warnings').textContent=[p.v>p.h*p.k*.0006&&'Heat limited',p.q>p.c*p.k/100&&'Cooling clipped',p.v>3*p.f&&'Gas ceiling below demand',p.v>p.q*.06&&'Cooling below demand',Math.min(p.r,p.pump)<p.v&&'Return below demand',x.A<.01&&'Supply depleted',x.D>=p.d-.05&&'Collector full'].filter(Boolean).join(' · ')
 let lo=Math.max(0,Math.min(...x.history,...y.history,99)-.1)
 $('plot').innerHTML='<text x="0" y="22">100</text><text y="145">'+fmt(lo)+'</text><text x="60" y="174">'+(x.t-x.history.length+1)+' s</text><text x="630" text-anchor="end" y="174">'+x.t+' s</text>'+[x,y].map((m,i)=>'<polyline fill="none" stroke="'+(i?'#c16a32':'#007e75')+'" stroke-width="3" stroke-dasharray="'+(i?'5 5':'none')+'" points="'+m.history.map((n,j)=>[60+565*j/Math.max(60,m.history.length-1),18+124*(100-n)/(100-lo)].join(',')).join(' ')+'"/>').join('')
 $('compare').textContent='Current '+fmt(x.A)+' g · Baseline '+fmt(y.A)+' g · Δ '+fmt(x.A-y.A)+' g'
 }
-function reset(){running=false;x=fresh();y=fresh();draw()}
+function configure(values){
+ for(let i of ['h','c','f','d','pump']){p[i]=values[i];$(i).value=p[i]}
+ view('home');draw();if(innerWidth<=760)stage.scrollIntoView()
+}
+$('kit').onclick=()=>configure({h:250,c:310,f:.45,d:125,pump:.7})
+$('stock').onclick=()=>configure(defaults)
+function reset(){view('home');running=false;x=fresh();y=fresh();draw()}
 function trial(mod){Object.assign(p,defaults,mod);for(let i in p)$(i).value=p[i];reset()}
 function advance(n){while(n--){tick(x,p);tick(y,defaults)}draw()}
-$('base').onclick=()=>trial({});$('weak').onclick=()=>trial({q:5});$('openloop').onclick=()=>trial({r:0});$('reset').onclick=reset;$('advance').onclick=()=>advance(60);$('run').onclick=()=>{running=true;draw()};$('pause').onclick=()=>{running=false;draw()};trial({});setInterval(()=>{if(running)advance(1)},100)
+$('base').onclick=()=>trial({});$('weak').onclick=()=>trial({q:5});$('openloop').onclick=()=>trial({r:0});$('reset').onclick=reset;$('advance').onclick=()=>advance(60);$('run').onclick=()=>{running=true;draw()};$('pause').onclick=()=>{running=false;draw()};trial({});$('run').click();setInterval(()=>{if(running)advance(1)},100)
 </script>
