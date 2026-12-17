@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VapeMachine</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ed;color:#142e43;font:15px system-ui;margin:3vw auto;padding:0 3%;max-width:1250px}h1{font:normal clamp(36px,6vw,78px) Georgia;margin:10px 0;letter-spacing:-2px}small,b,output,button{font:14px monospace}section,aside,details{background:white;padding:18px;border:1px solid #ccd2d2;border-radius:12px;margin:10px 0}main{display:grid;grid-template-columns:2fr 1fr;gap:15px}@media(max-width:800px){main{display:block}}button,select{padding:9px;border:1px solid #bcc7ca;border-radius:6px;color:inherit;background:white;cursor:pointer;margin:3px 0}button:hover,#run{background:#16374b;color:white}select,input{width:100%;accent-color:#087b71}label{display:block;margin:10px 0}output{float:right}svg{width:100%}path{fill:none;stroke:#057d76;stroke-width:3;stroke-dasharray:7 5}text{fill:#15354b;font:15px monospace}#warnings{color:#994019}a{color:#087b71}p,li{line-height:1.45}summary{cursor:pointer}#stats{display:block;line-height:1.7}
+</style>
+<small>BEN MICHALSKY &nbsp; / &nbsp; SPECULATIVE SYSTEM &nbsp; • &nbsp; 2025 → PROTOTYPE STUDY</small>
+<h1>VapeMachine</h1><i>When They Upload Us to The Cloud, Will Robots Vape For Us?</i>
+<p>What keeps consumption going when the consumer is gone? Follow a finite charge of fictional, nicotine-free fluid. The photographed assemblage did not operate.</p>
+<button id=run>▶ Run</button> <button id=pause>Ⅱ Pause</button> <button id=reset>Reset state</button> <button id=advance>+60 s</button> &nbsp; <b id=clock></b>
+<main><div><section><small>01 &nbsp; PROPOSED CIRCUIT &nbsp; / &nbsp; inventories in g · flows in g/min</small>
+<svg viewBox="0 0 650 303" id=diagram></svg>
+<b id=stats></b><p id=warnings></p></section>
+<section><small>02 &nbsp; RESERVOIR / g &nbsp; · &nbsp; <span style="color:#007e75">● Current</span> &nbsp; <span style="color:#b85821">┄ Fixed baseline</span></small>
+<svg viewBox="0 0 640 180" id=plot></svg><b id=compare></b></section></div>
+<aside><small>03 &nbsp; TRIALS / RESTART AT ZERO</small><p><button id=base>Baseline</button> <button id=weak>Low cooling</button> <button id=openloop>No return</button></p>
+<small>LIVE CONTROLS / KEEP STATE</small><div id=controls></div><small>Generic values and all conversion factors are assumptions. Named parts supply ceilings only. Media, pressure and system compatibility unverified.</small></aside></main>
+<details><summary>Model, limits & uncertainty</summary>
+<p>Each tick is one second. Starting charge 100 g. Assume 1 g/mL and a fictional effective phase energy of 1000 J/g. Heater and cooling ratings are scaled by the adjustable coupling fraction. Vaporization takes the least of requested mass, available A and coupled heat divided by phase energy. Gas transport caps condensation at pump L/min × assumed 3 g/L loading. Condensation also requires airborne stock, cooling energy and free collector space. Residual airborne mass loses the selected fraction per minute to inaccessible deposits. D drains to E at up to 3 g/min. E returns liquid to A at its selected limit. All transfers are sequential, with no transit delay.</p>
+<p>Mass check sums A, airborne, D, E and deposits against 100 g. Energy check counts only effective phase energy used, subtracting recovered heat, airborne energy and energy carried to deposits. No sensible heat, pressure, electrical consumption, degradation, exposure or fluid chemistry. E is unbounded. No build guidance or guarantee of sustained operation. Try coupling 2–10% to see how assumed transfer changes the bottleneck. Baseline always starts at defaults. Reset retains controls. Live edits affect future seconds only.</p></details>
+<details><summary>Source index · drawing, photographs & parts</summary><p>The proposed prototype imagines automated consumption after human consciousness has been uploaded. The model excludes nicotine and does not use measured performance data.</p>
+<p><a href="https://michalsky.myportfolio.com/will-the-robots-vape-for-us">Adobe Portfolio</a> · Installation photographs show a pole, boom, clamps, plinth, transparent vessels, tubing and amber liquid. Supports position the assembly and have no modeled dynamics. Identity of contents and any hidden connections remain unknown.</p>
+<p><a href="https://bennyrust.github.io/BETA/pieces/vape%20machine/vapediagram_wallversion%20copy.pdf">BETA wall sheet</a> · “I’m Worried About Getting Lung Cancer” with an editing note. Its A–E legend identifies enema bag 1, vape, air pump, dropping funnel and enema bag 2. Traces appear to link A–B–C–D and go down from D toward the plinth. E’s placement and internal plumbing remain ambiguous. No explicit E–A line, dedicated cooler or flow arrows. AI first revision sheet 6 and second revision preview show similar outlines without the complete textual key. DXFs use different geometry structures, no verified functional changes. The June 2025 wall diagram matches the linked copy.</p>
+<p>Interpretation only · A feeds B. C limits transport from B to D. A hypothetical heat sink converts airborne stock to liquid at D, D feeds E, E feeds A. Tube holdup and pump location effects are omitted. A and E are generic inventory states. A <a href="https://www.thermofisher.com/order/catalog/product/3005-70">Nalgene 3005-70</a> 500 mL PETG storage bottle offers a capacity comparison only, with no evidence of bag equivalence. No specific vape or tubing match established.</p>
+<ul><li><a href="https://www.ika.com/en/Products-LabEq/Hot-Plates-pg212/C-MAG-HP-4-3581600/Technical-Data-cptd.html">IKA C-MAG HP 4 · 250 W hot plate heat output, proxy only for B energy ceiling</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-03">KNF NMP 03 · maximum gas flow 0.33 L/min, C</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-05">KNF NMP 05 · maximum gas flow 0.45 L/min, C</a></li><li><a href="https://www.julabo.com/en-us/products/refrigerated-circulators/refrigerated-heating-circulators/corio-cd-200f">JULABO CD-200F · 220 W cooling at +20 °C, D</a></li><li><a href="https://www.julabo.com/sites/default/files/article/2020-02/JULABO-CORIO-Brochure-en.pdf#page=46">JULABO CD-300F · 310 W at +20 °C, D (brochure rating, version uncertain)</a></li><li><a href="https://ecatalog.corning.com/life-sciences/b2c/US/en/Glassware/Funnels/Funnels%2C-Glass/PYREX%C2%AE-Cylindrical-Separatory-Funnels%2C-PTFE-Product-Standard-Stopcock%2C-Glass-Standard-Taper-Stopper%2C-Graduated-from-PTFE-Stopcock/p/pyrexFunnelAdditionCylindricalPYREXStopperPTFEStopcockGraduatedFromPTFE">PYREX 6383-125 · 125 mL separatory funnel, PTFE stopcock, D capacity proxy only</a></li><li><a href="https://knf.com/en/us/solutions/pumps/series/diaphragm-liquid-pump-nf-5">KNF NF 5 · liquid maximum 70 mL/min, hypothetical E return</a></li></ul><p>Manufacturer catalog bounds only. No verified suitability for wet gas, condensate or heat. Coupling is assumed, as is a 1% duty factor for NF 5. D capacity matters only when inflow exceeds drainage. Part changes can be masked by tighter limits.</p></details>
+<script>
+const $=id=>document.getElementById(id)
+const defs={
+v:['Vaporization · g/min',1,0,4,.05],q:['Cooling request · W',20,0,60,1],
+h:['B / heat proxy · W',400,{'Generic':400,'IKA C-MAG HP 4':250}],
+c:['D / cooler · W',500,{'Generic':500,'JULABO CD-200F':220,'JULABO CD-300F':310}],
+f:['C / gas ceiling · L/min',.6,{'Generic':.6,'KNF NMP 03':.33,'KNF NMP 05':.45}],
+d:['D / collector · mL',5,{'Generic':5,'Micro generic':.01,'PYREX 6383-125':125}],
+pump:['Return ceiling · g/min',3,{'Generic':3,'KNF NF 5 × 1%':.7}],r:['E → A / return · g/min',1.5,0,3,.05],
+k:['Heat coupling · %',5,1,15,1],l:['Deposition · %/min',2,0,10,.5]}
+const defaults={},p={}
+for(let [id,[name,val,a,b,s]] of Object.entries(defs)){
+defaults[id]=val
+$('controls').insertAdjacentHTML('beforeend','<label>'+name+' <output id=o'+id+'></output>'+(s?'<input type=range min='+a+' max='+b+' step='+s+' id='+id+'>':'<select id='+id+'>'+Object.entries(a).map(([n,x])=>'<option value='+x+'>'+n+' · '+x+'</option>').join('')+'</select>')+'</label>')
+$(id).oninput=()=>{p[id]=+$(id).value;draw()}
+}
+function fresh(){return {A:100,G:0,D:0,E:0,L:0,R:0,H:0,Q:0,t:0,z:[0,0,0,0],history:[100]}}
+function tick(x,a){
+let min=Math.min,V=min(x.A,a.v/60,a.h*a.k/100000)
+x.A-=V;x.G+=V
+let C=min(x.G,a.q/1000,a.c*a.k/100000,a.f*3/60,Math.max(0,a.d-x.D))
+x.G-=C;x.D+=C
+let L=x.G*a.l/6000;x.G-=L;x.L+=L
+let F=min(x.D,.05);x.D-=F;x.E+=F
+let R=min(x.E,a.r/60,a.pump/60);x.E-=R;x.A+=R;x.R+=R
+x.H+=1000*V;x.Q+=1000*C;x.z=[V,C,F,R].map(n=>60*n);x.t++
+x.history.push(x.A);if(x.history.length>601)x.history.shift()
+}
+let x,y,running=false
+const nodes=[[100,65,'A · Supply'],[325,65,'B · Cloud'],[545,65,'D · Catch'],[325,232,'E · Receiver']]
+const lines=['M182 65H243','M407 65H463','M545 104V232H407','M243 232H100V104']
+function fmt(n){return n.toFixed(2)}
+function draw(){
+for(let i in p)$('o'+i).value=p[i]
+$('clock').textContent=x.t+' s · '+(running?'Running ×10':'Paused')
+$('diagram').innerHTML=lines.map((d,i)=>'<path d="'+d+'" style="opacity:'+(x.z[i]?1:.2)+';stroke-dashoffset:'+(running&&x.z[i]?-x.t*3:0)+';stroke-width:'+Math.min(8,1+2*x.z[i])+'"/>').join('')+
+nodes.map(([u,v,n],i)=>'<g transform="translate('+u+' '+v+')" text-anchor="middle"><rect x="-82" y="-38" width="164" height="76" rx="14" fill="'+(i==1?'#ffe6c6':'#dcf1ea')+'"/><text y="-8">'+n+'</text><text y="19">'+fmt([x.A,x.G,x.D,x.E][i])+' g</text></g>').join('')+
+[[212,48,'→'],[435,48,'→'],[579,160,'↓'],[175,217,'←']].map(([u,v,n],i)=>'<text text-anchor="middle" x="'+u+'" y="'+v+'">'+fmt(x.z[i])+n+'</text>').join('')+
+'<text x="325" y="139" text-anchor="middle">C · Gas transport ≤ '+p.f+' L/min</text><text x="325" y="164" text-anchor="middle">B → D includes assumed cooling</text><text x="175" y="259" text-anchor="middle">Assumed return</text>'
+$('stats').innerHTML='Returned '+fmt(x.R)+' g · Deposits '+fmt(x.L)+' g · Heat in / out '+fmt(x.H/1000)+' / '+fmt(x.Q/1000)+' kJ<br>Residuals '+(x.A+x.G+x.D+x.E+x.L-100).toExponential(1)+' g · '+(x.H-x.Q-1000*(x.G+x.L)).toExponential(1)+' J'
+$('warnings').textContent=[p.v>p.h*p.k*.0006&&'Heat limited',p.q>p.c*p.k/100&&'Cooling request clipped',p.v>3*p.f&&'Gas ceiling below demand',p.v>p.q*.06&&'Cooling below demand',Math.min(p.r,p.pump)<p.v&&'Return below demand',x.A<.01&&'Supply depleted',x.D>=p.d-.05&&'Collector full'].filter(Boolean).join(' · ')
+let lo=Math.max(0,Math.min(...x.history,...y.history,99)-.1)
+$('plot').innerHTML='<text x="0" y="22">100</text><text y="145">'+fmt(lo)+'</text><text x="60" y="174">'+(x.t-x.history.length+1)+' s</text><text x="630" text-anchor="end" y="174">'+x.t+' s</text>'+[x,y].map((m,i)=>'<polyline fill="none" stroke="'+(i?'#c16a32':'#007e75')+'" stroke-width="3" stroke-dasharray="'+(i?'5 5':'none')+'" points="'+m.history.map((n,j)=>[60+565*j/Math.max(60,m.history.length-1),18+124*(100-n)/(100-lo)].join(',')).join(' ')+'"/>').join('')
+$('compare').textContent='Current '+fmt(x.A)+' g · Baseline '+fmt(y.A)+' g · Δ '+fmt(x.A-y.A)+' g'
+}
+function reset(){running=false;x=fresh();y=fresh();draw()}
+function trial(mod){Object.assign(p,defaults,mod);for(let i in p)$(i).value=p[i];reset()}
+function advance(n){while(n--){tick(x,p);tick(y,defaults)}draw()}
+$('base').onclick=()=>trial({});$('weak').onclick=()=>trial({q:5});$('openloop').onclick=()=>trial({r:0});$('reset').onclick=reset;$('advance').onclick=()=>advance(60);$('run').onclick=()=>{running=true;draw()};$('pause').onclick=()=>{running=false;draw()};trial({});setInterval(()=>{if(running)advance(1)},100)
+</script>
