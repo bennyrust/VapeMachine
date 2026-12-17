@@ -1,0 +1,17 @@
+﻿Role,Model,Value,Units,Input,Limit,Source
+Gas,KNF NMP 03,0.33,L/min max,Gas flow ceiling,Gas service. Wet aerosol and condensate unverified.,https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-03
+Gas,KNF NMP 05,0.45,L/min max,Gas flow ceiling,Gas service. Wet aerosol and condensate unverified.,https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-05
+Gas,KNF NMP 09,0.9,L/min max,Gas flow ceiling,Gas service. Wet aerosol and condensate unverified.,https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-09
+Gas,KNF NMP 015,1.6,L/min max,Gas flow ceiling,Gas service. Wet aerosol and condensate unverified.,https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-015
+Gas,KNF NMP 830,3.1,L/min max,Gas flow ceiling,Gas service. Wet aerosol and condensate unverified.,https://knf.com/en/in/solutions/pumps/series/diaphragm-gas-pump-nmp-830
+Gas,KNF NMP 850 HP,7,L/min max,Gas flow ceiling,Gas service. Wet aerosol and condensate unverified.,https://knf.com/en/us/solutions/pumps/series/diaphragm-gas-pump-nmp-850-hp
+Pressure,Sensirion SDP810-500Pa,500,Pa ±,Draw Δp measurement,Non-condensing air only for this study. Keep out of wet path.,https://sensirion.com/media/documents/90500156/6167E43B/Sensirion_Differential_Pressure_Datasheet_SDP8xx_Digital.pdf#page=2
+Flow,Sensirion SFM5500-2slm,2,standard L/min full scale,Flow feedback,"Gas meter. Confirm calibration conditions, pressure loss and sensitivity.",https://sensirion.com/products/catalog/SFM5500-2slm
+Flow,Sensirion SFM5500-10slm,10,standard L/min full scale,Flow feedback,"Gas meter. Confirm calibration conditions, pressure loss and sensitivity.",https://sensirion.com/products/catalog/SFM5500-10slm
+Control,Arduino Nano Every,5,PWM outputs,Timing and logging,Logic only. No direct load drive assumed.,https://docs.arduino.cc/tutorials/nano-every/getting-started/
+Valve,Bürkert 2871 #331853,0.1,mm orifice,Pulse modulation,Screen out pending Cv and pressure budget. Diameter alone gives no flow guarantee.,https://www.burkert.com/en/products/331853
+Return,KNF NF 1.5,60,mL/min max,Liquid return ceiling,Liquid service. Confirm wetted materials and low-flow stability.,https://knf.com/en/us/solutions/pumps/series/diaphragm-liquid-pump-nf-15
+Return,KNF FD 1.200,40,mL/min max,Discrete liquid return,"200 µL nominal stroke. Check actual lift, fluid and metering repeatability.",https://knf.com/en/us/solutions/pumps/series/diaphragm-liquid-pump-fd-1200
+Storage,Nalgene CE-N2019-1000,1000,mL,Receiver capacity,PETG storage reference. No pressure rating assumed.,https://documents.thermofisher.com/TFS-Assets/BPD/brochures/tiered-portfolio-nalgene-containers-brochure.pdf#page=7
+Cooling,JULABO CD-600F,600,W at +20 °C,Bath capacity,Actual heat removal depends on coupling and temperature. Separate coolant circuit.,https://www.julabo.com/en-ca/products/refrigerated-circulators/refrigerated-heating-circulators/corio-cd-600f
+Heat,IKA C-MAG HP 7,1000,W,Heat ceiling only,Hotplate reference. No equivalence to a pod heater.,https://www.ika.com/ika/pdf/flyer-catalog/20240222_POV_2024_IWC_EN_screen.pdf#page=61

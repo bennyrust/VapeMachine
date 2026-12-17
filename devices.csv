@@ -1,0 +1,17 @@
+﻿Device,Reported mode,Activation pressure Pa,Observed flow L/min,Control units,Evidence,Source
+JUUL2,Draw,95–150,0.45–0.60,30,Onset estimate only,https://reference-global.com/article/10.2478/cttr-2025-0005?tab=article
+JUUL Labs JUUL,Puff,,0.72 ± 0.144,1,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+VUSE Alto,Puff,,0.948 ± 0.066,5,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+SMOK Novo 2,Puff,,1.278 ± 0.144,1,Mode conflict,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Blu myblu,Puff,,1.38 ± 0.072,1,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+NJOY Ace,Puff,,0.36 ± 0.072,1,Mode conflict,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Uwell Caliburn,Button,,0.708 ± 0.135,1,Verify generation,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Aspire Breeze 2,Button and Puff,,0.15 ± 0.12,1,Dual mode,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Vapor4Life Titan,Puff,,0.732 ± 0.15,2,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Logic Vapes Logic Pro,Button,,0.156 ± 0.135,1,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Loontech Hyde,Puff,,0.96 ± 0.096,8,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+VUSE Vibe,Puff,,0.585 ± 0.225,1,Table uncertainty used,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+SMOK Smok Stick,Button,,0.15 ± 0.15,1,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Puff bar Puff Bar,Puff,,0.84 ± 0.24,5,Historical test,https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2021.705099/full
+Innokin Klypse Mecha,Draw,,,,Threshold unknown,https://www.innokin.com/hubfs/User%20Manual/Klypse%20Mecha-Refillable-Pod-Kit.pdf#page=4
+Vaporesso XROS 4 Nano,Dual,,,,Threshold unknown,https://store.vaporesso.com/en-it/collections/xros-series/products/xros-4-nano
