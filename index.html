@@ -1,20 +1,21 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>VapeMachine 14 · Liquid paths</title>
-<style>svg{width:100%;display:block}*{box-sizing:border-box}body{margin:0;font:14px/1.45 Arial;color:#152921;background:#fcfbf7}main{display:grid;height:100dvh;grid-template-columns:1fr 365px}aside{padding:18px;overflow:auto}article{overflow:hidden;position:relative;min-width:0}canvas{max-width:100%;position:absolute;touch-action:none}footer,header{position:absolute;left:16px;background:#ffffffdc;padding:9px;right:16px}header{top:14px}footer{bottom:14px}select,button,input{font:inherit;accent-color:#157965}button,select{padding:6px;background:white;border:1px solid #bbb;border-radius:4px}label{display:flex;align-items:center;justify-content:space-between;margin:8px 0}input{width:120px}h2{margin:0;font-size:21px}small{color:#535d59}#read{padding:12px;background:#e1eee7;margin:14px 0}a{color:#116456}summary{cursor:pointer;font-weight:bold}details{margin-top:16px}output{font-variant-numeric:tabular-nums}@media(max-width:740px){main{display:block}article{height:52dvh}aside{overflow:visible}header,footer{font-size:12px}}</style>
-<main><article id=stage><header>VapeMachine　/　14　　 <b style="color:#aa5200">Feed</b>　<b style="color:#087260">Return</b>　·　Drag to orbit</header><footer><button id=play>Run tracers</button> <button id=reset>Reset</button> <output id=clock></output><br>5 min/s · Prescribed line flow only · No verified loop</footer></article>
-<aside><h2>Liquid paths</h2>Central Vapors · Unflavored Nicotine E-Liquid Base<br>100% PG carrier · 12 mg/mL scenario<br><small>Pure PG proxy at 20 °C · 58.974 mPa·s · 1.0368 g/mL<br>Finished liquid viscosity unknown</small>
-<label>Layout<select id=layout><option value=C>C · SIMDOS 02</option><option value=D>D · Gravity</option><option value=P>D · SIMDOS 02</option></select></label>
-<label>Collector<select id=filter><option>45G</option><option>33G</option></select></label>
-<small>Parker outline only. Wet resistance unmeasured. Both share the same drain anchor.</small>
-<label>Feed ID<select id=feed><option value=2>197389 · 2 mm</option><option value=4>197384 · 4 mm</option></select></label>
-<label>Return ID<select id=liquid><option value=2>197389 · 2 mm</option><option value=4 selected>197384 · 4 mm</option></select></label>
-<label>Line test · mL/min<select id=q><option>0.03</option><option>0.1</option><option selected>0.3</option><option>1</option></select></label>
-<div id=read></div><section id=budget></section><details open><summary>Line conditions</summary><div id=sliders></div><svg id=plot viewBox="0 0 320 100"></svg>
-<small>Return viscosity · collector → bag · mPa·s</small></details>
-<details open><summary>What is being tested?</summary>
-<p>Each marker shows one line volume at the imposed rate, repeated independently. A negative drain margin or insufficient gravity feed hides that marker. Pump tracers show demand only. No prediction of pod activation, capture, leakage, pressure regulation, exposure or operating life. Gas lines and hardware are schematic. The bottle is a supply reference only. Feed compatibility remains unverified.</p>
-<p>The model scales a pure PG curve from 20 to 40 °C using the adjustable 20 °C viscosity. No data below 20 °C are extrapolated. The effect of nicotine on viscosity is unknown. This is a sensitivity test, not the product formula. Return temperature varies linearly with distance. The recovery factor changes viscosity independently of temperature. Density held constant. No shear law or phase-change data. The return factor is not a nicotine concentration.</p>
-<p>The line calculation is independent of the inventory experiment. The gauge pressure difference for the return is hydrostatic head less imposed opposition and integrated laminar loss. Feed uses the prior illustrative bag geometry. Positive pump inlet head needs a separate pressure-control check. Wet compatibility unknown.</p>
-<a href="https://www.centralvapors.com/unflavored-nicotine-e-liquid-base/">Bottle listing</a> · <a href="https://doi.org/10.1021/acs.jced.5c00274">Temperature proxy</a> · <a href="https://knf.com/fileadmin/Global_files/Downloads/Product_Lab/Operating_manuals/BA_SIMDOS02_EN_10_166267.pdf#page=38">Pump limits</a></details></aside></main>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>VapeMachine 21 · Liquid paths</title>
+<style>svg{width:100%;display:block}*{box-sizing:border-box}body{margin:0;font:14px/1.45 Arial;color:#152921;background:#fcfbf7}main{display:grid;height:100dvh;grid-template-columns:1fr 365px}aside{padding:18px;overflow:auto}article{overflow:hidden;position:relative;min-width:0}canvas{max-width:100%;position:absolute;touch-action:none}footer,header{position:absolute;left:16px;background:#ffffffdc;padding:9px;right:16px}header{top:20px}footer{bottom:20px}select,button,input{font:inherit;accent-color:#157965}button,select{padding:6px;background:white;border:1px solid #bbb;border-radius:4px}label{display:flex;align-items:center;justify-content:space-between;margin:8px 0}input{width:120px}h2{margin:0;font-size:21px}small{color:#535d59}#read{padding:12px;background:#e1eee7;margin:20px 0}a{color:#116456}summary{cursor:pointer;font-weight:bold}details{margin-top:16px}output{font-variant-numeric:tabular-nums}@media(max-width:740px){main{display:block}article{height:52dvh}aside{overflow:visible}header,footer{font-size:12px}}header,footer{background:transparent;pointer-events:none;font-size:12px}footer button{pointer-events:auto}nav{position:absolute;right:12px;top:32%;display:grid;gap:3px}nav button{font-size:11px;background:#ffffffca;border:0}nav button:hover,nav button:focus{background:#233833;color:white}aside{border-left:1px solid #ccc}button{cursor:pointer}@media(max-width:740px){header,footer{left:4px;top:0;right:0;font-size:10px}footer{top:auto;bottom:0}nav{top:20%;right:4px}nav button{padding:4px}} </style>
+<main><article id=stage><header>VapeMachine　/　21　　 <b style="color:#aa5200">Feed</b>　<b style="color:#087260">Return</b>　·　Drag to orbit</header><nav id=views></nav><footer><button id=play>Run tracers</button> <button id=reset>Reset</button> <output id=clock></output><br>5 min/s · Prescribed line flow only · Schematic hardware</footer></article>
+<aside><h2>Component audit</h2><label>View<select id=mode><option value=audit>Hardware screen</option><option value=study>Hypothetical budget</option></select></label>Central Vapors · Unflavored Nicotine E-Liquid Base<br>100% PG carrier · 12 mg/mL scenario<br><small>Pure PG proxy at 20 °C · 58.974 mPa·s · 1.0368 g/mL<br>Finished liquid viscosity unknown</small>
+<label>Layout<select id=layout><option value=C>C · SIMDOS 02</option><option value=D>D · Gravity</option></select></label>
+<label>Housing<select id=filter><option>45G</option><option>33G</option></select></label>
+<label class=hw>Cartridge family<select id=cart><option>100-25</option><option>100-12</option></select></label><label class=hw>Gas pump<select id=pump><option value=unknown>Unresolved</option><option value=830>NMP 830</option></select></label><label class=hw>Screen cSt <output id=ocst></output><input type=range id=cst min=1 max=550 value=57></label>
+<label>Feed ID<select id=feed><option value=2.1>197389 · 2.1 mm</option><option value=4>197384 · 4 mm</option></select></label>
+<label>Return ID<select id=liquid><option value=2.1>197389 · 2.1 mm</option><option value=4 selected>197384 · 4 mm</option></select></label>
+<div id=audit style="background:#f2eadd;padding:10px"></div><details><summary>Evidence · open sources</summary><div id=docs></div></details><section id=study><p>Estimated inputs · independent of hardware approval. Only layout and bores transfer.</p><div id=read></div>
+<svg viewBox="0 0 320 92" id=chart></svg>
+<small>Available mL · 0–100　/　30 days · 10 mL reserve</small>
+<label>Timing<select id=pattern><option value=even>Even</option><option value=group>Grouped</option><option value=memory>Seeded memory</option></select></label>
+<label>Fault after 12<select id=fault><option value=none>None</option><option value=flow>Signal lost</option><option value=block>Drain blocked</option></select></label>
+<div id=sliders></div><button id=save>Export timeline CSV</button>
+<p>Assumed inputs · 100 mL total · 24 bookkeeping events/day · fixed 20 °C reservoir. Housing choice affects appearance only.</p>
+<details><summary>Limits and references</summary><p>Carrier air circulation is assumed. Missed droplets can recirculate or become unavailable. No gas pressure solution, finite collector capacity, reactions or hardware validation. Heat is a single isolated mass with 100 J/K and a 20 min time constant. Line dots illustrate a separate 0.3 mL/min test. Pump delivery assumed. No exposure assessment.</p>
+<a href="https://doi.org/10.1021/acs.jced.5c00274">PG proxy</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7220912/">Droplet study</a></details> </section></aside></main>
 <script>const $=id=>document.getElementById(id)
 /*
 The MIT License
@@ -102,91 +103,239 @@ function calc(a,N=40){
  return {fresh,avg,head,feedLoss,drainLoss,feedDemand,margin:head-bias-drainLoss,prime:geo.cap[1],feedVol:geo.cap[0],displaceMin:geo.cap[1]/q,feedMin:geo.cap[0]/q,above:pos.P?level>pos.P[1]+.1100001:null,cSt:fresh/1.0368,profile,geo}
 }
 const base={T:20,Tr:20,ref:58.974,ratio:1,q:.3,bias:0,liquid:2,fill:100}
-const defaults={daily:15,days:30,capture:90,drain:95,lag:30,tau:20,split:0,hold:0}
-Object.assign(base,defaults)
-function study(a,s){
- const d=calc(a),f=calc({...a,liquid:a.feed})
- const charged=f.feedVol+d.prime+s.hold,start=a.fill-charged,reserve=10
- const need=1-(start-reserve)/(s.daily*s.days)
- const r=s.capture*s.drain/10000,step=s.daily/24
- // Constant density equivalent volumes. Nicotine is a mass tracer.
- let minimum=0,released=0,due=[];for(let j=0;j<s.days*24;j++){let i=j%24,time=Math.floor(j/24)*1440+(s.pattern==="cluster"?Math.floor(i/4)*80+i%4*2:i*20);while(due.length&&due[0]<=time){released++;due.shift()}let deficit=(j+1)*step+reserve-start;if(deficit>0)minimum=Math.max(minimum,released?deficit/(step*released):Infinity);due.push(time+s.lag)}
- let pool=Math.max(start,0),n=pool*12,lost=0,nlost=0,queue=[],last=0,h=0,peak=0,low=pool,count=0,history=[],stop=start<reserve?'Charge insufficient':''
- function release(t){
- while(queue.length&&queue[0].due<=t){let z=queue.shift();pool+=z.v;n+=z.n}
- }
- for(let day=0;day<s.days&&!stop;day++){
- for(let i=0;i<24;i++){
- const time=day*1440+(s.pattern==='cluster'?Math.floor(i/4)*80+i%4*2:i*20)
- release(time)
- if(s.fault==='flow'&&count===12){stop='Flow fault latched';break}
- if(pool-step<reserve-1e-9){stop='Reserve cutoff';break}
- let take=n*step/pool,back=take*(r+s.split/100)
- if(back<0||back>take+1e-10||back>step*r*1036.8+1e-10||take-back>step*(1-r)*1036.8+1e-10){stop='Impossible split';break}
- pool-=step;n-=take;low=Math.min(low,pool)
- lost+=step*(1-r);nlost+=take-back
- queue.push({due:time+s.lag,v:step*r,n:back})
- release(time)
- h=h*Math.exp(-(time-last)/s.tau)+1;last=time;peak=Math.max(peak,h);count++
- history.push({time,pool,h,c:n/pool})
- }
- }
- let pending=queue.reduce((t,z)=>t+z.v,0)
- release(Infinity)
- if(Math.abs(pool+lost-Math.max(0,start))>1e-7||Math.abs(n+nlost-12*Math.max(0,start))>1e-7)throw Error('Balance')
- return {minimum,charged,start,need,r,low,count,stop,peak,lost,pending,settled:pool,drift:pool?100*(n/pool/12-1):0,history}
+// V15. Equivalent mL at fixed density, minutes, Pa, J. No hardware commands.
+const params={...base,layout:'C',feed:2.1,filter:'45G',cart:'100-25',pump:'unknown',mode:'audit',cst:57,liquid:4,days:30,daily:15,dt:1,delay:30,catchRate:90,wall:5,recycle:100,gas:20,cond:5,thermal:20,pulse:20,capacity:100,selectivity:0,pattern:'even',fault:'none',seed:42}
+function schedule(a){
+ let seed=a.seed, memory=0, events=[]
+ for(let day=0;day<a.days;day++){
+ let t=0
+ for(let j=0;j<24;j++){
+ events.push(day*1440+(a.pattern==='even'?j*20:a.pattern==='group'?80*Math.floor(j/4)+2*(j%4):t))
+ seed=(1664525*seed+1013904223)>>>0
+ memory=.75*memory+.25*(seed/4294967296-.5)*2
+ t+=Math.round(14+6*memory)
+ }}
+ return events
 }
-$('budget').innerHTML='<b>Inventory study · assumed inputs</b><div id=result style="padding:10px 0"></div><svg id=hist viewBox="0 0 320 90"></svg><small>Green · available mL before delayed returns settle<br>Orange · relative heat, scaled to peak · full horizon</small><label>Timing<select id=pattern><option value=even>Even</option><option value=cluster>Grouped</option></select></label><label>Interlock<select id=fault><option>Normal</option><option value=flow>Flow lost after 12</option></select></label>'
-for(let [k,name,min,max] of [['daily','Exchange mL/day',1,30],['days','Days',1,90],['capture','Captured %',0,100],['drain','Drained % of catch',0,100],['hold','Extra trapped mL',0,30],['lag','Return delay min',0,480],['split','Tracer offset pp',-5,5],['tau','Cooling time min',1,120]])$('budget').insertAdjacentHTML('beforeend','<label>'+name+' <output id=o'+k+'></output><input type=range id='+k+' min='+min+' max='+max+' value='+defaults[k]+'></label>')
-$('budget').insertAdjacentHTML('beforeend','<small>24 accounting batches per 8 h day. Each adds one heat unit. Fixed density, mixed pool, 10 mL reserve. Offset adds percentage points to nicotine recovery only. Delay and recovery are hypothetical. Tracers run separately.</small>')
-function panel(a,d,f){
-let s={pattern:$('pattern').value,fault:$('fault').value}
-for(let k in defaults){s[k]=+$(k).value;$('o'+k).value=s[k]}
-let z=study(a,s),fmt=x=>x.toFixed(2)
-$('result').innerHTML='<b>'+ (z.stop||'Budget met')+'</b> · '+z.count+'/'+24*s.days+' batches<br>Lines + hold '+fmt(z.charged)+' mL<br>Net '+fmt(z.r*100)+'% · Required '+(z.minimum>1?'infeasible':fmt(100*z.minimum)+'%')+'<br>Lost '+fmt(z.lost)+' · In transit '+fmt(z.pending)+' mL<br>After settling '+fmt(z.settled)+' mL · Low '+fmt(z.low)+' mL<br>Nicotine concentration Δ '+(z.count?fmt(z.drift)+'%':'—')+'<br>Peak heat '+fmt(z.peak)+' units'+(d.margin<=0||(!a.pos.P&&f.feedDemand>=0)?'<br><b>Line test blocked · budget independent</b>':'')
-$('hist').innerHTML=['pool','h'].map((k,i)=>'<polyline fill="none" stroke="'+(i?'#b45a19':'#087260')+'" points="'+z.history.map(p=>[4+p.time*310/((s.days-1)*1440+480),84-76*p[k]/(i?z.peak:a.fill)].join(',')).join(' ')+'"/>').join('')
+function simulate(options={},record=false){
+ const a={...params,...options},pos=layouts[a.layout],b={...a,pos,q:1,T:20,Tr:20}
+ const f=calc({...b,liquid:b.feed}),d=calc(b)
+ const locked=f.feedVol+d.prime,initial=a.fill-locked,batch=a.daily/24
+ if(initial<10)throw Error('Insufficient charge')
+ const events=schedule(a),end=a.days*1440,history=[]
+ let pool=initial,heat=0,sink=0,peak=0,passed=0,back=0,stop='',minute=0,low=pool,pressure=0,err=0,nerr=0,eerr=0
+ // V16-17. Separate nicotine and remaining mass, both in equivalent mL.
+ let pools=[pool*12/1036.8,pool*(1-12/1036.8)],start=pools.slice()
+ let states=pools.map(()=>({v:0,m:0,w:0,c:0}))
+ let index=0,when=null,peakWet=0,peakAir=0
+ const sum=k=>states[0][k]+states[1][k]
+ const halt=s=>{if(!stop){stop=s;when=minute}}
+ while(minute<end){
+ let event=events[index]===minute
+ if(event){
+ index++
+ if(index===13&&a.fault==='flow')halt('Flow signal lost')
+ if(pool-batch<10-1e-9)halt('Reserve')
+ const required=(pos.V[1]-pos.S[1]-.0016*pool)*1036.8*9.81+f.feedLoss*a.q
+ pressure=Math.max(pressure,required)
+ if(!pos.P&&required>0)halt('Feed head')
+ if(!stop){
+ for(let i=0;i<2;i++){
+ let x=batch*pools[i]/pool
+ pools[i]-=x;states[i].v+=x*a.gas/100;states[i].m+=x*(1-a.gas/100)
+ }
+ pool-=batch;passed++;low=Math.min(low,pool)
+ heat+=a.pulse;peak=Math.max(peak,heat/a.capacity)
+ if(heat/a.capacity>20)halt('Outside PG table')
+ }}
+ peakAir=Math.max(peakAir,sum('v')+sum('m'))
+ const dt=Math.min(a.dt,end-minute,(events[index]??end)-minute)
+ const next=heat*Math.exp(-dt/a.thermal)
+ // Mean return temperature proxy. Reservoir remains at 20 C.
+ const temp=20+(heat+next)/(4*a.capacity)
+ const limit=temp>40||a.fault==='block'&&index>=13?0:Math.max(0,(d.head-a.bias)/(d.drainLoss*factor(temp)/factor(20)))
+ const wet=sum('c'),fraction=wet?Math.min(-Math.expm1(-dt/a.delay),limit*dt/wet):0
+ for(let i=0;i<2;i++){
+ let s=states[i],ret=s.c*fraction
+ s.c-=ret;pools[i]+=ret;back+=ret
+ let wall=a.wall/100,c=(1-wall)*Math.max(0,Math.min(1,(a.catchRate+(i===0?a.selectivity:0))/100)),removed=1-(1-wall-c)*a.recycle/100
+ let k=removed/2,g=1/a.cond,u=Math.exp(-g*dt),v=Math.exp(-k*dt)
+ let m=s.m*v+s.v*g*(Math.abs(k-g)<1e-10?dt*u:(u-v)/(k-g))
+ let gone=Math.max(0,s.m+s.v*(1-u)-m),caught=removed?gone*Math.min(1,c/removed):0
+ s.m=m;s.v*=u;s.c+=caught;s.w+=gone-caught
+ }
+ pool=pools[0]+pools[1];sink+=heat-next;heat=next;minute+=dt
+ peakWet=Math.max(peakWet,sum('c'));peakAir=Math.max(peakAir,sum('v')+sum('m'))
+ err=Math.max(err,Math.abs(pool+sum('c')+sum('v')+sum('m')+sum('w')-initial))
+ nerr=Math.max(nerr,Math.abs(pools[0]+Object.values(states[0]).reduce((x,y)=>x+y)-start[0])*1036.8)
+ eerr=Math.max(eerr,Math.abs(sink+heat-a.pulse*passed))
+ if(record&&(event||minute===end))history.push([minute,pool,sum('v'),sum('m'),sum('c'),sum('w'),back,heat/a.capacity,pools[0]*1036.8/pool])
+ }
+ return {passed,stop:stop||'Complete',when,locked,pool,low,back,wallStored:sum('w'),wet:sum('c'),air:sum('v')+sum('m'),peakWet,peakAir,peak,pressure,mgml:pools[0]*1036.8/pool,err,nerr,eerr,history}
+}
+const links=["https://www.parker.com/content/dam/Parker-com/Literature/Gas-Separation-and-Filtration-Division/PDF-Files/Balston_Gas_and_Liquid_Sample_Analyzer_Filters.pdf#page=34","https://www.festo.com/modules/fox/bff/occ/v2/fox_gb/articles/197389/datasheet/?lang=en_GB","https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_US/197384.pdf","https://knf.com/fileadmin/Global_files/Downloads/Product_Lab/Operating_manuals/BA_SIMDOS02_EN_11_166267.pdf","https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA121556-121559_NMP830_850-EN_0325_01.pdf"]
+const tube={2.1:{sku:197389,outer:3,min:6,flow:12,doc:1},4:{sku:197384,outer:6,min:10,flow:26,doc:2}}
+const shell={'33G':{length:114.3,series:'100-12'},'45G':{length:236.22,series:'100-25'}}
+const registry=[
+['Tube','Festo 197389','Specified','2.1 / 3 mm ID / OD · bend 6 mm minimum, 12 mm flow-relevant',1],
+['Tube','Festo 197384','Specified','4 / 6 mm ID / OD · bend 10 mm minimum, 26 mm flow-relevant',2],
+['Tube medium','Both','Unknown','Ether-based TPE-U · e-liquid compatibility unverified',1],
+['Housing','Parker 33G / 45G','Specified','2.6 in diameter · lengths 4.5 / 9.3 in · 316 SS, Pyrex, Viton · standard ½ in ports and ⅛ in drain',0],
+['Cartridge','100-12 / 100-25','Specified','33G / 45G respectively · suffix and wet curves unknown',0],
+['Housing','Both','Unknown','Capacity unknown · pressure conflict 100 vs 125 psig on pp. 31 and 34',0],
+['Feed C','KNF SIMDOS 02 FEM 1.02 S','Specified','0.03–20 mL/min nominal · water reference · 150 cSt standard · restricted mode to 500 cSt · 6 bar gauge, 2 m water suction limits',3],
+['Feed C','Exact head and valves','Unknown','Variant, compatibility, inlet control and actual delivery unresolved',3],
+['Air','KNF NMP 830','Unsupported','Manual §2.2 excludes vapours and liquids upstream of collector',4],
+['Air','Other variants','Unknown','No approval inferred across suffixes or motor variants',null],
+['Reservoir','Unselected','Unknown','Compliance, ports, usable volume and pressure unknown',null],
+['Vape','Unselected','Unknown','Draw response, sealed feed and electrical behaviour unresolved',null],
+['Control','Virtual scheduler','Estimated','24 batches/day for 30 days · no physical controller',null],
+['Fluid','Central Vapors scenario','Estimated','100 mL, 12 mg/mL · finished viscosity and composition unknown',5],
+['Fluid','Pure PG','Published','20–40 °C proxy only · no recovered fluid measurements',6],
+['Lines','C / D','Derived','Nominal volumes, bend radii and laminar pressure from illustrative routes',null],
+['Transfer','Air and collector','Estimated','All pass fractions, phase rates, opposition and delays are assumptions',7],
+['Thermal','Single node','Estimated','100 J/K, 20 min decay, fixed 20 °C reservoir · no phase energy',null]]
+links.push('https://www.centralvapors.com/unflavored-nicotine-e-liquid-base/','https://doi.org/10.1021/acs.jced.5c00274','https://pmc.ncbi.nlm.nih.gov/articles/PMC7220912/')
+function radius(pts){
+ let min=Infinity
+ for(let i=1;i<pts.length-1;i++){
+ let dist=(a,b)=>Math.hypot(...a.map((x,j)=>x-b[j]))
+ let a=dist(pts[i-1],pts[i]),b=dist(pts[i],pts[i+1]),c=dist(pts[i+1],pts[i-1]),s=(a+b+c)/2
+ let area=Math.sqrt(Math.max(0,s*(s-a)*(s-b)*(s-c)))
+ if(area>1e-14)min=Math.min(min,1000*a*b*c/(4*area))
+ }
+ return min
+}
+function gate(a){
+ const issues=[],unknown=['Wet collector curves','Tubing medium','Vape and reservoir']
+ if(String(a.pump)==='830')issues.push('NMP 830 excludes vapours and liquids')
+ else unknown.push('Gas service')
+ if(shell[a.filter].series!==a.cart)issues.push('Cartridge family mismatch')
+ if(a.layout==='C'){
+ if(a.cst>500)issues.push('Above 500 cSt')
+ else if(a.cst>150)unknown.push('Restricted viscosity mode only')
+ unknown.push('Feed delivery')
+ }
+ let paths=calc(a).geo.routes.filter(p=>p.type!=='gas')
+ let bends=paths.map(p=>{
+ let spec=tube[p.type==='feed'?a.feed:a.liquid],r=radius(p.pts)
+ if(r<spec.min)issues.push('Bend below minimum')
+ else if(r<spec.flow)unknown.push('Tight bend')
+ return Math.round(r)
+ })
+ return {status:issues.length?'Unsupported':'Unknown',issues,unknown,bends,eligible:false}
 }
 const T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(33,1,.02,35),renderer=new T.WebGLRenderer({antialias:true}),el=renderer.domElement,stage=$('stage'),V=(...a)=>new T.Vector3(...a)
 stage.prepend(el);renderer.setPixelRatio(Math.min(devicePixelRatio,1.75))
 renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=T.PCFSoftShadowMap
 scene.background=new T.Color(0xe9e8e6)
-scene.add(new T.HemisphereLight(0xffffff,0xfff4e6,1.85))
+scene.add(new T.HemisphereLight(0xffffff,0xfff4e6,1.23))
 const sun=new T.DirectionalLight(0xfffaf4,2.1);sun.position.set(-3,6,3);scene.add(sun);sun.castShadow=true
-Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2});sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.002;sun.shadow.radius=4
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2});sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.002;sun.shadow.radius=4
 const soft=new T.DirectionalLight(0xe2eeff,1.3);soft.position.set(3,2,-4);scene.add(soft)
 const mat=(color,opacity=1,metalness=0)=>new T.MeshStandardMaterial({color,metalness,roughness:.32,transparent:opacity<1,opacity,depthWrite:opacity==1})
-const white=mat(0xe7e6e2),black=mat(0x16181a),steel=mat(0x93999e,1,.67),glass=mat(0xb8d8e8,.25),edge=mat(0x91a6ac,.6),amber=mat(0xdc690a,.92),red=mat(0xd33818),blue=mat(0x1963be),hose=mat(0x77949c,.46)
+const white=mat(0xdadbd9),black=mat(0x16181a),steel=mat(0x93999e,1,.67),glass=mat(0xb8d8e8,.25),edge=mat(0x3e5055,.86),amber=mat(0xdc690a,.92),red=mat(0xd33818),blue=mat(0x1963be),hose=mat(0x77949c,.46)
 let tag='',targets=[]
 function mesh(g,m,pos){let o=new T.Mesh(g,m);o.position.set(...pos);o.castShadow=!m.transparent;o.receiveShadow=true;scene.add(o);if(tag){o.name=tag;targets.push(o)}return o}
 const box=(p,s,m)=>mesh(new T.BoxGeometry(...s),m,p),ball=(p,r,m)=>mesh(new T.SphereGeometry(r,24,16),m,p)
 function rod(a,b,r,m,r2=r){let u=V(...a),v=V(...b),o=mesh(new T.CylinderGeometry(r2,r,u.distanceTo(v),32),m,u.clone().lerp(v,.5).toArray());o.quaternion.setFromUnitVectors(V(0,1,0),v.sub(u).normalize());return o}
 const post=(a,b,c,d,r,m,r2)=>rod([a,b,c],[a,d,c],r,m,r2)
-box([0,-.051,0],[21,.1,21],mat(0xb7b5b1))
-let start=scene.children.length,lines=[],rot=.32,tilt=.25,zoom=1,drag,t=0,playing=false,last=0
+const floorMat=mat(0xbcb9b4);floorMat.roughness=1;floorMat.envMapIntensity=.03;box([0,-.051,0],[44,.1,44],floorMat);scene.fog=new T.FogExp2(0xe9e8e6,.055)
+let start=scene.children.length,lines=[],rot=.35,tilt=.28,zoom=1,drag,t=0,playing=false,last=0
 const green=mat(0x127669),dark=mat(0x34434c)
+const ivory=mat(0xe2dfda),rubber=mat(0x222526),alloy=mat(0xd2d4d4,1,.92),fluid=mat(0xd99e43,.72),lcd=mat(0x72bcb6)
+ivory.roughness=.86;alloy.roughness=.17;steel.roughness=.21;glass.roughness=.05;glass.side=T.DoubleSide
+function texture(w,h,paint){
+ const c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'))
+ let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return map
+}
+const studio=texture(1024,512,c=>{
+ c.fillStyle='#444549';c.fillRect(0,0,1024,512)
+ for(let x of [30,95,350,620,875]){c.fillStyle='#fff';c.fillRect(x,50,x===350?170:42,270)}
+ c.fillStyle='#afaead';c.fillRect(0,320,1024,192)
+})
+studio.mapping=T.EquirectangularReflectionMapping;scene.environment=studio
+for(let m of [white,ivory,black,dark,amber,green])m.envMapIntensity=.25
+const contact=new T.MeshBasicMaterial({map:texture(128,128,c=>{
+ const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#201d19aa');g.addColorStop(.55,'#201d1930');g.addColorStop(1,'#201d1900');c.fillStyle=g;c.fillRect(0,0,128,128)
+}),transparent:true,depthWrite:false})
+function shade(x,y,z,w){mesh(new T.PlaneGeometry(w,w),contact,[x,y+.0005,z]).rotation.x=-Math.PI/2}
+function rounded(p,s,m,r=.006){
+ let g=new T.BoxGeometry(...s,10,10,10),a=g.attributes.position,n=g.attributes.normal
+ let b=V(...s).multiplyScalar(.5).subScalar(r)
+ for(let i=0;i<a.count;i++){
+ let v=V().fromBufferAttribute(a,i),q=v.clone().clamp(b.clone().negate(),b),u=v.sub(q).normalize()
+ q.addScaledVector(u,r);a.setXYZ(i,...q.toArray());n.setXYZ(i,...u.toArray())
+ }
+ return mesh(g,m,p)
+}
+let focus='All'
+for(let k of ['All','Reservoir','Feed','Vape','Gas','Collector']){
+ let btn=document.createElement('button');btn.textContent=k;btn.id='view'+k
+ btn.onclick=()=>{focus=k;zoom=1;rot=k==='All'?.35:.48;tilt=k==='All'?.28:.19}
+ $('views').append(btn)
+}
+
 function rebuild(a,r){
  for(let o of scene.children.slice(start)){scene.remove(o);o.geometry.dispose()}
  lines=[]
  let {S,V:v,P,G,D}=a.pos
- function baseFor([x,y,z],w){box([x,y/2,z],[w,y,w],white)}
- function stand([x,y,z],h){post(x+.12,.01,z,y+h,.009,steel);post(x+.12,0,z,.02,.14,black);rod([x,y+h,z],[x+.12,y+h,z],.006,steel)}
- stand(S,.32);box([S[0],S[1]+.145,S[2]],[.19,.29,.075],glass)
- let h=.0016*a.fill;box([S[0],S[1]+h/2,S[2]],[.18,h,.065],amber)
- post(S[0],S[1]-.045,S[2],S[1],.008,steel)
- stand(v,.05);box(v,[.16,.1,.055],dark)
- if(P){baseFor(P,.35);box([P[0],P[1]+.1,P[2]],[.25,.2,.21],white);box([P[0],P[1]+.12,P[2]+.11],[.19,.09,.01],dark)}
- baseFor(G,.31);post(G[0],G[1],G[2],G[1]+.17,.05,black)
- rod([G[0],G[1]+.15,G[2]],[G[0]+.1,G[1]+.15,G[2]],.01,steel)
+ function baseFor([x,y,z],w){
+ shade(x,0,z,w*2.3);box([x,.009,z],[w-.025,.018,w-.025],rubber)
+ rounded([x,(y+.018)/2,z],[w,y-.018,w],ivory,.002)
+ shade(x,y,z,w*.93)
+ }
+ function stand([x,y,z],h){
+ let l=x+.12
+ shade(l,0,z,.5);post(l,0,z,.012,.135,rubber);post(l,.012,z,.019,.132,steel)
+ post(l,.019,z,y+h+.022,.008,alloy);post(l,.02,z,.075,.019,steel)
+ post(l,y+h-.019,z,y+h+.017,.016,rubber);rod([x,y+h,z],[l,y+h,z],.006,alloy)
+ rod([l,y+h,z],[l,y+h,z+.032],.006,steel)
+ }
+ let [sx,sy,sz]=S
+ stand(S,.32);rounded([sx,sy+.145,sz],[.19,.29,.042],glass,.018)
+ rounded([sx,sy+.081,sz],[.182,.16,.032],fluid,.014)
+ for(let i=0;i<11;i++)box([sx-.047,sy+.03+.022*i,sz+.0215],[i%2?.014:.026,.0016,.001],rubber)
+ for(let dx of [0,.045])post(sx+dx,sy+.283,sz,sy+.3,.011,steel)
+ post(sx,sy+.3,sz,sy+.322,.004,alloy)
+ post(sx,sy-.045,sz,sy,.008,steel);post(sx,sy-.018,sz,sy+.004,.014,rubber)
+ let [vx,vy,vz]=v
+ stand(v,.04);rounded(v,[.117,.041,.026],steel,.012)
+ rounded([vx-.058,vy,vz],[.046,.035,.022],rubber,.009)
+ box([vx,vy,vz+.013],[.027,.003,.001],lcd)
+ post(vx,vy-.035,vz,vy-.018,.006,rubber);post(vx,vy+.018,vz,vy+.04,.006,alloy)
+ if(P){
+ let [x,y,z]=P;baseFor(P,.35)
+ rounded([x,y+.101,z],[.24,.19,.205],white,.015)
+ rounded([x,y+.107,z+.1],[.213,.143,.023],dark,.01)
+ box([x-.028,y+.12,z+.112],[.105,.057,.002],lcd)
+ for(let i=0;i<4;i++)box([x-.07+i*.027,y+.058,z+.113],[.019,.01,.005],white)
+ rod([x+.064,y+.111,z+.11],[x+.064,y+.111,z+.135],.026,alloy)
+ for(let i=0;i<9;i++)box([x+.1201,y+.046+i*.01,z-.028],[.001,.003,.076],rubber)
+ }
+ let [gx,gy,gz]=G;baseFor(G,.31)
+ post(gx,gy,gz,gy+.17,.047,rubber)
+ post(gx,gy+.014,gz,gy+.111,.048,steel)
+ for(let i=0;i<6;i++)post(gx,gy+.109+i*.005,gz,gy+.112+i*.005,.051,dark)
+ rounded([gx,gy+.15,gz],[.097,.04,.092],rubber,.008)
+ rod([gx,gy+.15,gz],[gx+.1,gy+.15,gz],.008,alloy)
  let [x,y,z]=D;stand(D,.42)
- let top=y+.415,low=top-(a.filter==='45G'?.325:.205)
- post(x,low,z,top,.078,glass);post(x,low+.045,z,top,.043,white);post(x,top,z,top+.04,.081,steel)
- post(x,low-.02,z,low,.023,steel,.078);post(x,y,z,low-.02,.009,steel)
- post(x,top+.04,z,y+.714,.018,edge)
- rod([x,y+.654,z],[x+.046,top+.04,z],.009,edge)
+ let top=y+.42,low=top-shell[a.filter].length/1000
+ post(x,low,z,top-.023,.03302,glass)
+ post(x,low+.01,z,top-.022,.015,a.cart===shell[a.filter].series?white:amber)
+ for(let i=0;i<20;i++){let theta=i*Math.PI/10;post(x+.015*Math.sin(theta),low+.012,z+.015*Math.cos(theta),top-.024,.0013,ivory)}
+ post(x,top-.023,z,top,.03302,alloy)
+ for(let h of [low,top-.035]){post(x,h,z,h+.008,.032,steel);post(x,h+.008,z,h+.011,.032,rubber)}
+ post(x,y,z,low,.005,steel);post(x,low-.02,z,low,.011,alloy)
+ post(x,top,z,y+.714,.006,steel);rod([x,y+.654,z],[x+.026,top,z],.005,steel)
  for(let path of r.geo.routes){
  let gas=path.type==='gas',b=gas?4:path.type==='feed'?a.feed:a.liquid
  let curve=new T.CatmullRomCurve3(path.pts.map(pt=>V(...pt)))
- mesh(new T.TubeGeometry(curve,48,.003*b,8),gas?edge:path.type==='feed'?amber:green,[0,0,0])
+ for(let end of [0,1]){
+ let at=d=>curve.getPointAt(end+(end?-1:1)*d/path.len).toArray()
+ rod(at(0),at(.018),.008,alloy);rod(at(.013),at(.021),.006,rubber)
+ }
+ mesh(new T.TubeGeometry(curve,48,gas?.002:tube[b].outer/2000,8),gas?edge:path.type==='feed'?amber:green,[0,0,0])
  if(!gas)lines.push({curve,path,dot:ball([0,0,0],.021,black)})}
  renderer.shadowMap.needsUpdate=true
 }
@@ -196,33 +345,48 @@ el.onpointerup=el.onpointercancel=()=>drag=null
 el.onwheel=e=>{e.preventDefault();zoom=Math.min(2,Math.max(.4,zoom*Math.exp(e.deltaY*.001)))}
 new ResizeObserver(()=>{renderer.setSize(stage.clientWidth,stage.clientHeight);cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix()}).observe(stage)
 function frame(now){
- const r=4.65*zoom*Math.max(1,1.15/cam.aspect)
- cam.position.set(r*Math.cos(tilt)*Math.sin(rot),1.04+r*Math.sin(tilt),r*Math.cos(tilt)*Math.cos(rot));cam.lookAt(0,1.04,0)
+ let {S,V:v,D,G,P}=state.a.pos
+ $('viewFeed').hidden=!P
+ if(!P&&focus==='Feed')focus='All'
+ let [pos,h,dist]={All:[[0,0,.12],state.a.layout==='D'?1.13:.87,state.a.layout==='D'?5.5:4.45],Reservoir:[S,.14,.89],Collector:[D,.31,.76],Feed:[P,.11,.83],Gas:[G,.09,.63],Vape:[v,0,.48]}[focus]
+ let c=V(...pos);c.y+=h
+ const r=dist*zoom*Math.max(1,1.04/cam.aspect)
+ cam.position.set(r*Math.cos(tilt)*Math.sin(rot),r*Math.sin(tilt),r*Math.cos(tilt)*Math.cos(rot)).add(c);cam.lookAt(c)
  if(playing)t+=Math.min(.1,(now-last)/1000)*5
  last=now
  for(let o of lines){
  const ret=o.path.type==='drain',fs=lines.filter(i=>i.path.type==='feed')
  let l=ret?1:o.path.len/state.f.geo.lf,off=ret||o===fs[0]?0:1-l
  let frac=(t/(ret?state.d.displaceMin:state.f.feedMin))%1
- o.dot.visible=(ret?state.d.margin>0:state.a.pos.P||state.f.feedDemand<0)&&frac>=off&&frac<off+l
+ o.dot.visible=state.a.mode==='study'&&(ret?state.d.margin>0:state.a.pos.P||state.f.feedDemand<0)&&frac>=off&&frac<off+l
  if(o.dot.visible)o.dot.position.copy(o.curve.getPointAt((frac-off)/l))}
  $('clock').textContent=t.toFixed(1)+' min'
  renderer.render(scene,cam);requestAnimationFrame(frame)
 }
-let state
-const sliders={T:['Reservoir °C',20,40,1],Tr:['Drain inlet °C',20,40,1],ref:['μ at 20 °C',20,200,.001],ratio:['Recovery factor ×',.5,2,.1],bias:['Opposition Pa',0,4500,50],fill:['Bag fill mL',20,160,5]}
-for(let [k,[name,min,max,step]] of Object.entries(sliders))$('sliders').insertAdjacentHTML('beforeend','<label>'+name+' <output id=o'+k+'></output><input id='+k+' type=range min='+min+' max='+max+' step='+step+' value='+base[k]+'></label>')
+$('docs').innerHTML=registry.map(([role,id,status,n,i])=>'<p><b>'+role+' · '+status+'</b><br>'+ (i===null?id:'<a target=_blank rel=noopener href="'+links[i]+'">'+id+'</a>')+'<br>'+n+'</p>').join('')
+let state,run
+for(let [k,label,max,min=0,step=1] of [['daily','Exchange mL/day',30,1],['catchRate','Catch per pass %',100],['recycle','Misses recycled %',100],['wall','Wall per pass %',100],['bias','Opposition Pa',4500,0,25],['delay','Drain τ min',480,1],['gas','Initial vapour %',100],['cond','Condensation τ min',60,1],['pulse','Heat J/event',400,0,10],['selectivity','Nicotine catch Δ pp',10,-10]]){
+$('sliders').insertAdjacentHTML('beforeend','<label>'+label+' <output id=o'+k+'></output><input type=range id='+k+' min='+min+' max='+max+' step='+step+' value='+params[k]+'></label>')}
 function update(){
- const id=$('layout').value,pos=id==='P'?{...layouts.D,P:layouts.C.P}:layouts[id],a={pos,filter:$('filter').value}
- for(let k of [...Object.keys(sliders),'q','liquid','feed']){a[k]=+$(k).value;if($('o'+k))$('o'+k).value=a[k]}
- const d=calc(a),f=calc({...a,liquid:a.feed});state={d,f,a}
- $('read').innerHTML='Fresh '+f.fresh.toFixed(1)+' · Return mean '+d.avg.toFixed(1)+' mPa·s<br>Feed '+f.feedVol.toFixed(2)+' mL · Drain '+d.prime.toFixed(2)+' mL<br>'+ (pos.P?'Feed demand ':'Gravity margin ')+Math.round(f.feedDemand*(pos.P?1:-1))+' Pa<br><b>Return margin '+Math.round(d.margin)+' Pa</b> · '+(d.margin>0?'positive':'stalled')+'<br>Fresh '+f.cSt.toFixed(1)+' cSt'+(f.above?'<br>Positive inlet head · valve unresolved':'')+(pos.P&&f.cSt>500?'<br>Outside viscosity range':'')
- let hi=Math.max(...d.profile)*1.15
- $('plot').innerHTML='<polyline stroke="#087260" stroke-width="2" fill="none" points="'+d.profile.map((x,i)=>[10+i*7.6,95-80*x/hi].join(',')).join(' ')+'"/><text x="10" y="18">'+d.profile[0].toFixed(1)+'</text><text x="265" y="18">'+d.profile.at(-1).toFixed(1)+'</text>'
- panel(a,d,f);t=0;rebuild(a,d)
+ let a={...params}
+ document.querySelectorAll('select,input').forEach(e=>{a[e.id]=isNaN(+e.value)?e.value:+e.value;if($('o'+e.id))$('o'+e.id).value=e.value})
+ a.pos=layouts[a.layout]
+ let d=calc(a),f=calc({...a,liquid:a.feed})
+ state={a,d,f};t=0;rebuild(a,d)
+ let h=gate(a),audit=a.mode==='audit'
+ $('study').hidden=audit;$('play').hidden=audit;$('clock').hidden=audit
+ document.querySelectorAll('.hw').forEach(e=>e.style.display=audit&&(e.querySelector('input')===null||a.layout==='C')?'flex':'none')
+ $('filter').disabled=!audit
+ $('audit').innerHTML='<b>'+(audit?h.status+' · hardware run withheld':'Hypothesis only')+'</b><br>Line charge '+(f.feedVol+d.prime).toFixed(2)+' mL · feed '+f.feedVol.toFixed(2)+' mL<br>Min. sampled bend '+Math.min(...h.bends)+' mm'+(audit?'<br>'+shell[a.filter].length+' mm housing · requires '+shell[a.filter].series+' series<br>'+[...h.issues,...h.unknown].join(' · '):'')
+ if(audit){run=null;playing=false;$('play').textContent='Run tracers';return}
+ run=simulate({layout:a.layout,feed:a.feed,liquid:a.liquid,...Object.fromEntries([...document.querySelectorAll('#study input,#study select')].map(e=>[e.id,isNaN(+e.value)?e.value:+e.value]))},true)
+ let r=run,F=n=>n.toFixed(2)
+ $('read').innerHTML='<b>'+r.stop+' · '+r.passed+'/720</b><br>Pool '+F(r.pool)+' · minimum '+F(r.low)+' mL<br>Returned '+F(r.back)+' · trapped '+F(r.wallStored)+' mL<br>Collector '+F(r.wet)+' · peak '+F(r.peakWet)+' mL<br>Peak airborne '+F(r.peakAir)+' mL equiv.<br>Pool '+F(r.mgml)+' mg/mL · peak Δ '+F(r.peak)+' K<br>Cold drain margin '+Math.round(d.margin)+' Pa'+(d.margin<=0?' · line test blocked':'')+(a.catchRate+a.selectivity>100||a.catchRate+a.selectivity<0?'<br>Tracer capture clipped to 0–100%':'')
+ $('chart').innerHTML='<path stroke="#b87744" d="M0 81H320"/><polyline fill="none" stroke="#087260" stroke-width="2" points="'+r.history.map(p=>[p[0]/135,90-.9*p[1]].join(',')).join(' ')+'"/>'
 }
-document.querySelectorAll('input,select').forEach(e=>e.oninput=update)
+document.querySelectorAll('input,select').forEach(e=>e.onchange=update)
+$('save').onclick=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob([['minute,pool_ml,vapour_eq_ml,mist_eq_ml,collector_ml,trapped_ml,cumulative_return_ml,delta_K,mg_per_ml',...run.history].join('\n')]));l.download='timeline.csv';l.click()}
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Run tracers'}
-$('reset').onclick=()=>{playing=false;$('play').textContent='Run tracers';document.querySelectorAll('input').forEach(e=>e.value=base[e.id]);document.querySelectorAll('select').forEach(e=>e.selectedIndex=e.id==='liquid'?1:e.id==='q'?2:0);rot=.32;tilt=.25;zoom=1;update()}
+$('reset').onclick=()=>{playing=false;$('play').textContent='Run tracers';document.querySelectorAll('input,select').forEach(e=>e.value=params[e.id]??'45G');focus="All";rot=.35;tilt=.28;zoom=1;update()}
 update();requestAnimationFrame(frame)
 </script>
