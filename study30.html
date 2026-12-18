@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>VapeMachine 30</title><style>body{max-width:760px;margin:4vh auto;padding:1em;font:16px/1.55 system-ui;color:#253932;background:#fafaf7}h2{font-size:21px;border-top:1px solid #bbb;padding-top:1em}td{padding:8px;border-bottom:1px solid #bbb}table{font-size:14px;width:100%}@media(max-width:510px){td{display:block}}</style>
+<h1>VapeMachine 30 · virtual studies
+</h1>
+<p>Open VapeMachine30.html in WebGL. Start with Position and switch layouts. For inventory choose Hypothetical budget and Replay. Reset restores the hardware screen. Run bash build.sh with Node, then CHROMIUM=/path/to/chromium python test.py with Playwright. The build generates suite.js and CSVs. registry.json contains rows [role,part,status,description,zero-based link index]. No physical control. The experimental defaults are scenarios, never device setpoints.
+</p>
+<p>
+</p>
+<h2>22–23 · architecture and evidence
+</h2>
+<p>screen.csv crosses C and D, two gas positions, two bores on each line, two housings, two cartridge families and three pump states including an empty slot. A wrong family blocks either position. Upstream wet service conflicts with both pump manuals. Downstream has unknown residual aerosol and vapour. No selection qualifies. The non-condensing sensor is a dry bench reference only. Pressure taps, wiring, electronics, exact pod, reservoir compliance, fitted dimensions and cartridge grade remain unresolved. The evidence drawer links to the documents. No rated dry flow interpreted as wet performance.
+</p>
+<p>
+</p>
+<h2>24 · independent gas experiment
+</h2>
+<p>network.js uses three constant volumes (4 mm bore routed volumes plus 30 mL assumed per node), fixed 101325 Pa reference and isothermal gas. Gauge-pressure changes equal reference pressure times net reference-volume transfer divided by node volume. Each branch flow equals pressure difference plus any ideal source head divided by resistance. Assumptions in Pa·s/mL are 600 for source device restriction, 400 for drive branch and adjustable collector resistance. The optional signed exchange with ambient at node 2 uses 5000 Pa·s/mL. Negative loss means net ingress. gas.csv records absolute peak gauge magnitude, flow through device at 1 s, sealed steady reference, signed exchange and time refinement. Node 2 follows the second element so leak location changes with order. This test excludes activation, wet loading, pressure-dependent source curves and feedback to the slow model. Series order alone cannot change steady sealed flow at fixed total resistance. Volume divided by flow estimates turnover only during steady throughflow.
+</p>
+<p>
+</p>
+<h2>25–26 · slow inventory and heat
+</h2>
+<p>coupled.js tracks nicotine and residual mass at 1036.8 mg/mL equivalent. Hypothetical 12 mg/mL charge, 10 mL reserve, liquid lines fully committed. Instantaneous withdrawals are bookkeeping batches. No chemical reaction model. Mist can evaporate with first-order coefficient slider/100 per minute. Vapour converts to mist with rate 1/cond. Each mist encounter has wall fraction w, catch (1-w)c and suspended carryover (1-w)(1-c)r. Encounter rate 0.5/min. Mobile loss is an assumed fraction of ALL unavailable material routed to a surface film with 60 minute release time into the collector. The rest is permanently inaccessible. Drainage is exponential capped by laminar gravity flow. Exceeding the assumed collector threshold latches off new events after the step. Accumulation can continue. This is no spill or containment model.
+</p>
+<p>Thermal chain body, air, tubing, collector and bag. Capacities [100,20,60,90,200] J/K. Pair conductance 2 J/min/K with conservative sequential exchanges. Ambient sink at 20 °C, decay times [20,4,10,25,45] min. Return viscosity uses mean bag and collector temperature via pure PG proxy. Feed reference stays at 20 °C. No latent heat, gas heating feedback or measured coefficients. Numerical closure covers only the modeled ledger.
+</p>
+<p>
+</p>
+<h2>27–28 · representation
+</h2>
+<p>Two adjustable vertical offsets recalculate line geometry. Overlap checks compare simplified body envelopes only and omit supports, ports and tube collisions. Fittings and unconfirmed parts are illustrative. No CAD or CFD. Replay loops recorded batch and half-hour samples at up to 40 rows/s. Levels show pool/100 mL and catch/threshold, clipped visually. CSV contains actual values. Adaptive timing uses seeded noise, memory, fatigue and an eight-hour rhythm with 24 events per day. No learning, pharmacology or actuator connection.
+</p>
+<p>
+</p>
+<h2>29 · verification
+</h2>
+<p>runs.csv includes 22 deterministic cases and 32 paired stress draws, seed 33. Both completed 20, only C 5, only D 1, neither 6. No probability or hardware ranking. Five C-only cases crossed D&#x27;s collector threshold. The D-only case hit C&#x27;s reserve. At half mobile loss and evaporation rate 0.02/min, C final pool was 70.4531 mL across 1, 0.5 and 0.25 min steps. Peak collector changed from 1.0544 to 1.0412 mL. Treat threshold cases as unresolved within step uncertainty. In the dry pulse sweep the largest change in 1 s flow with half timestep was below 0.000012 mL/s. checks.txt reports maximum errors in mL, mg and J. Passing conservation does not establish correctness of assumptions.
+</p>
+<h2>30 · Validation priorities</h2><p>Predefine measurement uncertainty and acceptable error before fitting. Keep one complete independent run out of calibration for each condition. Compare time histories and residuals, including peaks and delays. An inert surrogate can test the mechanics only.</p><table>
+<tr><td>priority</td><td>question</td><td>required_record</td><td>decision</td></tr>
+<tr><td>1</td><td>Is any gas path supported?</td><td>Exact part revision and manufacturer medium confirmation for every wetted stage</td><td>Keep blocked if absent</td></tr>
+<tr><td>2</td><td>What pressure is available?</td><td>Calibrated dry inert bench pressure and flow traces with time and uncertainty</td><td>Check held-out pressure waveform and relaxation</td></tr>
+<tr><td>3</td><td>Does catch drain fast enough?</td><td>Inert surrogate timed inlet bypass retained wall and returned mass with wet pressure trace</td><td>Reject unexplained mass residual outside combined uncertainty</td></tr>
+<tr><td>4</td><td>What is accessible?</td><td>Reservoir pressure versus remaining volume and line priming mass</td><td>Replace fixed reserve and level law only after repeatability check</td></tr>
+<tr><td>5</td><td>Does temperature alter flow?</td><td>Independent node temperature histories and material property curves</td><td>Check held-out cooling and peak predictions</td></tr>
+<tr><td>6</td><td>Can geometry be trusted?</td><td>CAD revisions fitting locations and clearance scans</td><td>Resolve interference before physical integration</td></tr>
+<tr><td>7</td><td>What can be claimed?</td><td>Independent containment electrical materials and exposure review</td><td>No public operation inferred from model</td></tr>
+</table>
