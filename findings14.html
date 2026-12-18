@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VapeMachine 14 · Findings</title><style>body{max-width:680px;margin:6vh auto;padding:16px;font:17px/1.55 system-ui;color:#15342d;background:#faf9f5}td,th{text-align:left;border-bottom:1px solid #bccdc7;padding:8px}table{width:100%}h2{font-size:20px;margin-top:32px}</style>
+<small>VAPEMACHINE　 /　14　 /　VIRTUAL STUDY</small>
+<h1>When does the reservoir run short?</h1>
+<p>With the assumed 85.5% net return, both layouts sustain the 30-day inventory budget at 30 minutes of delay. At eight hours of delay, only D does. The difference comes from liquid committed to the longer lines in C.</p>
+<table><tr><th>Model output<th>C · pumped<th>D · gravity
+<tr><td>Line charge<td>16.40 mL<td>7.97 mL
+<tr><td>Drain margin¹<td>3,932 Pa<td>2,519 Pa
+<tr><td>Minimum net return · 30 min<td>83.88%<td>82.00%
+<tr><td>Minimum net return · 8 h<td>86.53%<td>84.59%
+<tr><td>Settled pool · 30 min delay<td>18.35 mL<td>26.78 mL</table>
+<p>¹ Separate bare-line test at 0.3 mL/min, 20 °C, pure PG viscosity proxy and zero added opposition. An imposed 3,000 Pa would stall D at this rate while C retains 932 Pa. Neither calculation verifies continuous feed or wet collector performance.</p>
+<h2>Reproduce the crossover</h2>
+<p>Reset. Change Return delay to 480 min. Switch C to D. Baseline assumptions are 100 mL total, 2 mm feed, 4 mm return, 10 mL reserve, 15 mL exchanged daily in 24 equal batches, 90% capture and 95% drainage. The model checks reserve before each return from that batch. Late liquid can arrive after the cutoff.</p>
+<h2>What bulk volume misses</h2>
+<p>At the default 30-minute delay, vary nicotine recovery by ±2 percentage points relative to bulk recovery. In C the same final 18.35 mL corresponds to a concentration change of −18.94% to +23.34%. In D the range is −15.70% to +18.61%. These deliberately imposed differences demonstrate why a volume measurement alone cannot establish composition. They are not estimated chemical changes.</p>
+<h2>Timing matters</h2>
+<p>Grouping the same daily exchange raises peak modeled heat from 1.58 to 3.53 units with a 20-minute cooling time constant. This tests timing sensitivity only. Actual temperatures require heat input, heat capacity and cooling measurements.</p>
+<h2>Evidence boundary</h2>
+<p>969 of 1,728 hypothetical budgets completed. The grid weights arbitrary scenarios equally, so the count has no probability interpretation. A separate inverse calculation matched every cutoff classification. Balance checks track bulk and nicotine, including delayed returns. Injected flow loss stops the virtual sequence after 12 batches.</p>
+<p>Next measurements in order of decision value are usable drained mass versus time, pressure drop as the collector wets, and paired fresh and returned liquid composition and viscosity. Device activation, shutoff, sealed feed behavior, gas pressure, containment and service life remain unverified. No physical operating or exposure conclusions follow.</p>
