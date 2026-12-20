@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>V69 · 3D architecture</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>V70 · 3D architecture</title>
 <style>body{margin:0}#stage{height:100vh;background:#e9e8e6;overflow:hidden}canvas{touch-action:none}nav{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:4px;flex-wrap:wrap}button{padding:6px 9px;background:#ffffffd9;border:none;cursor:pointer;font:12px Arial}button:hover{color:blue}button[aria-pressed=true]{background:#0000ff;color:white}button{padding:7px 10px;line-height:1.2}button:focus-visible{outline:2px solid blue}canvas:focus{outline:none}nav{pointer-events:none}button{pointer-events:auto}@media(max-width:490px){nav{top:6px;left:5px;right:5px;gap:3px}button{font-size:11px;padding:6px}}#msg{position:absolute;left:12px;bottom:12px;font:13px Arial}</style>
 <div id=stage><nav id=views></nav><div id=msg>3D preview requires WebGL</div></div><script>/*The MIT License
 
@@ -297,9 +297,11 @@ function texture(w,h,paint){
  let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return map
 }
 const studio=texture(1024,512,c=>{
- c.fillStyle='#444549';c.fillRect(0,0,1024,512)
+ let sk=c.createLinearGradient(0,0,0,512)
+ ;[[0,'#f4f5f6'],[.24,'#cacfce'],[.465,'#686963'],[.53,'#414244'],[.63,'#94928e'],[1,'#c9c7c2']].forEach(([t,v])=>sk.addColorStop(t,v))
+ c.fillStyle=sk;c.fillRect(0,0,1024,512)
  for(let x of [30,95,350,620,875]){c.fillStyle='#fff';c.fillRect(x,50,x===350?170:42,270)}
- c.fillStyle='#afaead';c.fillRect(0,320,1024,192)
+ c.fillStyle='#181c21';for(let i of [162,536,788])c.fillRect(i,157,53,143);c.fillStyle='#e9ecee';c.fillRect(0,292,1024,25);c.fillStyle='#34393b';c.fillRect(0,356,1024,32); c.fillStyle='#f6f8ff';c.fillRect(110,82,32,173); c.fillRect(237,105,36,175); c.fillRect(670,132,66,130)
 })
 studio.mapping=T.EquirectangularReflectionMapping;scene.environment=studio
 for(let m of [white,ivory,black,dark,amber,green])m.envMapIntensity=.25
@@ -342,7 +344,7 @@ function grain(m,type,repeat,amount){
  m.map=map;m.bumpMap=map;m.bumpScale=type==='steel'?.000045:.00018
 }
 const paper=mat(0xf2eee5),porcelain=mat(0xfafbf9)
-grain(floorMat,'stone',[18,18],19);floorMat.color.setHex(0xe4e1da);floorMat.map.repeat.set(6,6);floorMat.bumpScale=.00007
+grain(floorMat,'stone',[18,18],19);floorMat.color.setHex(0xe0dfdc);floorMat.map.repeat.set(4,4);floorMat.bumpScale=.00007
 grain(steel,'steel',[1,1],17);steel.color.setHex(0xc9ced2)
 grain(ivory,'plaster',[1,1],11);ivory.color.setHex(0xffffff)
 grain(paper,'fiber',[1,2],41);grain(rubber,'rubber',[1,1],48);grain(white,'plastic',[1,1],15)
@@ -367,6 +369,246 @@ function collar(x,y,z,r){
  for(let i=0;i<4;i++)ring(x,y-.006-i*.0016,z,r*.72,.00062,steel)
 }
 
+// V70 visual support study. Geometry in scene units only, never shop dimensions.
+const satin=mat(0xdee1e2,1,.84), crease=mat(0xe7e6e1,1,.92), backSteel=mat(0xb1b3b4,1,.74)
+satin.roughness=.215; crease.roughness=.2;backSteel.roughness=.36
+const brush=texture(512,256,c=>{
+ let img=c.createImageData(512,256)
+ for(let y=0;y<256;y++){
+  let tone=231+(randTex()-.5)*14
+  for(let x=0;x<512;x++){
+   let v=tone+(randTex()-.5)*8+2*Math.sin(x*.055+y*.48)
+   img.data.set([v,v,v,255],(y*512+x)*4)
+  }
+ }
+ c.putImageData(img,0,0)
+})
+brush.wrapS=brush.wrapT=T.RepeatWrapping;brush.anisotropy=4
+satin.map=brush;backSteel.map=brush
+const deckMetal=satin.clone()
+deckMetal.name='Satin stainless / formed sheet'
+deckMetal.roughness=.267
+const deckMap=texture(1024,512,c=>{
+ c.drawImage(brush.image,0,0,1024,512)
+ const g=c.createLinearGradient(0,0,1024,158)
+ for(const [x,v] of [[0,0],[.15,.03],[.43,.18],[.52,.025],[.68,0],[.93,.11],[1,.02]])g.addColorStop(x,'rgba(21,31,42,'+v+')')
+ c.fillStyle=g;c.fillRect(0,0,1024,512)
+})
+deckMap.anisotropy=8;deckMap.wrapT=T.RepeatWrapping;deckMetal.map=deckMap
+satin.name='Satin stainless / profiles';crease.name='Polished edge';backSteel.name='Steel channel'
+const frameParts=[]
+function part(o,name){
+ o.userData.support=name
+ o.name='Frame / '+name
+ frameParts.push(o)
+ return o
+}
+function panel(name,p,sz,m=satin){return part(box(p,sz,m),name)}
+// Rolled square-section rails. Lengthwise UVs make the brushing follow the member.
+function rail(name,a,b,width=.029,height=width,m=satin){
+ let v=V(...b).sub(V(...a)),L=v.length(),u=width*.5,h=height*.5,r=Math.min(.0025,u*.38,h*.38)
+ let shape=new T.Shape()
+ shape.moveTo(-u+r,-h);shape.lineTo(u-r,-h);shape.quadraticCurveTo(u,-h,u,-h+r)
+ shape.lineTo(u,h-r);shape.quadraticCurveTo(u,h,u-r,h);shape.lineTo(-u+r,h)
+ shape.quadraticCurveTo(-u,h,-u,h-r);shape.lineTo(-u,-h+r);shape.quadraticCurveTo(-u,-h,-u+r,-h)
+ const g=new T.ExtrudeGeometry(shape,{depth:L,bevelEnabled:false,curveSegments:4})
+ const p=g.attributes.position,uv=g.attributes.uv
+ for(let i=0;i<p.count;i++)uv.setXY(i,p.getZ(i)*1.55,(p.getX(i)+p.getY(i))*4)
+ const o=mesh(g,m,a)
+ o.quaternion.setFromUnitVectors(V(0,0,1),v.normalize())
+ return part(o,name)
+}
+function fixing(x,y,z,side=1){
+ const name='Countersunk fasteners'
+ part(rod([x,y,z],[x,y,z+side*.0017],.007,crease),name)
+ part(rod([x,y,z+side*.0017],[x,y,z+side*.0022],.0049,backSteel),name)
+ panel(name,[x,y,z+side*.0023],[.0055,.001,.00035],gasket).rotation.z=.58
+}
+function web(x,lo,hi,z,w,columns=4,pitch=.036){
+ // Drilled skins. Each ring joins a square pitch cell to a true through hole.
+ let rows=Math.max(1,Math.floor((hi-lo)/pitch)),dy=(hi-lo)/rows,dx=w/columns
+ let r=Math.min(.0064,dx*.195,dy*.19),pos=[],uv=[],N=16
+ const tri=(a,b,c)=>{for(let p of [a,b,c]){pos.push(...p);uv.push(p[0]*2,p[1]*3)}}
+ const quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d)}
+ for(let i=0;i<columns;i++)for(let j=0;j<rows;j++){
+  let cx=dx*(i+.5)-w/2,cy=dy*(j+.5)
+  function point(n,rad,z){
+   let t=n*2*Math.PI/N,a=Math.cos(t),b=Math.sin(t),m=.5/Math.max(Math.abs(a),Math.abs(b))
+   return [cx+a*(rad||m*dx),cy+b*(rad||m*dy),z]
+  }
+  for(let k=0;k<N;k++){
+   const a=point(k,r,0),b=point(k+1,r,0),c=point(k,0,0),d=point(k+1,0,0)
+   const A=point(k,r,-.002),B=point(k+1,r,-.002),C=point(k,0,-.002),D=point(k+1,0,-.002)
+   quad(a,c,d,b);quad(B,D,C,A);quad(a,b,B,A)
+  }
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.computeVertexNormals()
+ part(mesh(g,satin,[x,lo,z]),'Perforated backplate')
+ for(let dir of [-1,1])panel('Return flange',[x+dir*w/2,(lo+hi)/2,z-.010],[.002,hi-lo,.021],backSteel)
+ for(let h of [lo,hi])panel('Return flange',[x,h,z-.01],[w,.002,.021],satin)
+}
+// Continuous top, radiused brake bends, downturn and two inward hems.
+function tray(x,y,z,w,d,drop=.041,up=false){
+ const name='Folded sheet tray',hz=d/2,hx=w/2
+ let points=[],t=.0025
+ const arc=(u,v,r,a,b)=>{for(let i=0;i<=6;i++){let q=(a+(b-a)*i/6)*Math.PI/180;points.push([u+Math.cos(q)*r,v+Math.sin(q)*r])}}
+ let R=.0055
+ // Section ordered from back hem to front hem.
+ points.push([-hz+.021,-drop])
+ arc(-hz+R,-drop+R,R,-90,-180);arc(-hz+R,-R,R,180,90)
+ arc(hz-R,-R,R,90,0);arc(hz-R,-drop+R,R,0,-90)
+ points.push([hz-.021,-drop],[hz-.021,-drop+t])
+ arc(hz-R,-drop+R,R-t,-90,0);arc(hz-R,-R,R-t,0,90)
+ arc(-hz+R,-R,R-t,90,180);arc(-hz+R,-drop+R,R-t,180,270)
+ points.push([-hz+.021,-drop+t])
+ let section=new T.Shape(points.map(([u,v])=>new T.Vector2(-u,v)))
+ let g=new T.ExtrudeGeometry(section,{depth:w,bevelEnabled:false})
+ let p=g.attributes.position,uv=g.attributes.uv
+ for(let i=0;i<p.count;i++)uv.setXY(i,p.getZ(i)/w,p.getX(i)*2+p.getY(i)*5)
+ let o=mesh(g,deckMetal,[x-hx,y,z]);o.rotation.y=Math.PI/2;part(o,name)
+ for(let f of [-1,1]){
+  let xx=x+f*(hx-.0015)
+  panel('End fold',[xx,y-drop/2-.0008,z],[.003,drop-.002,d-.006],satin)
+  panel('End hem',[xx-f*.009,y-drop+.0014,z],[.018,.0025,d-.044],backSteel)
+  rail('Deck channel',[x-hx+.008,y-.015,z+f*(hz-.043)],[x+hx-.008,y-.015,z+f*(hz-.043)],.024,.024,backSteel)
+  if(up){
+   rail('Tray guard',[x-hx,y+.014,z+f*(hz-.007)],[x+hx,y+.014,z+f*(hz-.007)],.005,.032)
+   rail('Rolled lip',[x-hx,y+.030,z+f*(hz-.007)],[x+hx,y+.030,z+f*(hz-.007)],.008,.005,crease)
+  }
+ }
+}
+function footFrame(x,z,d,top,brace=true){
+ // Flat-footed crosspiece and two kicked braces after Self Portraits.
+ let lane=d*.5-.043,edge=d*.5+.062
+ rail('Foot bearer',[x,.063,z-edge],[x,.063,z+edge],.033,.029)
+ for(const f of [-1,1]){
+  let zz=z+f*lane,end=z+f*(edge-.018)
+  rail('Square upright',[x,.077,z+f*lane],[x,top-.026,z+f*lane],.032)
+  panel('Foot tab',[x,.038,end],[.033,.052,.032],satin)
+  part(post(x,.002,end,.018,.022,rubber),'Level pad')
+  part(post(x,0,end,.006,.023,ink),'Level pad')
+  part(post(x,.013,end,.025,.019,crease),'Foot ferrule')
+  shade(x,0,end,.205)
+  if(brace)rail('Knee brace',[x,.076,end+f*.009],[x,.21,zz],.018,.019)
+  fixing(x,.048,end+f*.016,f)
+ }
+ rail('Apron crosspiece',[x,top-.017,z-lane],[x,top-.017,z+lane],.032,.028,backSteel)
+}
+function shelfFix(x,y,z,d){
+ for(let f of [-1,1])fixing(x,y-.019,z+f*d/2,f)
+}
+function frameBench(a){
+ frameParts.length=0
+ let x=-.08,z=0,d=.68,w=1.80
+ tray(x,.62,z,w,d,.047)
+ tray(x,.175,z,w-.152,d-.14,.039,true)
+ for(let xx of [x-w/2+.053,x+.165,x+w/2-.053]){
+  footFrame(xx,z,d,.62)
+  rail('Undershelf runner',[xx,.124,z-.304],[xx,.124,z+.304],.026,.026,backSteel)
+  shelfFix(xx,.62,z,d)
+ }
+ for(let xx of [x-w/2+.113,x+.165,x+w/2-.113])shelfFix(xx,.175,z,d-.14)
+ // A single folded service web beneath the collector, tied to both trays.
+ web(.288,.175,.617,-.161,.196,6,.037)
+ for(let h of [.184,.608])panel('Undertray cleat',[.288,h,-.175],[.212,.018,.032],backSteel)
+ for(let xx of [-.43,.285,.62])shade(xx,.62,.018,.45)
+}
+function tower(x,deck,baseZ,top,w){
+ const a=x-w/2,b=x+w/2
+ for(let xx of [a,b]){
+  shade(xx,deck,baseZ,.179)
+  panel('Mast shoe',[xx,deck+.004,baseZ],[.068,.008,.097],satin)
+  rail('Mast',[xx,deck+.006,baseZ],[xx,top,baseZ],.025)
+  for(let dz of [-.036,.036])part(post(xx,deck+.007,baseZ+dz,deck+.012,.005,crease),'Mast bolt')
+  panel('Mast cap',[xx,top+.0006,baseZ],[.025,.0015,.025],crease)
+ }
+ web(x,Math.max(deck+.046,top-.42),top-.03,baseZ+.008,w-.024,Math.max(3,Math.round((w-.024)/.038)),.044)
+ for(let y of [top-.015,Math.max(deck+.03,top-.436)]){
+  rail('Mast tie',[a,y,baseZ],[b,y,baseZ],.024,.028)
+  for(let xx of [a,b])fixing(xx,y,baseZ+.0126)
+ }
+}
+function legacyFrame(a){
+ frameParts.length=0
+ const C=a.layout==='C',x=C?-.11:-.07,z=C?.195:.04,d=C?1.14:.978,w=C?2.035:1.254
+ // Low common shelf lies below the lowest supply sweep.
+ tray(x,.122,z,w,d,.042)
+ for(let xx of [x-w/2+.055,x+w/2-.055,...(C?[-.022]:[])]){
+  footFrame(xx,z,d,.122,false);shelfFix(xx,.122,z,d)
+ }
+ function bench([cx,cy,cz],w,d){
+  tray(cx,cy,cz,w,d,.033)
+  for(let xx of [cx-w/2+.036,cx+w/2-.036]){
+   for(let zz of [cz-d/2+.043,cz+d/2-.043]){
+    rail('Bench riser',[xx,.122,zz],[xx,cy-.026,zz],.024)
+    shade(xx,.122,zz,.139)
+    panel('Mount flange',[xx,.125,zz],[.048,.006,.048])
+   }
+   shelfFix(xx,cy,cz,d)
+  }
+  shade(cx,cy,cz,w*.87)
+ }
+ const {S,V:v,P,G,D}=a.pos
+ const bays={}
+ if(P)bench(P,.46,.346)
+ bench(G,C?.258:.392,C?.234:.367)
+ for(let [item,p,h,width,dist] of [['Bag',S,.32,.253,C?.147:.207],['Draw',v,.04,.152,C?.16:.343],['Filter',D,.42,.162,.15]]){
+  let [cx,y,cz]=p,zz=cz-dist,yy=y+h
+  bays[item]={x:cx,z:zz,w:width}
+  tower(cx,.122,zz,yy+.046,width)
+  rail('Cantilever',[cx,yy,zz],[cx,yy,cz-.018],.023,.022)
+  rail('Bracket gusset',[cx,yy-.108,zz+.008],[cx,yy-.009,cz-.048],.012,.014,backSteel)
+  panel('Saddle',[cx,yy,zz+.014],[.067,.057,.012],satin)
+  for(let side of [-1,1])fixing(cx+side*.022,yy,zz+.02)
+  part(rod([cx,yy,cz-.038],[cx,yy,cz],.008,alloy),'Clamping pin')
+  part(rod([cx,yy,cz-.032],[cx,yy,cz-.013],.013,gasket),'Clamp')
+  if(item==='Bag')part(post(cx,yy-.01,cz,yy+.005,.008,steel),'Bag hanger')
+  if(item==='Filter')part(rod([cx,yy-.011,cz-.026],[cx,yy-.011,cz],.007,steel),'Filter fastener')
+ }
+
+ // Folded channels connect the upright pairs. A shallow top return forms a narrow rear shelf.
+ function link(left,right,h){
+  const A=bays[left],B=bays[right]
+  const p=V(A.x-A.w/2,h,A.z),q=V(B.x+B.w/2,h,B.z)
+  const u=V(q.x-p.x,0,q.z-p.z).normalize()
+  const shift=(x,y,z)=>V(-u.z*z+u.x*x,y,u.x*z+u.z*x)
+  // Position the folded spine behind both rows, tying back with angle brackets.
+  const L=p.distanceTo(q)
+  let ba=[A,B].flatMap(k=>[-1,1].map(d=>V(k.x+d*k.w/2,h,k.z)))
+  const front=Math.min(...ba.map(v=>v.clone().sub(p).dot(shift(0,0,1))))-.016
+  function beam(z,y,w,t,m,name){
+   let r=shift(0,y,z)
+   rail(name,p.clone().add(r).toArray(),q.clone().add(r).toArray(),w,t,m)
+  }
+  beam(front,-.022,.004,.044,satin,'Spine fascia')
+  beam(front-.029,0,.061,.003,satin,'Spine shelf')
+  beam(front-.058,-.012,.004,.024,crease,'Rear lip')
+  beam(front-.009,-.043,.018,.003,backSteel,'Spine hem')
+  for(let v of ba){
+   const l=Math.min(L-.013,Math.max(.013,v.clone().sub(p).dot(u)))
+   let seat=p.clone().add(shift(l,-.021,front))
+   rail('Spine cleat',seat.toArray(),[v.x,h-.021,v.z],.022,.026,backSteel)
+   fixing(v.x,h-.021,v.z+.0125)
+  }
+ }
+ if(C){link('Bag','Filter',.323);link('Filter','Draw',.769)}
+ else{link('Filter','Bag',.946);link('Filter','Bag',.407);link('Bag','Draw',.407)}
+}
+function collectorSupport(x,z){
+ // Perforated folded spine sits on the bench behind the balance.
+ tower(x,.62,-.161,1.268,.148)
+ for(let y of [1.06,1.228]){
+  panel('Filter saddle',[x,y,-.144],[.112,.043,.022],satin)
+  for(let side of [-1,1])fixing(x+side*.042,y,-.133)
+  rail('Clamp arm',[x,y,-.144],[x,y,z-.068],.023)
+  part(rod([x,y,z-.086],[x,y,z-.054],.019,ink),'Filter clamp')
+  post(x,y-.012,z,y+.012,.065,steel)
+  for(let f of [-1,1])ring(x,y+f*.013,z,.064,.001,gasket)
+ }
+}
+
 let bagLevel,bowlLevel
 function rebuild(a,r){
  for(let o of scene.children.slice(start)){scene.remove(o);o.geometry.dispose()}
@@ -378,20 +620,9 @@ function rebuild(a,r){
  halo.visible=false
  const highlight=new T.MeshBasicMaterial({color:0x0000ff})
  for(let i=0;i<12;i++){let o=ball(v,.012,highlight);o.visible=false;o.castShadow=false;pulseTrail.push(o)}
- function baseFor([x,y,z],w){
- shade(x,0,z,w*2.3);box([x,.009,z],[w-.025,.018,w-.025],rubber)
- rounded([x,(y+.018)/2,z],[w,y-.018,w],ivory,.002)
- shade(x,y,z,w*.93)
- }
- function stand([x,y,z],h){
- let l=x+.12
- shade(l,0,z,.5);post(l,0,z,.012,.135,rubber);post(l,.012,z,.019,.132,steel)
- post(l,.019,z,y+h+.022,.008,alloy);post(l,.02,z,.075,.019,steel)
- post(l,y+h-.019,z,y+h+.017,.016,rubber);rod([x,y+h,z],[l,y+h,z],.006,alloy);ball([x,y+h,z],.008,steel)
- rod([l,y+h,z],[l,y+h,z+.032],.006,steel)
- }
+ legacyFrame(a)
  let [sx,sy,sz]=S
- stand(S,.32)
+
  // Retained film bag. Clamp, crimp and support bridge rendered at the existing seats.
  rod([sx-.067,sy+.313,sz],[sx+.067,sy+.313,sz],.004,steel)
  for(let d of [-.065,.065])rounded([sx+d,sy+.301,sz],[.013,.034,.012],ink,.002)
@@ -412,7 +643,7 @@ function rebuild(a,r){
  rod([xx,vy+.04,vz],[vx,vy+.04,vz],.004,gasket)
  }
  post(vx,vy-.022,vz,vy-.011,.009,steel)
- stand([vx,vy,vz-.135],.04);rod([vx,vy+.04,vz-.135],[vx,vy+.04,vz],.006,alloy);ball([vx,vy+.04,vz],.007,steel)
+
  for(let dx of [-.036,.035])rounded([vx+dx,vy,vz],[.003,.042,.027],rubber,.001)
  rounded([vx,vy-.019,vz],[.025,.011,.023],rubber,.003)
  rounded(v,[.117,.041,.026],steel,.012)
@@ -420,7 +651,7 @@ function rebuild(a,r){
  box([vx,vy,vz+.013],[.027,.003,.001],lcd)
  post(vx,vy+.018,vz,vy+.04,.006,alloy)
  if(P){
- let [x,y,z]=P;baseFor(P,.35)
+ let [x,y,z]=P
  rounded([x,y+.101,z],[.24,.19,.205],white,.015)
  rounded([x,y+.107,z+.1],[.213,.143,.023],dark,.01)
  rounded([x-.028,y+.12,z+.112],[.114,.065,.004],rubber,.001)
@@ -436,7 +667,7 @@ function rebuild(a,r){
  rod([x+.064,y+.111,z+.11],[x+.064,y+.111,z+.135],.026,alloy)
  for(let i=0;i<9;i++)box([x+.1201,y+.046+i*.01,z-.028],[.001,.003,.076],rubber)
  }
- let [gx,gy,gz]=G;baseFor(G,.31)
+ let [gx,gy,gz]=G
  post(gx,gy,gz,gy+.17,.047,rubber)
  post(gx,gy+.014,gz,gy+.111,.048,steel)
  for(let i=0;i<6;i++)post(gx,gy+.109+i*.005,gz,gy+.112+i*.005,.051,dark)
@@ -445,11 +676,7 @@ function rebuild(a,r){
  for(let dx of [-.035,.035])for(let dz of [-.032,.032])mesh(new T.CylinderGeometry(.006,.006,.005,6),alloy,[gx+dx,gy+.172,gz+dz])
  for(let h of [.01,.024,.102,.168])ring(gx,gy+h,gz,.046,.002,alloy)
  collar(gx,gy+.175,gz,.009)
- let [x,y,z]=D;stand(D,.42)
- rod([x+.058,y+.408,z],[x+.12,y+.408,z],.005,steel)
- post(x+.12,y+.396,z,y+.42,.013,gasket)
- post(x+.058,y+.408,z,y+.42,.005,steel)
- rod([x,y+.42,z],[x+.06,y+.42,z],.005,steel)
+ let [x,y,z]=D
  let top=y+.42,low=top-shell[a.filter].length/1000
  bowlLevel=post(x,low,z,low+.045,.029,fluid);bowlLevel.visible=false
  post(x,low,z,top-.023,.03302,glass).renderOrder=3
@@ -659,17 +886,7 @@ function buildSource(a){
 function buildRecovery(){
  // Collector supported by its own column, hanging above a distinct receiver on a balance.
  const x=.288,z=.018
- shade(x,.62,-.155,.32)
- plate(x,.632,-.153,.175,.024,.131,steel)
- stack(x,.645,-.153,.663,.012,alloy,false)
- post(x,.645,-.153,.707,.024,gasket)
- for(let y of [1.06,1.228]){
-  post(x,y-.022,-.153,y+.022,.025,dark)
-  rod([x,y,-.153],[x,y,z-.058],.013,steel)
-  rod([x,y,z-.083],[x,y,z-.053],.02,ink)
-  post(x,y-.012,z,y+.012,.065,steel)
-  for(let f of [-1,1])ring(x,y+f*.013,z,.064,.001,gasket)
- }
+ collectorSupport(x,z)
  post(x,.995,z,1.248,.061,glass)
  post(x,1.004,z,1.238,.039,paper)
  for(let i=0;i<42;i++){let a=i*Math.PI/21;post(x+.04*Math.cos(a),1.005,z+.04*Math.sin(a),1.234,.0017,paper)}
@@ -718,9 +935,7 @@ let sourcePose
 function integrated(a){
  for(let o of scene.children.slice(start)){scene.remove(o);o.geometry.dispose()}
  levels.length=0;anchors=[]
- shade(-.08,0,0,2.1)
- rounded([-.08,.305,0],[1.812,.61,.717],ivory,.005)
- box([-.08,.612,0],[1.812,.016,.717],ivory)
+ frameBench(a)
  sourcePose=buildSource(a)
  buildRecovery()
  renderer.shadowMap.needsUpdate=true
@@ -732,16 +947,17 @@ function views(a){
  const b=newer(a)
  if(!b){
  const {V:v,S,P,D,G}=a.pos
- return {All:[[0,a.layout==='D'?1.05:.81,.12],a.layout==='D'?4.56:4.28],Reservoir:[[S[0],S[1]+.14,S[2]],.78],...(P?{Metering:[[P[0],P[1]+.11,P[2]],.74]}:{}),Draw:[v,.5],Collector:[[D[0],D[1]+.42-shell[a.filter].length/2000,D[2]],.71],Gas:[[G[0],G[1]+.09,G[2]],.63]}
+ const tall=a.layout==='D'
+ return {All:[[-.075,tall?.981:.693,tall?.015:.18],tall?4.87:4.16],Frame:[[-.085,tall?1.003:.68,.05],tall?4.95:4.24],Foot:[[-.07-(tall?.627:1.057)+.055,.102,tall?.55:.79],.68],Reservoir:[[S[0],S[1]+.14,S[2]],.78],...(P?{Metering:[[P[0],P[1]+.11,P[2]],.74]}:{}),Draw:[v,.5],Collector:[[D[0],D[1]+.42-shell[a.filter].length/2000,D[2]],.71],Gas:[[G[0],G[1]+.09,G[2]],.63]}
  }
  const {cx,width,c,h}=sourcePose
- return {All:[[-.067,.656,.005],3.18],Source:[[cx,.856,.033],Math.max(1.09,width*1.64)],Reservoir:[[c,.694+h*.5,.025],a.layout==='F'?Math.max(.88,.32+a.area*.228):.88],
+ return {All:[[-.067,.601,.005],3.27],Frame:[[-.08,.59,.0],3.4],Foot:[[-.927,.146,.32],.75],Source:[[cx,.856,.033],Math.max(1.09,width*1.64)],Reservoir:[[c,.694+h*.5,.025],a.layout==='F'?Math.max(.88,.32+a.area*.228):.88],
  ...(a.layout!=='F'?{Isolation:[[-.367,.769,.04],.52]}:{}),
  ...(a.layout==='G'?{Thermal:[[c,.74,.042],.61]}:{}),
  Draw:[[-.046,.855,.046],.76],Collector:[[.288,1.13,.018],.85],Receiver:[[.288,.785,.018],.67],Gas:[[.623,.795,0],.72]}
 }
 function setView(k){
- focus=k;zoom=1;rot=k==='All'?(newer(state.a)?.30:state.a.layout==='C'?-.31:.35):k==='Source'||k==='Thermal'?-.29:.30;tilt=k==='All'?.27:k==='Thermal'?.12:.215
+ focus=k;zoom=1;rot=k==='Frame'?2.53:k==='Foot'?-.72:k==='All'?(newer(state.a)?.33:state.a.layout==='C'?-.34:.52):k==='Source'||k==='Thermal'?-.29:.30;tilt=k==='Frame'?.14:k==='Foot'?.22:k==='All'?.245:k==='Thermal'?.12:.215
  for(let b of $('views').children)b.setAttribute('aria-pressed',b.textContent===k)
  lastFrame=''
 }
@@ -758,8 +974,8 @@ function frame(){
  if(key!==lastFrame||renderer.shadowMap.needsUpdate){
  lastFrame=key
  const [p,d]=views(state.a)[focus],c=V(...p)
- const vertical=focus==='All'&&newer(state.a)
- const r=d*zoom*Math.max(1,(vertical?1.35:1.06)/cam.aspect)
+ const vertical=['All','Frame'].includes(focus)&&newer(state.a)
+ const r=d*zoom*Math.max(1,(vertical?1.35:state.a.layout==='C'?1.21:1.06)/cam.aspect)
  cam.position.set(r*Math.cos(tilt)*Math.sin(rot),r*Math.sin(tilt),r*Math.cos(tilt)*Math.cos(rot)).add(c)
  cam.lookAt(c);renderer.render(scene,cam)
  document.body.dataset.rendered=state.a.layout
