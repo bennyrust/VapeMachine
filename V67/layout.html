@@ -1,5 +1,5 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>V67 · Layout</title>
-<style>body{margin:0}#stage{height:100vh;background:#e9e8e6;overflow:hidden}canvas{touch-action:none}nav{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:4px;flex-wrap:wrap}button{padding:6px 9px;background:#ffffffd9;border:none;cursor:pointer;font:12px Arial}button:hover{color:blue}#msg{position:absolute;left:12px;bottom:12px;font:13px Arial}</style>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>V69 · 3D architecture</title>
+<style>body{margin:0}#stage{height:100vh;background:#e9e8e6;overflow:hidden}canvas{touch-action:none}nav{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:4px;flex-wrap:wrap}button{padding:6px 9px;background:#ffffffd9;border:none;cursor:pointer;font:12px Arial}button:hover{color:blue}button[aria-pressed=true]{background:#0000ff;color:white}button{padding:7px 10px;line-height:1.2}button:focus-visible{outline:2px solid blue}canvas:focus{outline:none}nav{pointer-events:none}button{pointer-events:auto}@media(max-width:490px){nav{top:6px;left:5px;right:5px;gap:3px}button{font-size:11px;padding:6px}}#msg{position:absolute;left:12px;bottom:12px;font:13px Arial}</style>
 <div id=stage><nav id=views></nav><div id=msg>3D preview requires WebGL</div></div><script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -342,7 +342,7 @@ function grain(m,type,repeat,amount){
  m.map=map;m.bumpMap=map;m.bumpScale=type==='steel'?.000045:.00018
 }
 const paper=mat(0xf2eee5),porcelain=mat(0xfafbf9)
-grain(floorMat,'stone',[18,18],19);floorMat.color.setHex(0xe4e1da)
+grain(floorMat,'stone',[18,18],19);floorMat.color.setHex(0xe4e1da);floorMat.map.repeat.set(6,6);floorMat.bumpScale=.00007
 grain(steel,'steel',[1,1],17);steel.color.setHex(0xc9ced2)
 grain(ivory,'plaster',[1,1],11);ivory.color.setHex(0xffffff)
 grain(paper,'fiber',[1,2],41);grain(rubber,'rubber',[1,1],48);grain(white,'plastic',[1,1],15)
@@ -367,17 +367,12 @@ function collar(x,y,z,r){
  for(let i=0;i<4;i++)ring(x,y-.006-i*.0016,z,r*.72,.00062,steel)
 }
 
-let bagLevel,bowlLevel,focus='All'
-for(let k of ['All','Reservoir','Feed','Vape','Gas','Collector']){
- let btn=document.createElement('button');btn.textContent=k;btn.id='view'+k
- btn.onclick=()=>{focus=k;zoom=1;rot=k==='All'?.35:.48;tilt=k==='All'?.28:.19}
- $('views').append(btn)
-}
-
+let bagLevel,bowlLevel
 function rebuild(a,r){
  for(let o of scene.children.slice(start)){scene.remove(o);o.geometry.dispose()}
  lines=[]
  pulseTrail=[]
+ levels.length=0;anchors=[]
  let {S,V:v,P,G,D}=a.pos
  halo=ball(v,.064,new T.MeshBasicMaterial({color:0x0000ff,transparent:true,opacity:0,depthWrite:false}))
  halo.visible=false
@@ -397,6 +392,10 @@ function rebuild(a,r){
  }
  let [sx,sy,sz]=S
  stand(S,.32)
+ // Retained film bag. Clamp, crimp and support bridge rendered at the existing seats.
+ rod([sx-.067,sy+.313,sz],[sx+.067,sy+.313,sz],.004,steel)
+ for(let d of [-.065,.065])rounded([sx+d,sy+.301,sz],[.013,.034,.012],ink,.002)
+ rounded([sx,sy+.104,sz],[.176,.181,.033],whiskey,.012).renderOrder=1
  for(let dx of [-.092,.092])rounded([sx+dx,sy+.145,sz],[.012,.27,.004],glass,.001)
  rounded([sx,sy+.288,sz],[.177,.019,.006],glass,.002)
  collar(sx,sy-.022,sz,.012)
@@ -407,6 +406,12 @@ function rebuild(a,r){
  post(sx,sy+.3,sz,sy+.322,.004,alloy)
  post(sx,sy-.045,sz,sy,.008,steel);post(sx,sy-.018,sz,sy+.004,.014,rubber)
  let [vx,vy,vz]=v
+ for(let side of [-1,1]){
+ let xx=vx+side*.034
+ post(xx,vy+.018,vz,vy+.04,.003,steel)
+ rod([xx,vy+.04,vz],[vx,vy+.04,vz],.004,gasket)
+ }
+ post(vx,vy-.022,vz,vy-.011,.009,steel)
  stand([vx,vy,vz-.135],.04);rod([vx,vy+.04,vz-.135],[vx,vy+.04,vz],.006,alloy);ball([vx,vy+.04,vz],.007,steel)
  for(let dx of [-.036,.035])rounded([vx+dx,vy,vz],[.003,.042,.027],rubber,.001)
  rounded([vx,vy-.019,vz],[.025,.011,.023],rubber,.003)
@@ -441,9 +446,13 @@ function rebuild(a,r){
  for(let h of [.01,.024,.102,.168])ring(gx,gy+h,gz,.046,.002,alloy)
  collar(gx,gy+.175,gz,.009)
  let [x,y,z]=D;stand(D,.42)
+ rod([x+.058,y+.408,z],[x+.12,y+.408,z],.005,steel)
+ post(x+.12,y+.396,z,y+.42,.013,gasket)
+ post(x+.058,y+.408,z,y+.42,.005,steel)
+ rod([x,y+.42,z],[x+.06,y+.42,z],.005,steel)
  let top=y+.42,low=top-shell[a.filter].length/1000
  bowlLevel=post(x,low,z,low+.045,.029,fluid);bowlLevel.visible=false
- post(x,low,z,top-.023,.03302,glass)
+ post(x,low,z,top-.023,.03302,glass).renderOrder=3
  post(x,low+.01,z,top-.022,.015,a.cart===shell[a.filter].series?paper:amber)
  for(let i=0;i<20;i++){let theta=i*Math.PI/10;post(x+.015*Math.sin(theta),low+.012,z+.015*Math.cos(theta),top-.024,.0013,paper)}
  post(x,top-.023,z,top,.03302,alloy)
@@ -458,11 +467,13 @@ function rebuild(a,r){
  }
  for(let path of r.geo.routes){
  let gas=path.type==='gas',b=gas?a.gasID:path.type==='feed'?a.feed:a.liquid
- let curve=new T.CatmullRomCurve3(path.pts.map(pt=>V(...pt)))
+ let curve=new T.CatmullRomCurve3(path.pts.map(pt=>V(...pt)));anchors.push([curve.getPoint(0).distanceTo(V(...path.ends[0].origin)),curve.getPoint(1).distanceTo(V(...path.ends[1].origin))])
  if(path.ends[0].name==="mouth")breathCurve=curve
  for(let port of path.ends){
  const at=d=>port.origin.map((x,i)=>x+d*port.axis[i])
  const bore=tube[b].outer/2000
+ if(port.name==='pIn'||port.name==='pOut')rod(at(-.015),at(0),.012,steel)
+ if(port.name==='headOut'||port.name==='inlet'||port.name==='headIn'||port.name==='feed')rod(at(-.012),at(.003),.01,steel)
  function turn(lo,hi,r1,r2,m,sides=32){
  let o=mesh(new T.CylinderGeometry(r2,r1,hi-lo,sides),m,at((lo+hi)/2))
  o.quaternion.setFromUnitVectors(V(0,1,0),V(...port.axis))
@@ -479,35 +490,327 @@ function rebuild(a,r){
  if(!gas)continue}
  renderer.shadowMap.needsUpdate=true
 }
-el.onpointerdown=e=>{drag=[e.clientX,e.clientY,rot,tilt];el.setPointerCapture(e.pointerId)}
-el.onpointermove=e=>{if(drag){rot=drag[2]-(e.clientX-drag[0])*.008;tilt=Math.max(0,Math.min(1.45,drag[3]+(e.clientY-drag[1])*.006))}}
-el.onpointerup=el.onpointercancel=()=>drag=null
-el.onwheel=e=>{e.preventDefault();zoom=Math.min(2,Math.max(.4,zoom*Math.exp(e.deltaY*.001)))}
-new ResizeObserver(()=>{renderer.setSize(stage.clientWidth,stage.clientHeight);cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix()}).observe(stage)
-let halo,breathCurve,pulseTrail=[]
-let lastFrame=""
-function frame(now){
- const key=[focus,zoom,rot,tilt,el.width,el.height].join(",")
- if(!playing&&key===lastFrame&&!renderer.shadowMap.needsUpdate){last=now;requestAnimationFrame(frame);return}
- lastFrame=key
- let {S,V:v,D,G,P}=state.a.pos
- $('viewFeed').hidden=!P
- if(!P&&focus==='Feed')focus='All'
- let [pos,h,dist]={All:[[0,0,.12],state.a.layout==='D'?1.13:.87,state.a.layout==='D'?4.5:4.15],Reservoir:[S,.14,.79],Collector:[D,.42-shell[state.a.filter].length/2000,.68],Feed:[P,.11,.74],Gas:[G,.09,.63],Vape:[v,0,.48]}[focus]
- let c=V(...pos);c.y+=h
- const r=dist*zoom*Math.max(1,1.04/cam.aspect)
- cam.position.set(r*Math.cos(tilt)*Math.sin(rot),r*Math.sin(tilt),r*Math.cos(tilt)*Math.cos(rot)).add(c);cam.lookAt(c)
- 
- last=now
- renderer.render(scene,cam);requestAnimationFrame(frame)
+// V69 integrated source studies. Scene coordinates are illustrative, never fabrication datums.
+const ink=mat(0x1f252b,1,.48), enamel=mat(0xf9f8f6,1,.16), copper=mat(0xc26530,1,.75)
+const clear=mat(0xbed5de,.18,.08), whiskey=mat(0xe29228,.78,.08),meniscus=mat(0xf6b846,.86,.25)
+const gasket=mat(0x252728),steelRim=mat(0xa6b5bd,1,.81), greyline=mat(0x4c5e65,1,.39)
+const tracer=new T.MeshBasicMaterial({color:0x0000ff})
+clear.roughness=.05;clear.envMapIntensity=1.35;whiskey.roughness=.2
+ink.roughness=.38;enamel.roughness=.48;gasket.envMapIntensity=.15
+const labelCache=new Map()
+function badge(x,y,z,w,text){
+ if(!labelCache.has(text)){
+  let m=new T.MeshBasicMaterial({map:texture(768,128,c=>{
+   c.fillStyle='#1a2025';c.fillRect(0,0,768,128);c.fillStyle='#fff'
+   c.font='bold 63px monospace'; c.textAlign='center';c.fillText(text,384,86)
+  })})
+  labelCache.set(text,m)
+ }
+ mesh(new T.PlaneGeometry(w,w/6),labelCache.get(text),[x,y,z])
+}
+function bolt(x,y,z,r=.005){
+ post(x,y,z,y+.003,r,alloy)
+ mesh(new T.CylinderGeometry(.52*r,.52*r,.0009,6),ink,[x,y+.0032,z])
+}
+function stack(x,y,z,h,r,m,flange=true){
+ post(x,y,z,y+h,r,m)
+ if(flange)for(let a of [y+.001,y+h-.004]){post(x,a,z,a+.003,r+.002,steel);ring(x,a,z,r,.0015,ink)}
+}
+function socket(a,b,rr=.009){
+ const dir=V(...b).sub(V(...a)).normalize()
+ const at=d=>V(...a).addScaledVector(dir,d).toArray()
+ rod(at(-.006),at(.004),rr*1.98,ink)
+ let n=mesh(new T.CylinderGeometry(rr*1.88,rr*1.88,.011,6),alloy,at(.009))
+ n.quaternion.setFromUnitVectors(V(0,1,0),dir)
+ rod(at(.014),at(.022),rr*1.54,steel)
+ rod(at(.022),at(.027),rr*1.6,gasket)
+ rod(at(.027),at(.03),rr*1.54,alloy)
+ rod(at(.03),at(.034),rr*1.26,ink,rr)
+}
+// Exact tangent leads at both ends and rounded changes in direction.
+let anchors=[]
+function formed(points,matl,r=.008,bend=.05,fit=true){
+ let vs=points.map(p=>V(...p)),cs=new T.CurvePath(),a=vs[0]
+ for(let i=1;i<vs.length-1;i++){
+  let p=vs[i],d=Math.min(bend,p.distanceTo(vs[i-1])*.42,p.distanceTo(vs[i+1])*.42)
+  let b=p.clone().addScaledVector(vs[i-1].clone().sub(p).normalize(),d)
+  let c=p.clone().addScaledVector(vs[i+1].clone().sub(p).normalize(),d)
+  cs.add(new T.LineCurve3(a,b));cs.add(new T.QuadraticBezierCurve3(b,p,c));a=c
+ }
+ cs.add(new T.LineCurve3(a,vs.at(-1)))
+ const g=new T.TubeGeometry(cs,112,r,16,false)
+ mesh(g,matl,[0,0,0])
+ anchors.push([cs.getPoint(0).distanceTo(vs[0]),cs.getPoint(1).distanceTo(vs.at(-1))])
+ if(fit){socket(points[0],points[1],r);socket(points.at(-1),points.at(-2),r)}
+}
+function plate(x,y,z,w,h,d,m){
+ rounded([x,y,z],[w,h,d],m,Math.min(.005,h*.26))
+ for(let side of [-1,1])for(let end of [-1,1])bolt(x+side*(w/2-.013),y+h*.5,z+end*(d/2-.013))
+}
+const levels=[]
+function vessel(x,w,d,h,fill,kind){
+ const y=.69,z=.018
+ const lo=x-w/2,hi=x+w/2
+ plate(x,y-.008,z,w+.016,.016,d+.016,steel)
+ box([x,y+.002,z],[w+.003,.004,d+.003],ink)
+ let liquid=box([x,0,z],[w-.009,1,d-.008],whiskey)
+ let top=box([x,0,z],[w-.008,.0025,d-.007],meniscus)
+ liquid.renderOrder=1;top.renderOrder=2
+ levels.push({liquid,top,y:y+.004,kind,h})
+ for(let s of [-1,1]){
+  box([x,y+h*.5,z+s*(d-.003)/2],[w,h,.003],clear).renderOrder=3
+  box([x+s*(w-.003)/2,y+h*.5,z],[.003,h,d-.006],clear).renderOrder=3
+  for(let e of [-1,1]){
+   let xx=x+s*(w/2-.003),zz=z+e*(d/2-.003)
+   post(xx,y,zz,y+h,.0032,steelRim)
+   for(let yy of [y+.005,y+h-.015])post(xx,yy,zz,yy+.01,.005,alloy)
+  }
+ }
+ for(let j=1;j*.01<h-.006;j++){
+  const l=j%5?.008:.017
+  box([lo+.01+l/2,y+j*.01,z+d*.5+.0006],[l,.0011,.0008],ink)
+ }
+ box([x,y+h,z],[w+.004,.006,d+.004],gasket)
+ plate(x,y+h+.011,z,w+.016,.016,d+.016,alloy)
+ stack(x,y+h+.019,z-.025,.014,.021,ink)
+ post(x,y+h+.033,z-.025,y+h+.046,.026,steel)
+ for(let i=0;i<32;i++){let a=i*Math.PI/16;post(x+.026*Math.cos(a),y+h+.034,z-.025+.026*Math.sin(a),y+h+.045,.0009,steelRim)}
+ post(x,y+h+.046,z-.025,y+h+.047,.021,ink)
+}
+function fillLevels(a){
+ for(const l of levels){
+  let H=l.kind==='local'?.115+a.local*.001:.063+(.107+a.head*.001)/(l.kind==='shared'?a.area:1)
+  l.liquid.scale.y=H;l.liquid.position.y=l.y+H*.5;l.top.position.y=l.y+H
+ }
+}
+function buildSource(a){
+ const single=a.layout==='F',thermal=a.layout==='G',w=single?.14*a.area:.14
+ const right=single?-.165:-.47,left=right-w,c=right-w/2
+ const end=.036,start=left-.045,cx=(start+end)*.5,width=end-start
+ const h=single?.085+.223/a.area:.308
+ // One continuous base, rear enclosure and machined uprights.
+ for(let x of [start+.038,end-.038])for(let z of [-.115,.145])post(x,.62,z,.637,.017,gasket)
+ plate(cx,.644,.018,width,.024,.344,alloy)
+ rounded([cx,.659,.018],[width-.012,.009,.329],ink,.003)
+ rounded([cx,.722,-.13],[width-.016,.13,.034],steel,.005)
+ for(let i=0;i<16;i++)box([end-.042-i*.012,.738,-.1474],[.005,.051,.001],ink)
+ badge(cx,.644,.1904,.111,({F:'F   SHARED',G:'G   THERMAL',E:'E   ISOLATED'})[a.layout])
+ if(thermal){
+  plate(c,.669,.018,w+.034,.012,.25,copper)
+  for(let j=0;j<3;j++)box([c,.667+j*.006,.144],[w+.026,.003,.008],ink)
+  for(let side of [-1,1]){
+   let xx=c+side*(w/2+.014)
+   for(let end of [-1,1])box([xx,.733,.018+end*.073],[.012,.132,.098],copper)
+   for(let j=0;j<9;j++)for(let end of [-1,1])box([xx+side*.006,.683+j*.012,.018+end*.073],[.014,.004,.098],steel)
+   for(let y of [.697,.775])box([xx,y,.018],[.012,.045,.048],copper)
+  }
+  // Proposed thermal collar, inactive. No temperature or power rating implied.
+  for(let j=0;j<4;j++)box([c,.7+j*.024,.141],[w+.044,.011,.009],copper)
+  box([c,.735,.146],[.045,.027,.008],ink)
+  for(let i=-1;i<=1;i++)box([c+i*.009,.735,.1505],[.003,.014,.001],steel)
+ }else box([c,.673,.018],[w+.012,.019,.242],dark)
+ vessel(c,w,.23,h,0,single?'shared':'bulk')
+ if(!single){
+  box([-.22,.673,.018],[.116,.019,.164],dark)
+  vessel(-.22,.11,.15,.197,0,'local')
+  // Isolation is an envelope. Both liquid stubs end in actual faces of the isolator.
+  plate(-.3725,.672,.018,.093,.017,.119,steel)
+  rounded([-.3725,.728,.018],[.076,.103,.094],ink,.008)
+  rounded([-.3725,.737,.018],[.084,.045,.097],steel,.004)
+  stack(-.3725,.775,.018,.064,.033,dark)
+  post(-.3725,.838,.018,.849,.032,alloy)
+  for(let i=0;i<5;i++)ring(-.3725,.789+i*.009,.018,.033,.0015,steelRim)
+  for(let x of [-.399,-.346])screw(x,.736,.067,.0045)
+  badge(-.3725,.737,.067,.043,'ISO')
+  for(let [a0,b0] of [[-.47,-.4145],[-.3305,-.275]]){
+   rod([a0,.737,.018],[b0,.737,.018],.008,amber)
+   for(let t of [a0,b0]){
+    let s=t===a0?1:-1
+    rod([t-.003*s,.737,.018],[t+.009*s,.737,.018],.014,alloy)
+    rod([t+.009*s,.737,.018],[t+.015*s,.737,.018],.011,gasket)
+   }
+  }
+ }
+ // Draw module and service seam.
+ let x=-.046,z=.018
+ plate(x,.675,z,.132,.023,.152,steel)
+ rounded([x,.824,z],[.111,.283,.127],ink,.018)
+ rounded([x,.793,z],[.114,.193,.13],steel,.019)
+ rounded([x,.792,z+.066],[.071,.14,.006],gasket,.002)
+ for(let j=0;j<6;j++)box([x,.83+j*.005,z+.0694],[.042,.0018,.001],steel)
+ badge(x,.789,z+.0696,.062,'DRAW')
+ rod([x,.749,.087],[x,.749,.091],.011,alloy)
+ post(x,.96,z,.981,.046,steel)
+ post(x,.981,z,1.018,.045,glass)
+ post(x,.981,z,1.018,.022,paper)
+ ring(x,1.015,z,.044,.002,gasket)
+ post(x,1.016,z,1.035,.046,ink,.021)
+ post(x,1.034,z,1.048,.021,steel)
+ const feedY=.737
+ rod([-.165,feedY,z],[-.098,feedY,z],.009,amber)
+ for(let t of [-.165,-.102]){
+  let s=t<-.12?1:-1
+  rod([t-.004*s,feedY,z],[t+.011*s,feedY,z],.014,alloy)
+  rod([t+.011*s,feedY,z],[t+.016*s,feedY,z],.011,gasket)
+ }
+ fillLevels(a)
+ return {cx,width,h,c}
+}
+function buildRecovery(){
+ // Collector supported by its own column, hanging above a distinct receiver on a balance.
+ const x=.288,z=.018
+ shade(x,.62,-.155,.32)
+ plate(x,.632,-.153,.175,.024,.131,steel)
+ stack(x,.645,-.153,.663,.012,alloy,false)
+ post(x,.645,-.153,.707,.024,gasket)
+ for(let y of [1.06,1.228]){
+  post(x,y-.022,-.153,y+.022,.025,dark)
+  rod([x,y,-.153],[x,y,z-.058],.013,steel)
+  rod([x,y,z-.083],[x,y,z-.053],.02,ink)
+  post(x,y-.012,z,y+.012,.065,steel)
+  for(let f of [-1,1])ring(x,y+f*.013,z,.064,.001,gasket)
+ }
+ post(x,.995,z,1.248,.061,glass)
+ post(x,1.004,z,1.238,.039,paper)
+ for(let i=0;i<42;i++){let a=i*Math.PI/21;post(x+.04*Math.cos(a),1.005,z+.04*Math.sin(a),1.234,.0017,paper)}
+ post(x,.98,z,1.005,.038,steel,.061)
+ post(x,.963,z,.98,.019,steel,.038)
+ post(x,.948,z,.965,.014,ink)
+ stack(x,1.24,z,.058,.068,alloy)
+ for(let j=0;j<8;j++)bolt(x+.054*Math.sin(j*Math.PI/4),1.298,z+.054*Math.cos(j*Math.PI/4))
+ post(x,1.298,z,1.31,.023,dark)
+ badge(x,1.269,z+.0685,.078,'COLLECT')
+ // Weighed receiver, visually empty. No unmeasured return level is credited.
+ for(let dx of [-.09,.09])for(let dz of [-.072,.072])post(x+dx,.62,z+dz,.632,.01,gasket)
+ rounded([x,.653,z],[.238,.05,.194],enamel,.008)
+ rounded([x,.652,z+.098],[.135,.033,.004],ink,.001)
+ badge(x,.652,z+.101,.102,'RECEIVER')
+ post(x,.678,z,.685,.083,rubber);post(x,.685,z,.692,.095,steel)
+ post(x,.692,z,.702,.074,alloy)
+ post(x,.702,z,.815,.071,glass).renderOrder=3
+ for(let i=0;i<9;i++)box([x-.01,.712+i*.011,z+.071],[i%2?.011:.021,.001,.001],ink)
+ post(x,.815,z,.84,.071,glass,.041)
+ stack(x,.84,z,.022,.044,steel)
+ post(x,.862,z,.871,.019,ink)
+ formed([[x,.948,z],[x,.871,z]],green,.007)
+ // Gas driver on its own vibration pad.
+ const g=.623
+ plate(g,.636,z,.234,.023,.199,steel)
+ for(let dx of [-.079,.079])for(let dz of [-.06,.06])post(g+dx,.62,z+dz,.626,.014,ink)
+ rounded([g,.659,z],[.202,.025,.173],gasket,.008)
+ stack(g,.67,z,.175,.078,steel)
+ for(let i=0;i<12;i++)ring(g,.693+.012*i,z,.079,.0021,steelRim)
+ rounded([g,.878,z],[.16,.071,.151],ink,.014)
+ for(let xx of [g-.058,g+.058])for(let zz of [z-.052,z+.052])bolt(xx,.913,zz,.008)
+ badge(g,.878,z+.076,.1,'GAS DRIVE')
+ post(g,.912,z,.929,.022,steel)
+ formed([[-.046,1.048,z],[-.046,1.269,z],[x-.068,1.269,z]],greyline,.009,.08)
+ formed([[x+.068,1.269,z],[g,1.269,z],[g,.929,z]],greyline,.009,.09)
+ // Driver outlet returns via a supported rear run to the draw airway.
+ formed([[g,.878,z-.075],[g,.878,-.267],[-.046,.878,-.267],[-.046,.878,z-.064]],greyline,.008,.079)
+ for(let xx of [.09,.488]){
+  post(xx,.62,-.267,.88,.007,alloy)
+  post(xx,.62,-.267,.634,.026,steel)
+  rod([xx-.013,.878,-.267],[xx+.013,.878,-.267],.013,gasket)
+ }
+}
+let sourcePose
+function integrated(a){
+ for(let o of scene.children.slice(start)){scene.remove(o);o.geometry.dispose()}
+ levels.length=0;anchors=[]
+ shade(-.08,0,0,2.1)
+ rounded([-.08,.305,0],[1.812,.61,.717],ivory,.005)
+ box([-.08,.612,0],[1.812,.016,.717],ivory)
+ sourcePose=buildSource(a)
+ buildRecovery()
+ renderer.shadowMap.needsUpdate=true
 }
 
+let focus='All',lastFrame='',halo,breathCurve,pulseTrail=[]
+const newer=a=>'EFG'.includes(a.layout)
+function views(a){
+ const b=newer(a)
+ if(!b){
+ const {V:v,S,P,D,G}=a.pos
+ return {All:[[0,a.layout==='D'?1.05:.81,.12],a.layout==='D'?4.56:4.28],Reservoir:[[S[0],S[1]+.14,S[2]],.78],...(P?{Metering:[[P[0],P[1]+.11,P[2]],.74]}:{}),Draw:[v,.5],Collector:[[D[0],D[1]+.42-shell[a.filter].length/2000,D[2]],.71],Gas:[[G[0],G[1]+.09,G[2]],.63]}
+ }
+ const {cx,width,c,h}=sourcePose
+ return {All:[[-.067,.656,.005],3.18],Source:[[cx,.856,.033],Math.max(1.09,width*1.64)],Reservoir:[[c,.694+h*.5,.025],a.layout==='F'?Math.max(.88,.32+a.area*.228):.88],
+ ...(a.layout!=='F'?{Isolation:[[-.367,.769,.04],.52]}:{}),
+ ...(a.layout==='G'?{Thermal:[[c,.74,.042],.61]}:{}),
+ Draw:[[-.046,.855,.046],.76],Collector:[[.288,1.13,.018],.85],Receiver:[[.288,.785,.018],.67],Gas:[[.623,.795,0],.72]}
+}
+function setView(k){
+ focus=k;zoom=1;rot=k==='All'?(newer(state.a)?.30:state.a.layout==='C'?-.31:.35):k==='Source'||k==='Thermal'?-.29:.30;tilt=k==='All'?.27:k==='Thermal'?.12:.215
+ for(let b of $('views').children)b.setAttribute('aria-pressed',b.textContent===k)
+ lastFrame=''
+}
+function refreshMenu(){
+ $('views').replaceChildren()
+ for(let k in views(state.a)){
+  let btn=document.createElement('button');btn.textContent=k;btn.id='view'+k;btn.onclick=()=>setView(k);$('views').append(btn)
+ }
+ setView('All')
+}
+function frame(){
+ if(state&&el.width>0&&el.height>0){
+ const key=[focus,zoom,rot,tilt,el.width,el.height].join(',')
+ if(key!==lastFrame||renderer.shadowMap.needsUpdate){
+ lastFrame=key
+ const [p,d]=views(state.a)[focus],c=V(...p)
+ const vertical=focus==='All'&&newer(state.a)
+ const r=d*zoom*Math.max(1,(vertical?1.35:1.06)/cam.aspect)
+ cam.position.set(r*Math.cos(tilt)*Math.sin(rot),r*Math.sin(tilt),r*Math.cos(tilt)*Math.cos(rot)).add(c)
+ cam.lookAt(c);renderer.render(scene,cam)
+ document.body.dataset.rendered=state.a.layout
+ }
+ }
+ requestAnimationFrame(frame)
+}
+const pointers=new Map(),bound=(lo,x,hi)=>Math.min(hi,Math.max(lo,x))
+el.tabIndex=0;el.setAttribute('aria-label','3D model. Drag to orbit, scroll or pinch to zoom. Arrow keys rotate, plus and minus zoom.')
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])}
+el.onpointermove=e=>{
+ let old=pointers.get(e.pointerId);if(!old)return
+ let q=[e.clientX,e.clientY];pointers.set(e.pointerId,q)
+ if(pointers.size===2){
+ const b=[...pointers.values()].find(x=>x!==q)
+ zoom=bound(.36,zoom*Math.max(1,Math.hypot(old[0]-b[0],old[1]-b[1]))/Math.max(1,Math.hypot(q[0]-b[0],q[1]-b[1])),2.6)
+ }else{rot-=(q[0]-old[0])*.008;tilt=bound(.015,tilt+(q[1]-old[1])*.006,1.485)}
+}
+el.onpointerup=el.onlostpointercapture=el.onpointercancel=e=>pointers.delete(e.pointerId)
+el.onwheel=e=>{e.preventDefault();zoom=bound(.36,zoom*Math.exp(e.deltaY*.001),2.6)}
+el.ondblclick=()=>setView('All')
+el.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','=','-','+','Home'].includes(e.key))return
+ e.preventDefault()
+ if(e.key==='Home')setView('All')
+ rot+=e.key==='ArrowLeft'?.1:e.key==='ArrowRight'?-.1:0
+ tilt=bound(.015,tilt+(e.key==='ArrowUp'?.08:e.key==='ArrowDown'?-.08:0),1.485)
+ zoom=bound(.36,zoom*(e.key==='-'?1.12:['=','+'].includes(e.key)?.89:1),2.6)
+}
+new ResizeObserver(()=>{
+ let w=stage.clientWidth,h=stage.clientHeight
+ if(w&&h){renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();lastFrame=''}
+}).observe(stage)
 function update(a){
- const result=spatial(a);state={a:{...a,pos:result.pos}}
- rebuild(state.a,{geo:result.g});lastFrame=''
+ if(!['C','D','E','F','G'].includes(a.layout))return
+ let change=state?.a.layout!==a.layout
+ if(newer(a)){
+  if(![a.head,a.local,a.area].every(Number.isFinite)||Math.abs(a.head)>100||Math.abs(a.local)>30||a.area<1||a.area>5)return
+  if(change||a.layout==='F'&&a.area!==state.a.area)integrated(a)
+  else fillLevels(a)
+  state={a}
+ }else{
+  const result=spatial(a);state={a:{...a,pos:result.pos}}
+  rebuild(state.a,{geo:result.g})
+ }
+ if(change)refreshMenu()
+ lastFrame=''
 }
 addEventListener('message',e=>{if(e.source===parent&&e.data?.layout)update(e.data)})
-update({layout:'D',filter:'45G',cart:'100-25',gasID:4,liquid:4,feed:2.1,order:'last'})
+update({layout:'E',head:50,area:4,local:0})
 requestAnimationFrame(frame)
 
-document.getElementById('msg').hidden=true;</script>
+addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('exit3D','*')})
+$('msg').hidden=true;</script>
