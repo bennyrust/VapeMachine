@@ -1,0 +1,404 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vape Machine · 67 / Fabrication review</title>
+<style>
+*{box-sizing:border-box}body{--b:#0000FF;--line:#dadad6;font:14px/1.5 Arial, sans-serif;color:#161616;background:#f9f9f7;margin:0}header,nav,main,footer{max-width:1320px;margin:auto;padding:0 4vw}header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem}header{height:76px}header b{font-size:21px;letter-spacing:-.6px}header b span, a,strong,.blue{color:var(--b)}nav{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow:auto}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #bbb;padding:7px;max-width:100%;border-radius:3px}button,select{cursor:pointer}nav button{white-space:nowrap;background:transparent;border:0;padding:10px 0;border-bottom:3px solid transparent;border-radius:0}button:hover,button[aria-selected=true]{color:var(--b);border-color:var(--b)}section{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(305px,1fr);gap:4%;margin:30px 0 50px;align-items:start}section[hidden]{display:none}article,aside{min-width:0}h1{font-size:clamp(25px,3vw,40px);font-weight:500;line-height:1.08;letter-spacing:-1px;margin:12px 0 20px}h2{font-size:17px;margin:20px 0 7px}label{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0}label input{width:108px}select{max-width:68%}aside{background:#fff;border-top:2px solid var(--b);padding:17px 20px 20px}aside h2:first-child{margin-top:0}small,footer,.tag{font:12px/1.5 ui-monospace,monospace}small,footer{color:#525252}.tag{text-transform:uppercase;letter-spacing:1px;color:var(--b)}table{font-size:13px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px 5px;vertical-align:top}th{font-weight:500;color:#555}summary{font-weight:bold;cursor:pointer}details{margin:17px 0}svg{width:100%;display:block}svg text{font:13px Arial;fill:#252525}output{display:block;margin:10px 0;font-variant-numeric:tabular-nums}.big{font-size:26px;letter-spacing:-.6px;color:var(--b);line-height:1.3}iframe{width:100%;height:440px;border:none}p{margin:9px 0 14px}a{text-decoration-thickness:1px;text-underline-offset:3px}footer{padding-top:14px;padding-bottom:32px;border-top:1px solid var(--line);flex-wrap:wrap}li{margin:6px 0}input[type=file]{width:100%}.tip{padding:12px 0;border-top:1px solid #aaa;margin:15px 0}#refs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#refs a{overflow-wrap:anywhere}
+@media(max-width:780px){section{display:block}aside{margin-top:23px}nav{gap:16px}header{height:68px}header b{font-size:17px}header .tag{font-size:10px;letter-spacing:0}iframe{height:340px}table{font-size:12px}td,th{padding:6px 2px}}
+</style>
+<style>
+.vmnav,.vmnav *{box-sizing:border-box}.vmnav{border-top:2px solid #0000ff;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 0 12px;font:500 14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0}
+.vmnav .brand{color:#0000ff;font:bold 13px Arial,sans-serif;letter-spacing:.025em}.vmnav a{color:#262628;text-decoration:none;white-space:nowrap}.vmnav>div{display:flex;gap:10px 23px;flex-wrap:wrap}.vmnav a:hover,.vmnav a[aria-current]{color:#0000ff;text-decoration:underline;text-underline-offset:5px}.vmnav a:focus-visible{outline:2px solid #0000ff}
+@media(max-width:650px){.vmnav>div{gap:11px 16px}.vmnav{font-size:13px;padding-bottom:5px}}
+@media print{.vmnav,.noprint{display:none!important}}
+</style><style>.vmnav{max-width:1320px;margin:20px auto 0;padding:12px 4vw 0} @media(max-width:560px){header{height:auto;flex-wrap:wrap;padding-top:20px;padding-bottom:14px;gap:7px}header b{font-size:17px}header .tag{font-size:11px}}</style><div class="vmnav"><a class="brand" href="../index.html">VAPE MACHINE　/　V68</a><div><a href="../index.html">Reservoirs</a><a href="../V68/Review.html">Full study</a><a href="../V68/records.html">Data & sources</a><a aria-current="page" href="../V67/index.html">3D workbench</a><a href="../gallery.html">V60 replay</a></div></div><header><b>Vape Machine <span>/ 67</span></b><span class=tag>Wet assembly · unqualified</span><button id=reset>Reset</button></header>
+<nav id=tabs></nav><main>
+<section data-n="Assembly">
+<article><div class=tag>01　/　Layout study · schematic ports</div><h1 id=layoutTitle></h1>
+<iframe src="layout.html" title="3D layout, approximate positions and legacy bodies" id=scene></iframe>
+<small>Drag to orbit · Scroll to zoom · Orange feed · Green drain · Grey air</small>
+<p>V65 bodies and mounting positions illustrate the arrangement. Only path geometry, tubing diameters, driver order and archived shell length are used here. Fittings and fabricated brackets remain unresolved.</p>
+<div id=routes></div></article>
+<aside><h2>Physical interfaces</h2>
+<label>Layout<select id=layout><option value=D>D · Gravity feed</option><option value=C>C · Metered feed</option></select></label>
+<label>Gas driver<select id=order><option value=last>After collector</option><option value=first>Before collector</option></select></label>
+<label>Routing<select id=routing><option value="old">Original</option><option value="trial">Bend trial</option></select></label><label>Housing<select id=filter><option>45G</option><option>33G</option></select></label>
+<label>Element series<select id=cart><option>100-25</option><option>100-12</option></select></label>
+<label>Feed tube<select id=feed></select></label><label>Drain tube<select id=liquid></select></label><label>Gas tube<select id=gasID></select></label>
+<div id=holds></div><div id=fit></div><div id=routeStatus></div><h2>Storage boundary</h2><div id=bag></div>
+<small>Line volume uses nominal bore and proposed centerlines. Do not cut tubing from this drawing. No supported wet operating point, return efficiency or maximum cadence.</small>
+</aside></section>
+<section data-n="Gas curves" hidden><article><div class=tag>02　/　Published reference only</div><h1 id=pname></h1>
+<div id=plot></div><p id=plotNote></p><div id=ptable></div>
+<details><summary>Digitization and independent variable</summary>Solid flow trace on page 2, first chart on the left. Relative bar × 100 or mbar ÷ 10 gives kPa. Negative is suction with the outlet at atmosphere. Positive is discharge with the inlet at atmosphere. The branches cannot be added. Endpoints, intermittent regions and simultaneous vacuum plus overpressure are outside this comparison. The local half-grid variation is a sensitivity check only.</details>
+</article><aside><h2>Compare dry drivers</h2><label>Model<select id=pump></select></label><label>Gauge pressure · kPa<input id=point type=number step=any value=-10></label><output id=curveValue></output>
+<p id=restriction></p><h2>Measured load intersection</h2>
+<p>Upload a passive dry inlet path curve measured against atmosphere. Use actual L/min on the same reference basis as the selected plot. No gas recirculation or wet path is inferred.</p>
+<a href="load-template.csv" download>CSV header</a><input aria-label="Dry load data" type=file id=data accept=".csv"><label><input style="width:auto" type=checkbox id=basis>Calibration and flow basis checked against this driver. Dry air, atmospheric exhaust.</label><output id=cross>No measurement loaded.</output>
+<small>One setup ID, air at 20 °C, reference pressure and calibration ID. Enter at least three increasing flow and suction-loss pairs. Unbracketed crossings are withheld. Data stay in this browser session.</small></aside></section>
+<section data-n="Feed" hidden><article><div class=tag>03　/　Metering feasibility</div><h1>One command per draw?</h1>
+<p>V65 assigned 1 µL/s for 5 s. The 5 µL comparison below is a historical demand, pending gravimetry.</p><div id=feedTable></div>
+<h2>KNF water reference</h2><p>SIMDOS 02 · 20 °C water · free discharge. Manufacturer maximum rate error A + B, table 14. This check does not predict individual shots.</p>
+<label>Rate · mL/min<input type=number step=any id=rate value=5></label><output id=water></output><div id=liquidRef></div>
+<h2>D · passive feed window</h2>
+<p>Use a non-heated fixture. Enter conservative values in Pa for the same sealed interface, reference, temperature and orientation. Include measurement error and variation across fill states. Leave blank until measured.</p>
+<label>Minimum available during demand<input type=number id=demand step=any></label>
+<label>Maximum required for replenishment<input type=number id=need step=any></label>
+<label>Maximum available while idle<input type=number id=idle step=any></label>
+<label>Lowest observed leakage onset<input type=number id=onset step=any></label>
+<output id=passive></output><a href="interface-log.csv">Interface log</a></article>
+<aside><h2>Candidate screen</h2><label>Source<select id=pod></select></label><div id=podInfo></div>
+<label>Feed<select id=doser></select></label>
+<label>Requested shot · µL<input id=shot type=number value=5 step=any></label>
+<label>Measured viscosity · cSt<input id=vis type=number step=any placeholder="Unknown"></label>
+<output id=doseInfo></output><p id=feedDetail></p><small>Applies to a powered feed option. D has no actuator. Its full and depleted head, valve behavior and leakage must be measured independently.</small></aside></section>
+<section data-n="Dry bench" hidden><article><div class=tag>04　/　Independent instrument check</div><h1>Verify the airflow measurement</h1>
+<p>Short, steady, open-air verification train. No vape, liquid or collector. Keep this check separate from pulse qualification.</p>
+<div id=train></div><h2>Catalogued compensation points</h2><div id=comp></div><p>Compare the complete measured load only at these published setpoints. No interpolation. Use the returned calibration certificate and the current manufacturer instructions to confirm the test train. The XR5000 can automatically restart after a flow fault. This disqualifies it as a protective latch.</p><div id=benchRefs></div></article>
+<aside><h2>Manual verification</h2><label>Calibrated target · L/min<input id=target type=number step=any value=2></label>
+<label>Meter reading · L/min<input id=read type=number step=any placeholder="Unmeasured"></label><label>Total load · in H₂O<input id=loss type=number step=any placeholder="Unknown"></label><output id=benchResult></output><h2>Other measurement options</h2><label>Channel<select id=instrument><option value=dp>SDP810-500Pa · Pa</option><option value=sfm50>SFM5500-50sccm · slm</option><option value=sfm500>SFM5500-0.5slm · slm</option><option value=sfm>SFM5500-2slm · slm</option></select></label><label id=measureLabel>Test value<input id=measurement type=number step=any></label><output id=meterResult></output><div id=sensors></div></aside></section>
+<section data-n="Recovery" hidden><article><div class=tag>05　/　Mass balance</div><h1>Did material return?</h1><p>Use a separate weighed receiver and corrected transfer measurements over a common time window. Correct for changes in prime, additions and withdrawals before entry. Blank drift is signed. Both uncertainty entries must cover the associated corrections.</p>
+<div id=recovery></div>
+<p>The interval uses worst-case endpoint ratios under supplied absolute bounds. Do not infer aerosol containment, composition or collection efficiency. Log overnight recovery separately. At eight hours a protective stop still fails uptime.</p>
+<a href="measurement-log.csv" download>Download measurement log</a></article>
+<aside><h2>Measured values · g</h2>
+<label>Transferred<input id=m type=number step=any></label><label>Receiver gain<input id=r type=number step=any></label><label>Blank drift<input id=b type=number step=any></label>
+<label>Transfer ± bound<input id=um type=number step=any></label><label>Corrected gain ± bound<input id=ur type=number step=any></label>
+<p>No default recovery fraction. The historic 85% belonged to a scenario.</p></aside></section>
+<section data-n="Evidence" hidden><article><div class=tag>06　/　Source index</div><h1>Decision record</h1><div id=refs></div></article><aside><h2>Review files</h2><p><a href="Review.html">V67 engineering decision</a></p><p><a href="Review.pdf">Printable review</a> · <a href="sources.csv">Source files</a></p><p><a href="acceptance.csv">Physical test requirements · 10 open</a></p><p><a href="BOM.csv">Bill of materials & interfaces</a></p><p><a href="market.csv">Market review</a></p><p><a href="parameter-audit.csv">V65 parameter decisions</a></p><p><a href="legacy-audit.csv">V65 source audit</a></p><p><a href="evidence.csv">Specification register</a></p><p><a href="architecture.csv">Architecture comparison</a></p><p><a href="route-check.csv">Layout checks</a> · <a href="curve-check.csv">Curve checks</a></p><p><a href="assumptions.csv">Assumptions and limits</a> · <a href="convergence.csv">Numerical resolution</a></p><p><a href="verification.txt">Verification results</a></p>
+<p>Use sources.csv to distinguish saved sheets from unavailable references. The drawings show legacy port positions. Changes to gas and feed product selection affect only the listed catalog checks. No manufacturer geometry is inferred. All hardware remains subject to exact variant, availability and application checks. No software control outputs. No approved wet hardware chain.</p></aside></section>
+</main><footer>V67 · Selection and measurement only <a href="Review.html">Review and next tests ↗</a></footer>
+<script>const docs={"R8": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA121546-121549_NMP015.1.2-EN_1225.pdf#page=3", "R9": "https://sensirion.com/en/media/documents/68DF0025/6667FEEF/DP_DS_SDP8xx_analog.pdf#page=2", "F197389": "https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_US/197389.pdf", "MCPtest": "https://www.takasago-fluidics.com/blogs/technical-information/metering-pump-standard-test-conditions", "R2": "https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_US/197384.pdf", "R3": "https://knf.com/fileadmin/Global_files/Downloads/Product_Lab/Operating_manuals/BA_SIMDOS02_EN_11_166267.pdf", "VM-117": "https://sensirion.com/products/catalog/SDP810-500Pa", "R13": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA345258-345260_NMP820-EN_1225.pdf#page=7", "DB820": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Datasheets/DB_NMP820_EN_17052023.pdf", "VM-102": "https://www.innokin.com/hubfs/User%20Manual/Klypse%20Mecha-Refillable-Pod-Kit.pdf#page=4", "VM-129": "https://www.smcusa.com/products/male-connector-kq2h~177565", "R12": "https://www.thermofisher.com/order/catalog/product/SH3066212", "kit": "https://skcinc.com/chek-mate-flowmeter-w-calchek-medium-flow-w-iso-cert-kit-375-0550-kns", "K820": "https://knf.com/en/global/solutions/pumps/series/diaphragm-gas-pump-nmp-820", "MCPdrawing": "https://www.takasago-fluidics-storage.com/pdf/mcp-50-e.pdf", "explorer": "https://www.myuwell.com/caliburn/caliburn-explorer", "R7": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7220912/", "DB830": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Datasheets/DB_NMP830_EN_05062025.pdf", "Manual03": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA309215-309218_NMP03-EN_1225.pdf", "CETI": "https://www.cerulean.com/sites/cerulean/files/2022-06/CETI8%20ETS%20A.2022.pdf", "MCPeffect": "https://www.takasago-fluidics.com/blogs/technical-information/metering-pump-other-factors-that-may-affect-pumped-volume", "Manual820": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA345258-345260_NMP820-EN_1225.pdf", "SDP": "https://sensirion.com/media/documents/90500156/6167E43B/Sensirion_Differential_Pressure_Datasheet_SDP8xx_Digital.pdf", "SFM": "https://sensirion.com/media/documents/92E99F10/65CDCACE/GF_DS_SFC5500_SFM5500_003.pdf", "K03": "https://knf.com/en/global/solutions/pumps/series/diaphragm-gas-pump-nmp-03", "VM-101": "https://www.vaporesso.com/series-product/xros-series/xros4-nano", "line": "https://skcinc.com/tubing-tygon-1-4in-id-x-3-8in-od-50ft-225-1345", "LPL": "https://www.theleeco.com/product/lpl-series-fixed-volume-dispense-pump/", "MCP": "https://www.takasago-fluidics.com/products/mcp", "RCP": "https://knf.com/en/us/solutions/laboratory-equipment/details/simdos-02-fem-102-rc-p", "VM-126": "https://sensirion.com/products/catalog/SFM5500-2slm", "VM-128": "https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_US/153325.pdf#page=1", "K05": "https://knf.com/en/global/solutions/pumps/series/diaphragm-gas-pump-nmp-05", "DB05": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Datasheets/DB_NMP05_EN_03012024.pdf", "R5": "https://www.centralvapors.com/unflavored-nicotine-e-liquid-base/", "Manual830": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA121556-121559_NMP830_850-EN_1225.pdf", "DB03": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Datasheets/DB_NMP03_EN_11112021.pdf", "Manual05": "https://knf.com/fileadmin/Global_files/Downloads/Product_OEM_Process/Operating_manuals/BA121551-121553_NMP05_09_015-EN_1225.pdf", "pump": "https://skcinc.com/airchek-xr5000-with-standard-power-battery-single-high-flow-pump-kit-210-5002k", "K830": "https://knf.com/en/global/solutions/pumps/series/diaphragm-gas-pump-nmp-830", "VM-106": "https://knf.com/fileadmin/Global_files/Downloads/Product_Lab/Datasheets/DB_SIMDOS02_EN_05_166377_web.pdf#page=1", "VM-127": "https://store.alicat.com/products/m-1slpm-d", "R11": "https://www.myuwell.com/caliburn/caliburn", "XR": "https://skcinc.com/media/knowledge/oi/airchek-xr5000-oi-38047.pdf", "quick": "https://skcinc.com/media/knowledge/qg/chek-mate-qg-40169.pdf", "guide": "https://skcinc.com/media/knowledge/ssg/verifying-pump-flow-rate-using-chek-mate-flowmeter-ssg-1366.pdf", "meter": "https://skcinc.com/media/knowledge/oi/chek-mate-oi-39013.pdf"},sourceLabels={"R8": "R8", "R9": "R9", "F197389": "Festo 197389", "MCPtest": "Takasago test method", "R2": "Festo 197384", "R3": "KNF SIMDOS 02 \u00b7 manual", "VM-117": "VM-117", "R13": "KNF 820 \u00b7 manual", "DB820": "KNF 820 \u00b7 curves", "VM-102": "Klypse Mecha", "VM-129": "VM-129", "R12": "Thermo SH3066212", "kit": "SKC chek-mate", "K820": "K820", "MCPdrawing": "MCP drawing", "explorer": "explorer", "R7": "R7", "DB830": "KNF 830 \u00b7 curves", "Manual03": "Manual03", "CETI": "CETI", "MCPeffect": "MCP error sources", "Manual820": "Manual820", "SDP": "Sensirion SDP8xx \u00b7 sheet", "SFM": "Sensirion SFM5500 \u00b7 sheet", "K03": "K03", "VM-101": "XROS 4 Nano", "line": "SKC Tygon", "LPL": "Lee LPL", "MCP": "Takasago MCP", "RCP": "RCP", "VM-126": "VM-126", "VM-128": "Festo QSM-6", "K05": "K05", "DB05": "KNF 05 \u00b7 curves", "R5": "Bottled liquid listing", "Manual830": "Manual830", "DB03": "KNF 03 \u00b7 comparison", "Manual05": "Manual05", "pump": "SKC XR5000", "K830": "K830", "VM-106": "SIMDOS 02 \u00b7 sheet", "VM-127": "Alicat 1 SLPM", "R11": "Uwell CALIBURN", "XR": "XR \u00b7 local copy missing", "quick": "quick \u00b7 local copy missing", "guide": "guide \u00b7 local copy missing", "meter": "meter \u00b7 local copy missing"};
+// Geometry only. Candidate cubic centre lines share the existing seats and 42 mm leads.
+const memoPaths=new Map()
+function choosePath(s,e,A,B,drain){
+ const key=JSON.stringify([s,e,A.axis,B.axis,drain])
+ if(memoPaths.has(key))return memoPaths.get(key)
+ let best=Infinity,ans
+ for(let left of [.09,.14,.19,.25,.32,.4,.5,.62,.78])for(let right of [.09,.14,.19,.25,.32,.4,.5,.62,.78]){
+ let u=s.map((x,i)=>x+left*A.axis[i]),v=e.map((x,i)=>x+right*B.axis[i])
+ let test=curveStats(s,u,v,e,120)
+ let score=test.length+80*Math.max(0,.045-test.R)+(drain?test.up*10:0)
+ if(score<best){ans=[u,v];best=score}
+ }
+ memoPaths.set(key,ans);return ans
+}
+function curveStats(s,u,v,e,N){
+ let R=Infinity,length=0,up=0
+ for(let n=0;n<=N;n++){
+ let t=n/N,w=1-t,D=[],H=[]
+ for(let j=0;j<3;j++){
+ let a=u[j]-s[j],b=v[j]-u[j],c=e[j]-v[j]
+ D.push(3*(w*w*a+2*w*t*b+t*t*c));H.push(6*(w*(b-a)+t*(c-b)))
+ }
+ const [x,y,z]=D,[l,m,p]=H,V=Math.hypot(...D)
+ R=Math.min(R,V**3/Math.max(1e-18,Math.hypot(y*p-z*m,z*l-x*p,x*m-y*l)))
+ let weight=(n===0||n===N?.5:1)/N
+ length+=V*weight;up+=Math.max(0,y)*weight
+ }
+ return {R,length,up}
+}
+// Lower bound on distance to line segments by midpoint balls, then exact segment checks.
+function lineGap(paths){
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],sub=(x,y)=>x.map((v,i)=>v-y[i]),cap=t=>Math.max(0,Math.min(1,t))
+ let gap=.02
+ const lists=paths.map(p=>p.pts.slice(1).map((end,i)=>{const a=p.pts[i],d=sub(end,a);return {a,d,dd:dot(d,d),mid:a.map((v,i)=>v+d[i]/2),r:Math.hypot(...d)/2}}))
+ for(let i=0;i<lists.length;i++)for(let j=0;j<i;j++)for(let x of lists[i])for(let y of lists[j]){
+ let r=x.r+y.r+gap
+ if(Math.abs(x.mid[0]-y.mid[0])>r||Math.abs(x.mid[1]-y.mid[1])>r||Math.abs(x.mid[2]-y.mid[2])>r)continue
+ let h=sub(x.a,y.a),b=dot(x.d,y.d),d=dot(x.d,h),e=dot(y.d,h),det=x.dd*y.dd-b*b
+ let s=det>1e-22?cap((b*e-y.dd*d)/det):0,t=cap((b*s+e)/y.dd)
+ s=cap((b*t-d)/x.dd)
+ gap=Math.min(gap,Math.hypot(...h.map((z,k)=>z+s*x.d[k]-t*y.d[k])))
+ }
+ return gap
+}
+
+const layouts={
+ A:{S:[.94,1.645,0],V:[-.305,1.46,.04],G:[-.78,.89,.015],D:[-1.11,.966,0],E:[-.905,.47,.7],P:[-.54,.32,.7]},
+ B:{S:[0,1.07,.08],V:[.77,1.09,.08],G:[.04,.52,.66],D:[-.85,1.54,0]},
+ C:{S:[-.87,.34,.02],V:[.67,1.31,.02],G:[.39,.62,.57],D:[-.26,1.02,-.15],P:[-.37,.31,.58]},
+ D:{S:[.02,1.07,0],V:[.27,.73,.25],G:[-.43,.27,.28],D:[-.29,1.61,-.2]}
+}
+function geometry(a){
+ const {S,V,G,D,E,P}=a.pos, pump=P&&a.enabled
+ const off=(p,x,y,z)=>[p[0]+x,p[1]+y,p[2]+z]
+ const routes=[]
+ const up=[0,1,0],down=[0,-1,0],left=[-1,0,0],right=[1,0,0],front=[0,0,1]
+ const port=(name,origin,axis)=>({name,origin,axis})
+ const next=(p,d)=>p.origin.map((v,i)=>v+d*p.axis[i])
+ const ports={
+  supply:port('supply',off(S,0,-.045,0),down),
+  fill:port('fill',off(S,.045,.3,0),up),
+  mouth:port('mouth',off(V,-.080,0,0),left),
+  inlet:port('inlet',off(V,0,-.020,0),down),
+  feed:port('feed',off(V,.057,0,0),right),
+  driveIn:port('driveIn',off(G,0,.15,.045),front),
+  driveOut:port('driveOut',off(G,0,.175,0),up),
+  headIn:port('headIn',off(D,-.032,.408,0),left),
+  headOut:port('headOut',off(D,0,.408,.032),front),
+  drain:port('drain',D,down)
+ }
+ if(pump){
+ ports.pIn=port('pIn',off(P,-.119,.11,0),left)
+ ports.pOut=port('pOut',off(P,.119,.11,0),right)
+ }
+ function join(i,j,k,type){
+ let A=ports[i],B=ports[j],s=next(A,.042),e=next(B,.042)
+ let span=Math.hypot(...s.map((x,n)=>x-e[n]))
+ let arm=p=>p.name==='inlet'?.34:p.name==='feed'?.26:p.name==='supply'?.16:Math.min(.32,.32*span)
+ let u=next(A,.042+arm(A)),v=next(B,.042+arm(B))
+ if(a.refit)[u,v]=choosePath(s,e,A,B,type==='drain')
+ let stats=curveStats(s,u,v,e,500)
+ let pts=[A.origin,next(A,.021),s]
+ for(let t=1;t<=80;t++){
+ let b=t/80,h=1-b
+ pts.push(s.map((x,n)=>h**3*x+3*h*h*b*u[n]+3*h*b*b*v[n]+b**3*e[n]))
+ }
+ pts.push(next(B,.021),B.origin)
+ let len=pts.slice(1).reduce((l,p,m)=>l+Math.hypot(...p.map((x,n)=>x-pts[m][n])),0)
+ routes.push({stats,pts,len,k,type,ends:[A,B],control:[s,u,v,e]})
+ }
+ if(pump){join('supply','pIn',4,'feed');join('pOut','feed',4,'feed')}
+ else join('supply','feed',4,'feed')
+ if(a.order==='last'){
+ join('mouth','headIn',0,'gas');join('headOut','driveIn',0,'gas');join('driveOut','inlet',5,'gas')
+ }else{
+ join('mouth','driveIn',0,'gas');join('driveOut','headIn',0,'gas');join('headOut','inlet',5,'gas')
+ }
+ join('drain','fill',2,'drain')
+ const gap=lineGap(routes)
+ if(a.refit&&gap<.012)return {...geometry({...a,refit:0}),reverted:true}
+ const length=k=>routes.reduce((n,t)=>n+(t.type===k?t.len:0),0)
+ const lf=length('feed'),ld=length('drain'),lr=length('return'),lg=length('gas')
+ return {gap,routes,lf,ld,lr,lg}
+}
+
+// V67. No control outputs. Independent dry air, water reference and layout screens.
+const SPECS={
+ // [signed relative kPa, L/min]. Rounded plot reads, no intermittent segments.
+ pumps:{
+  "820":{name:"KNF NMP820KPDC · 12 V",sheet:"DB820",manual:"R13",loc:"p2 upper left / manual §2.2 & table 4",V:12,A:.26,barb:5,free:1.7,limit:"Unresolved aerosol duty. No positive inlet gauge pressure, pure liquid or dust. Verify compatibility and upstream particle protection per §2.1.",curve:[[-50,.31],[-40,.59],[-30,.86],[-20,1.13],[-10,1.40],[0,1.7],[25,1.28],[50,.86],[75,.43],[90,.17]],ticks:[10,.2]},
+  "05":{name:"KNF NMP05KPDC-S · 3 V",sheet:"DB05",manual:"Manual05",loc:"p2 upper left / §1",V:3,A:.12,free:.25,limit:"Dry comparison. Exclude liquid carryover. Intermittent segments omitted.",curve:[[-10,.19],[-5,.22],[0,.25],[5,.228],[10,.205]],ticks:[10,.05]},
+  "830":{name:"KNF NMP830KPDC · 12 V",sheet:"DB830",manual:"Manual830",loc:"p2 upper left / §2.2",V:12,A:.5,free:3,limit:"Excluded for vapor or liquid. No simultaneous vacuum and overpressure. The 3.1 L/min row belongs to 24 V.",curve:[[-60,.34],[-50,.68],[-40,1.02],[-30,1.4],[-20,1.81],[-10,2.36],[0,3],[10,2.62],[20,2.26],[30,2.03],[40,1.87],[50,1.74],[75,1.40],[90,1.17]],ticks:[10,.5]}
+ },
+ tube:{"4":{sku:197384,outer:6,min:10,flow:26,doc:'R2'},"2.1":{sku:197389,outer:3,min:6,flow:12,doc:'F197389'}},
+ // Archived geometry only. Product drawing inaccessible in this intake.
+ shell:{"33G":{length:114.3,series:"100-12"},"45G":{length:236.22,series:"100-25"}},
+ pods:{cal:{name:'Uwell CALIBURN original',doc:'R11',capacity:2,watts:11},nano:{name:'Vaporesso XROS 4 Nano · 3 mL',doc:'VM-101',capacity:3},nano2:{name:'XROS 4 Nano · TPD / CRC',doc:'VM-101',capacity:2}},
+ bag:{model:"Thermo SH3066212",doc:'R12',capacity:100,id:3.2,od:6.4,length:.30},
+ feed:{knf:{name:'KNF SIMDOS 02 · TT.18 RC',doc:'R3',min:30,max:999000,qmin:.03,qmax:20,abs:.001,rel:.019,visc:150,restricted:500},lee:{name:'Lee LPLA1250625L · 12 V',doc:'LPL',min:25,max:25,error:3},mcp:{name:'Takasago MCP-50-4 · quote only',doc:'MCP',min:5,max:50}},
+ bench:{pump:'210-5002K',meter:'375-0550-KNS',line:'225-1345',id:6.35,od:9.525,low:1,high:5,comp:{2:50,4:20,5:10},tol:.05,meterLow:.5,meterHigh:5,cut:.75,lowErr:.025,err:.01,autoOff:15},
+ dp:{model:'SDP810-500Pa',range:500,span:.03,zero:.1},
+ union:{model:'Festo QSM-6',sku:153325,od:6,insert:12,nominal:3.7},
+ sfm50:{model:'SFM5500-50sccm',sku:'3.000.740',min:.00005,max:.05,rel:.02,fs:.002,od:6},
+ sfm500:{model:'SFM5500-0.5slm',sku:'3.000.741',min:.0005,max:.5,rel:.008,fs:.0008,od:6},
+ sfm:{model:'SFM5500-2slm',sku:'3.000.742',min:.002,max:2,rel:.008,fs:.0008,od:6}
+}
+function lin(points,x){
+ if(!Number.isFinite(x)||x<points[0][0]||x>points.at(-1)[0])return null
+ for(let i=1;i<points.length;i++){
+  const [a,b]=points[i-1],[c,d]=points[i]
+  if(x<=c)return b+(x-a)*(d-b)/(c-a)
+ }
+ return null
+}
+// A measured dry restriction upstream of a pump exhausting to atmosphere.
+// Accept increasing pressure-loss measurements only. Never extend the curve.
+function dryMatch(key,rows){
+ const p=SPECS.pumps[key]
+ if(!p||!Array.isArray(rows)||rows.length<3||rows.some((r,i)=>!Array.isArray(r)||r.length!==2||r.some(x=>!Number.isFinite(x)||x<0)||(i&&r.some((x,j)=>x<=rows[i-1][j]))))throw Error('Need ≥3 increasing dry measurements, both columns nonnegative.')
+ const points=rows.map(([q,pa])=>[pa/1000,q])
+ const low=points[0][0],high=Math.min(points.at(-1)[0],-p.curve[0][0])
+ if(high<=low)return null
+ const gap=x=>lin(p.curve,-x)-lin(points,x)
+ if(gap(low)<0||gap(high)>0)return null
+ let l=low,h=high
+ for(let i=0;i<55;i++){let m=(l+h)/2;if(gap(m)>0)l=m;else h=m}
+ const kPa=(l+h)/2
+ function variation(delta){
+  let a=low,b=high
+  if(gap(a)+delta<0||gap(b)+delta>0)return null
+  for(let i=0;i<55;i++){let x=(a+b)/2;if(gap(x)+delta>0)a=x;else b=x}
+  return lin(points,(a+b)/2)
+ }
+ return {kPa,q:lin(points,kPa),sensitivity:[variation(-p.ticks[1]/2),variation(p.ticks[1]/2)]}
+}
+function dryRead(key,kpa){
+ let p=SPECS.pumps[key],q=lin(p.curve,kpa)
+ if(q===null)return null
+ // ± half major Q division as a plot-resolution sensitivity, not tolerance.
+ return {q,reading:p.ticks[1]/2}
+}
+function bench(target,reading,loss){
+ const b=SPECS.bench
+ if(!Number.isFinite(target)||target<b.low||target>b.high)return null
+ const cap=b.comp[target]??null,range=[target*(1-b.tol),target*(1+b.tol)]
+ const valid=Number.isFinite(reading)&&reading>=b.meterLow&&reading<=b.meterHigh
+ const error=valid?reading*(reading<b.cut?b.lowErr:b.err):null
+ const result=!valid?'No in-range reading':reading-error>=range[0]&&reading+error<=range[1]?'Inside band':reading+error<range[0]||reading-error>range[1]?'Outside band':'Overlaps boundary'
+ const load=!cap?'No published point':!Number.isFinite(loss)||loss<0?'No measured load':loss<=cap?'Within published load point':'Above published load point'
+ return {cap,range,error,result,load}
+}
+function dose(key,ul,viscosity){
+ const f=SPECS.feed[key]
+ if(!Number.isFinite(ul)||ul<=0||!f)return null
+ let mode=ul<f.min||ul>f.max?'Outside programmed volume':'Volume in nominal range'
+ let medium='Qualification missing'
+ if(key==='knf')medium=!Number.isFinite(viscosity)||viscosity<=0?'Need measured viscosity':viscosity>f.restricted?'Exceeds stated viscosity range':viscosity>f.visc?'Restricted setting only, rate unresolved':'Within viscosity screen only'
+ return {mode,medium,min:f.min,max:f.max}
+}
+function water(q){
+ const f=SPECS.feed.knf
+ if(!Number.isFinite(q)||q<f.qmin||q>f.qmax)return null
+ const e=f.abs*f.qmax+f.rel*q
+ return [q-e,q+e,e]
+}
+function meter(kind,x){
+ if(!Number.isFinite(x))return null
+ const {dp}=SPECS,sfm=SPECS[kind]
+ if(kind==='dp')return Math.abs(x)>dp.range?null:dp.zero+dp.span*Math.abs(x)
+ if(['sfm','sfm50','sfm500'].includes(kind))return x<sfm.min||x>sfm.max?null:Math.max(sfm.fs*sfm.max,x*sfm.rel)
+ return null
+}
+const vol=(mm,m)=>Math.PI*mm**2*m/4
+function spatial(a){
+ const pos=JSON.parse(JSON.stringify(layouts[a.layout]))
+ // Candidate alternative found on 50 mm layout grid, never a cutting dimension.
+ if(a.routing==='trial'){
+  if(a.layout==='C'&&a.order==='last'){pos.D[0]+=.1;pos.D[1]+=.1}
+  if(a.layout==='D'&&a.order==='first')pos.D[0]-=.15
+ }
+ const g=geometry({...a,pos,enabled:1,gas:a.gasID,refit:a.routing==='trial'?1:0})
+ const lines=g.routes.map(r=>{
+  const id=r.type==='gas'?a.gasID:r.type==='feed'?a.feed:a.liquid,s=SPECS.tube[id]
+  const radius=r.stats.R*1000
+  return {ends:r.ends.map(x=>x.name).join(' → '),type:r.type,id,sku:s.sku,len:r.len,radius,vol:vol(id,r.len),rise:r.stats.up*1000,status:radius<s.min?'Below minimum':radius<s.flow?'Tight bend':'Radius screen only'}
+ })
+ const charge=lines.filter(x=>x.type!=='gas').reduce((s,x)=>s+x.vol,0)
+ const gasOD=SPECS.tube[a.gasID].outer
+ const dropMM=(k,l)=>1000*(k.origin[1]-l.origin[1])
+ const byType=t=>g.routes.filter(x=>x.type===t)
+ const feedDrop=dropMM(byType('feed')[0].ends[0],byType('feed').at(-1).ends[1])
+ const drainDrop=dropMM(...byType('drain')[0].ends)
+ return {pos,g,lines,charge,feedDrop,drainDrop,unionFit:gasOD===SPECS.union.od,bagTail:vol(SPECS.bag.id,SPECS.bag.length),match:SPECS.shell[a.filter].series===a.cart}
+}
+function returnTest(m,r,blank,um,ur){
+ if(![m,r,blank,um,ur].every(Number.isFinite)||um<=0||ur<=0||m<=um)return null
+ const net=r-blank
+ if(net<-ur||net-ur>m+um)return {status:'Check boundary and offsets'}
+ return {status:net>ur?'Resolved above blank':'Unresolved from blank',net,ratio:net/m,lo:(net-ur)/(net-ur<0?m-um:m+um),hi:(net+ur)/(net+ur<0?m+um:m-um)}
+}
+
+// Conservative, signed pressure bounds, referenced at a common physical seat.
+// The operator must supply extrema over the whole proposed duty and uncertainty.
+function passive(available,required,idle,onset){
+ if(![available,required,idle,onset].every(Number.isFinite))return null
+ const run=available-required,rest=onset-idle
+ return {run,rest,status:run<=0&&rest<=0?'Both margins fail':run<=0?'Demand margin fails':rest<=0?'Idle margin fails':'Positive margins for submitted bounds only. Verify on held-out cycles.'}
+}
+function parseLoad(raw){
+ const [header,...rows]=raw.trim().split(/\r?\n/)
+ if(header!=='setup,calibration,air_C,reference_kPa,actual_L_min,loss_Pa'||rows.length<3)throw Error('Use the template and ≥3 records.')
+ let name=null
+ const pairs=rows.map(line=>{
+  const x=line.split(',').map(v=>v.trim()),id=x.slice(0,4).join(' / ')
+  if(x.length!==6||x.some(v=>!v)||x.slice(2).some(v=>!Number.isFinite(+v))||+x[2]!==20||+x[3]<=0||(name!==null&&name!==id))throw Error('One air setup and calibration, 20 °C, common positive reference pressure. No blanks.')
+  name=id;return [+x[4],+x[5]]
+ })
+ if(pairs.some(([x,y],i)=>x<0||y<0||(i&&(x<=pairs[i-1][0]||y<=pairs[i-1][1]))))throw Error('Both columns must increase and be nonnegative.')
+ return {id:name,rows:pairs}
+}
+
+const $=id=>document.getElementById(id),num=id=>$(id).valueAsNumber,val=id=>$(id).value,
+put=(id,txt)=>$(id).innerHTML=txt,fmt=(v,d=2)=>Number(v).toFixed(d),
+ref=(key,label)=>'<a target="_blank" rel="noopener" href="'+docs[key]+'">'+label+'</a>',
+table=(cols,rows)=>'<table><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'
+const sections=[...document.querySelectorAll('section')]
+function show(i){
+ sections.forEach((s,k)=>{s.hidden=i!==k;$('tabs').children[k].setAttribute('aria-selected',i===k)})
+ if(i===0)draw()
+}
+sections.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.dataset.n;b.onclick=()=>show(k);$('tabs').append(b)})
+const options=(id,data)=>put(id,Object.entries(data).map(([k,v])=>'<option value="'+k+'">'+v.name+'</option>').join(''))
+for(let id of ['feed','liquid','gasID'])put(id,['4','2.1'].map(x=>'<option value="'+x+'">Festo '+SPECS.tube[x].sku+' · '+x+' mm ID</option>').join(''))
+$('feed').value='2.1'
+options('pump',SPECS.pumps);$('pump').value='820'
+options('pod',SPECS.pods);options('doser',SPECS.feed)
+let measured=null
+function draw(){
+ let a={routing:val('routing'),layout:val('layout'),order:val('order'),filter:val('filter'),cart:val('cart'),gasID:+val('gasID'),feed:+val('feed'),liquid:+val('liquid')}
+ const {g,lines,charge,bagTail,match,unionFit,feedDrop,drainDrop}=spatial(a)
+ $('scene').contentWindow?.postMessage(a,'*')
+ const separation=g.gap*1000
+ const minSafeOD=Math.max(...lines.map(x=>SPECS.tube[x.id].outer))
+ put('layoutTitle',a.layout==='D'?'Gravity feed':'Metered feed')
+ put('routes',table(['Path · provisional','m','mL','Bend mm','Check'],lines.map(x=>[x.ends,fmt(x.len,3),fmt(x.vol),fmt(x.radius,1),x.status])))
+ let tail=lines.at(-1)
+ const issues=lines.filter(x=>x.status!=='Radius screen only')
+ const reason=issues.some(x=>x.status==='Below minimum')?'Excluded · minimum bend':issues.length?'Hold · flow bend':'Radius screen only'
+ const moved=a.routing!=='trial'?'':a.layout==='C'&&a.order==='last'?'Collector moved +100 mm X, +100 mm Y.':a.layout==='D'&&a.order==='first'?'Collector moved −150 mm X.':'Same anchors, revised bends.'
+ put('holds','<b>'+reason+'</b><br>'+moved+' '+(g.reverted?'Original route restored.':'')+'<p>'+SPECS.pumps[val('pump')].name+' · '+(val('pump')==='830'?'Excluded from vapor duty.':'No wet qualification.')+' '+(a.layout==='C'?SPECS.feed[val('doser')].name+' · '+(dose(val('doser'),num('shot'),num('vis'))?.mode||'no input')+'.':'No passive feed window verified.')+'</p>')
+ put('routeStatus','<h2>'+(match?'Series only · unqualified':'Excluded · series mismatch')+'</h2><p>'+SPECS.shell[a.filter].length+' mm archived housing length. Needs '+SPECS.shell[a.filter].series+' family, exact suffix, wet loss and release curve.</p><div class=big>'+fmt(charge)+' mL</div>Nominal filled feed + return tubing only. '+(tail.rise>.01?'Drain has '+fmt(tail.rise,1)+' mm of cumulative uphill travel.':'No sampled uphill drain segment.')+'<p>'+ (a.order==='first'?'Driver exposed to untreated suspension.':'Carryover through collector still unknown.')+' Gas tube OD '+SPECS.tube[a.gasID].outer+' mm. No verified driver adapter.</p>')
+ const u=SPECS.union
+ put('fit','<p>Sampled centerline clearance '+(separation>=20?'≥20':fmt(separation,1))+' mm. '+(separation<=minSafeOD?'Hold for possible tube contact.':'No bracket or service clearance verified.')+'</p><p>Port drop · supply to pod '+fmt(feedDrop,0)+' mm · drain to bag '+fmt(drainDrop,0)+' mm. Positive is downward. Bag level and pressure unresolved.</p>'+ref('VM-128',u.model+' · '+u.sku)+' · '+(unionFit?'Gas tube OD matches '+u.od+' mm. '+u.insert+' mm insertion, '+u.nominal+' mm nominal width. Compressed air only.':'Excluded for this gas tube OD.')+' Straight union only.')
+ put('bag',ref('R12','SH3066212')+' · '+SPECS.bag.capacity+' mL nominal. Two edge ports. The supplied 300 mm × 3.2 mm ID line adds '+fmt(bagTail)+' mL if retained in addition to the drawn route. Luer and MPC transitions unresolved. <p>'+ref('R2','197384')+' / '+ref('F197389','197389')+' · air and ice-free water listed. Wet working fluid unverified.</p>')
+}
+$('scene').addEventListener('load',draw)
+function gas(){
+ const key=val('pump'),p=SPECS.pumps[key],x=num('point'),z=dryRead(key,x)
+ const X=v=>52+496*(v-p.curve[0][0])/(p.curve.at(-1)[0]-p.curve[0][0]),Y=v=>235-v/p.free*189
+ put('pname',p.name)
+ put('plot','<svg viewBox="0 0 605 284" role="img" aria-label="Dry reference air flow in litres per minute versus gauge pressure in kilopascals"><text x="8" y="17">L/min</text>'+[0,.25,.5,.75,1].map(t=>'<path stroke="#ccc" d="M52 '+Y(t*p.free)+'H548"/><text x="4" y="'+(Y(t*p.free)+4)+'">'+fmt(t*p.free)+'</text>').join('')+'<path stroke="#333" d="M'+X(0)+' 27V235"/><polyline fill="none" stroke="blue" stroke-width="2.5" points="'+p.curve.map(([a,b])=>X(a)+','+Y(b)).join(' ')+'"/>'+p.curve.map(([a,b],i)=>'<circle fill="blue" r="3" cx="'+X(a)+'" cy="'+Y(b)+'"/>'+((i%2===0||a===0)?'<text text-anchor="middle" x="'+X(a)+'" y="256">'+a+'</text>':'')).join('')+(z?'<circle cx="'+X(x)+'" cy="'+Y(z.q)+'" r="7" fill="white" stroke="#121212" stroke-width="3"/>':'')+'<text x="218" y="280">Gauge pressure · kPa</text></svg>')
+ put('plotNote',ref(p.sheet,'Flow curve')+' · '+ref(p.manual,'Operating manual')+' · '+p.loc)
+ put('curveValue',z?'<div class=big>≈ '+fmt(z.q,key==='05'?3:2)+' L/min</div>Plot reading sensitivity ±'+z.reading+' L/min. '+(x<0?'Outlet at atmosphere.':x>0?'Inlet at atmosphere.':'Atmospheric reference.'):'Outside digitized range. No extrapolation.')
+ put('restriction',p.limit+' '+p.V+' V · '+p.A+' A max.'+(p.barb?' '+p.barb+' mm OD barb.':''))
+ put('ptable',table(['Dry candidate','At atmosphere','At selected gauge'],Object.entries(SPECS.pumps).map(([k,v])=>[v.name,v.free+' L/min',dryRead(k,x)?'≈ '+fmt(dryRead(k,x).q,k==='05'?3:2)+' L/min':'—'])))
+ if(measured&&!$('basis').checked){$('cross').textContent='Load held pending reference and calibration check.';return}
+ if(measured){const c=dryMatch(key,measured.rows);$('cross').textContent=measured.id+' · '+(c?'Dry intersection ≈ '+fmt(c.q,3)+' L/min at '+fmt(c.kPa,2)+' kPa loss. Half-grid scenarios in L/min '+c.sensitivity.map(q=>q==null?'unbracketed':fmt(q,3)).join(' / ')+'. Verify against independent flow.':'No crossing bracketed.')}
+}
+$('pump').addEventListener('input',()=>{$('basis').checked=false})
+$('data').onchange=async e=>{
+ $('basis').checked=false;$('cross').textContent='Reading data…'
+ measured=null
+ try{
+  const f=e.target.files[0];if(!f||f.size>1e6)throw Error('Choose a CSV under 1 MB.')
+  const text=await f.text();if(e.target.files[0]!==f)return
+  measured=parseLoad(text);$('basis').checked=false;gas()
+ }catch(err){$('cross').textContent=err.message}
+}
+function feedScreen(){
+ const windowResult=passive(...['demand','need','idle','onset'].map(num))
+ put('passive',windowResult?'Demand margin '+fmt(windowResult.run)+' Pa · idle margin '+fmt(windowResult.rest)+' Pa<br>'+windowResult.status:'Missing pressure bounds. No passive feed conclusion.')
+ const pod=SPECS.pods[val('pod')],key=val('doser'),f=SPECS.feed[key],u=num('shot'),v=num('vis'),z=dose(key,u,v)
+ put('podInfo',ref(pod.doc,'Auto-draw listed')+' · '+pod.capacity+' mL nominal'+(pod.watts?' · '+pod.watts+' W maximum':'')+'. No sealed refill or onset curve established.')
+ put('feedTable',table(['Command','µL nominal','Volume screen'],Object.entries(SPECS.feed).map(([k,x])=>[ref(x.doc,x.name),x.min===x.max?x.min:x.min+'–'+x.max,dose(k,u,v)?.mode||'—'])))
+ put('doseInfo',z?'<b>'+z.mode+'</b><br>'+z.medium+'.':'Enter a positive target.')
+ const desc={knf:'TT head · PVDF, FFKM seals, PTFE-coated diaphragm. In-system calibration required. A minimum of 30 µL per programmed dose is distinct from a low continuous flow.',lee:'Fixed stroke. ±'+f.error+' µL listing under water reference conditions. No evidence of equivalent performance with recovered liquid.',mcp:'5–50 µL adjustable. Listed variants sold out. Water repeatability uses groups of ten discharges. No 5 µL nozzle entry in the standard test table. '+ref('MCPtest','Test conditions')}
+ put('feedDetail',desc[key])
+ const w=water(num('rate'))
+ put('water',w?'<div class=big>'+fmt(w[0],4)+' – '+fmt(w[1],4)+' mL/min</div>±'+fmt(w[2],4)+' mL/min · reference rate only':'Outside 0.03–20 mL/min. No prediction.')
+ put('liquidRef',ref('R3','SIMDOS manual §§3.10–14')+' · '+ref('VM-106','Pump and accessories')+' · '+ref('MCPdrawing','MCP drawing'))
+}
+function benchView(){
+ const b=SPECS.bench,v=num('target'),z=bench(v,num('read'),num('loss'))
+ put('train',table(['SKC · component','Role'],[[ref('kit',b.meter),'chek-mate · volumetric flow verification only'],[ref('line',b.line),'Tygon · '+b.id+' mm ID / '+b.od+' mm OD'],[ref('pump',b.pump),'AirChek XR5000 standard battery · 1–5 L/min']]))
+ put('comp',table(['L/min','Back pressure · in H₂O','After calibration · L/min'],Object.entries(b.comp).map(([k,x])=>[k,x,bench(+k).range.map(y=>fmt(y)).join(' – ')])))
+ put('benchResult',z?'<div class=big>'+z.range.map(x=>fmt(x,3)).join(' – ')+'</div>L/min · ±5% target band<br>'+z.result+(z.error===null?'':' · meter ±'+fmt(z.error,4)+' L/min')+'<br>'+z.load+(z.load.startsWith('Above')?' · Excluded regardless of reading.':''):'Outside high-flow kit range.')
+ put('benchRefs','Reference check only. Confirm 0–40 °C, 700–1090 mbar and a current calibration. Meter → ¼ in ID tube → pump inlet · air only. Meter auto-off '+b.autoOff+' min. Verify dampener placement per SKC. Manual comparison only, no CalChek automation assumed.')
+ const i=val('instrument'),m=meter(i,num('measurement'))
+ put('sensors',i==='dp'?'':table(['Dry air · slm','± slm'],['sfm50','sfm500','sfm'].map(k=>{const q=meter(k,num('measurement'));return [SPECS[k].model,q==null?'—':fmt(q,6)]}))+'<p>Enter all SFM readings in slm at 20 °C and 1013 mbar. No assumed conversion from actual flow.</p>')
+ put('meterResult',(i==='dp'?ref('SDP','SDP810-500Pa')+' · non-condensing · 25 °C, 3.3 V, 966 mbar. ±500 Pa range.':ref('SFM',SPECS[i].model+' · '+SPECS[i].sku)+' · standard flow, not actual L/min. Air reference at 20 °C, horizontal, &lt;0.2 bar overpressure. 6 mm OD connection. Published full-flow drop &lt;0.1 bar. Leak rating does not extend to push-in connectors. No safety function.')+'<p>'+(m===null?'No in-range value.':'Catalog accuracy ±'+fmt(m,6)+(i==='dp'?' Pa':' slm')+'.')+'</p>')
+}
+function recover(){
+ const z=returnTest(...['m','r','b','um','ur'].map(num))
+ put('recovery',!z?'Insufficient inputs. Transfer must exceed a positive uncertainty bound.':('<h2>'+z.status+'</h2>'+(z.ratio===undefined?'':'<div class=big>'+fmt(100*z.ratio)+'%</div>'+fmt(z.net,5)+' g corrected · interval '+fmt(z.lo*100)+' to '+fmt(z.hi*100)+'%'+(z.hi>1?' · check closure and prior inventory.':''))))
+}
+$('pod').addEventListener('input',()=>{for(const k of ['demand','need','idle','onset'])$(k).value=''})
+$('instrument').addEventListener('input',()=>{$('measurement').value=''})
+// Never reuse pressure bounds across a different routing or tube trial.
+sections[0].addEventListener('input',()=>{for(const k of ['demand','need','idle','onset'])$(k).value='';feedScreen()})
+const update=[draw,gas,feedScreen,benchView,recover]
+update.forEach((f,i)=>{sections[i].oninput=e=>{if(e.target.type!=='file')f()};f()})
+put('refs',Object.keys(docs).sort().map(k=>ref(k,(sourceLabels[k]||k)+' ↗')).join(''))
+$('reset').onclick=()=>location.reload()
+show(0)
+
+</script></html>

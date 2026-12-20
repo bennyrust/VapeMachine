@@ -1,0 +1,1 @@
+run_id,day,elapsed_s,phase,layout,drain_state,source_g,collector_g,receiver_g,initial_prime_g,final_prime_g,blank_drift_g,external_additions_g,transferred_g,corrected_return_g,uncertainty_g,recovery_pct,pressure_vessel_Pa,pressure_receiver_Pa,height_difference_mm,source_C,receiver_C,continuous_column,alarm,stop_time,top_up_g,service_action,calibration_id,notes

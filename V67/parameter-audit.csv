@@ -1,0 +1,149 @@
+scope,key,archived default per code,decision
+base,T,20,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+base,Tr,20,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+base,ref,58.974,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+base,ratio,1,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+base,q,0.3,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+base,bias,0,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+base,liquid,2,Use only exact Festo ID choices for proposed geometry. Base 2 mm bore retired.
+base,fill,100,Nominal pod or bag property cross-checked. Actual usable fill must be measured.
+params,T,20,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+params,Tr,20,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+params,ref,58.974,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+params,ratio,1,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+params,q,0.3,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+params,bias,0,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+params,liquid,4,Use only exact Festo ID choices for proposed geometry. Base 2 mm bore retired.
+params,fill,100,Nominal pod or bag property cross-checked. Actual usable fill must be measured.
+params,spanDays,1,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,topUp,0,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,night,0,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,refit,0,Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,stem,0,Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,loading,2,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+params,slope,500,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+params,stiffness,10,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+params,hold,0.1,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+params,visc,100,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+params,cooling,100,"Thermal assumption. Require calorimetry, loss and relaxation data."
+params,gasID,4,Use only exact Festo ID choices for proposed geometry. Base 2 mm bore retired.
+params,extraPrime,0,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+params,rise,0,Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,lift,0,Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,order,"""first""",Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,wetR,1000,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+params,drive,500,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+params,leak,0,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+params,film,0,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,evap,0,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,ceiling,5,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+params,layout,"""C""",Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,feed,2.1,Use only exact Festo ID choices for proposed geometry. Base 2 mm bore retired.
+params,filter,"""45G""",Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,cart,"""100-25""",Proposed geometry only. Family screen provisional. Freeze measured port and mounting drawings before fabrication.
+params,pump,"""820k""",Trace voltage and manual separately. A downstream location does not prove medium suitability.
+params,mode,"""audit""",Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,cst,57,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+params,days,30,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,daily,15,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,dt,1,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,delay,30,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,catchRate,90,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,wall,5,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,recycle,100,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,gas,20,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,cond,5,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,thermal,20,"Thermal assumption. Require calorimetry, loss and relaxation data."
+params,pulse,20,"Thermal assumption. Require calorimetry, loss and relaxation data."
+params,capacity,100,"Thermal assumption. Require calorimetry, loss and relaxation data."
+params,selectivity,0,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+params,pattern,"""even""",Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,fault,"""none""",Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+params,seed,42,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,period,150,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,duration,5,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,jitter,30,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,seed,600,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,rate,0.001,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+defaults65,heat,0.04,"Thermal assumption. Require calorimetry, loss and relaxation data."
+defaults65,cool,30,"Thermal assumption. Require calorimetry, loss and relaxation data."
+defaults65,cond,20,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+defaults65,drain,120,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+defaults65,catchPct,85,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+defaults65,expansion,10,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+defaults65,limit,500,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+defaults65,residual,100,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+defaults65,temp,2,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+defaults65,wet,1,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+defaults65,flowPct,50,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+defaults65,faultAt,10,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,fault,"""none""",Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+defaults65,dry,0,Scenario selection or numerical control. Keep user requirements separately. No evidence of achievable duty.
+ratings,podML,2,Nominal pod or bag property cross-checked. Actual usable fill must be measured.
+ratings,bagML,100,Nominal pod or bag property cross-checked. Actual usable fill must be measured.
+ratings,lineMM,300,Nominal pod or bag property cross-checked. Actual usable fill must be measured.
+ratings,idMM,3.2,Nominal pod or bag property cross-checked. Actual usable fill must be measured.
+ratings,standard,150,SIMDOS viscosity boundary only. No flow guarantee.
+ratings,restricted,500,SIMDOS viscosity boundary only. No flow guarantee.
+ratings,excludedUpstream,"[""830"", ""015x""]",Trace voltage and manual separately. A downstream location does not prove medium suitability.
+fields61,limit,500,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+fields61,resetPa,100,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+fields61,heat,0.04,"Thermal assumption. Require calorimetry, loss and relaxation data."
+fields61,cool,30,"Thermal assumption. Require calorimetry, loss and relaxation data."
+fields61,temp,2,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+fields61,vapor,0.01,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+fields61,condense,20,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+fields61,holdRate,0.001,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+fields61,drain,120,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+fields61,wetLimit,1,"Scenario stop criterion. Requires component limits, independent protection and error budget."
+fields61,wet61,0,"No performance prediction. Measure mass transfer, residuals, carryover and conditioning by phase."
+study,loading,2,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+study,slope,500,"No pressure prediction. Measure leg curves, leakage and installed pressure head."
+study,stiffness,10,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+study,hold,0.1,"Require hydrostatic, holdup, initial prime and bag pressure measurements."
+study,visc,100,Fluid assumption. Measure density and viscosity at each relevant temperature and state. No PG substitution.
+study,cooling,100,"Thermal assumption. Require calorimetry, loss and relaxation data."
+V10 definitions,device,0,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,what,0,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,seal,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,path,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,period,10,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,span,3,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,delivery,100,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,threshold,80,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,resistance,400,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,capture,85,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,feedRate,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,v,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,q,20,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,h,400,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,c,500,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,f,0.9,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,d,5,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,pump,3,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,r,1.5,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,k,5,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,l,2,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,charge,100,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,liquid,1.2,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,gas,4,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,bend,15,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,lift,2,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,enabled,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,mu,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,bias,0,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,valve,0,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,reg,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,source,900,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,loss,0,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,dead,10,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,film,95,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,lag,30,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,size,2,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,bath,10,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,ua,2,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,capacity,120,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,mistShare,0,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 definitions,heaterTau,1,V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 arrays,gasData,"[[0, 0.9], [10000, 0.75], [20000, 0.62]]",V10 only. No inherited ratings or operating curves. Re-establish by specific variant.
+V10 arrays,nf,"[[0, 40], [2, 36.5], [4, 33.5], [6, 30.5], [8, 28], [10, 26]]",V10 only. No inherited ratings or operating curves. Re-establish by specific variant.

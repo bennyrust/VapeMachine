@@ -1,0 +1,62 @@
+PASS · passive signed pressure bounds, zero margin fails
+820 free 1.7 L/min at 12 V; 10 points
+830 free 3 L/min at 12 V; 14 points
+05 free 0.25 L/min at 3 V; 5 points { mismatch: 128, limits: 24, tight: 24, unqualified: 80 }
+PASS · dry interpolation, range rejection, synthetic crossing, metrology, dose, water error, geometry, blank corrections. Zero wet predictions.
+C last old charge 18.612 mL, min radius 3.740 mm, drain rise 0.000 mm
+C last trial charge 20.359 mL, min radius 28.483 mm, drain rise 0.000 mm
+C first old charge 18.612 mL, min radius 18.269 mm, drain rise 0.000 mm
+C first trial charge 18.572 mL, min radius 44.426 mm, drain rise 0.000 mm
+D last old charge 9.537 mL, min radius 12.953 mm, drain rise 0.000 mm
+D last trial charge 11.058 mL, min radius 44.357 mm, drain rise 0.000 mm
+D first old charge 9.537 mL, min radius 6.890 mm, drain rise 0.000 mm
+D first trial charge 12.660 mL, min radius 26.456 mm, drain rise 0.000 mm
+Fine mesh check: unchanged bend classifications, largest sampled difference mm (radius and length) 0.009251653695512702 0.27530757298732667
+sources 56
+evidence 125
+legacy-audit 995
+parameter-audit 148
+V65 params, C clean assumed mL/min 11.949202398731659 archive reproduction only
+V65 params, D clean assumed mL/min 11.940796267863766 archive reproduction only
+BOM 32
+architecture 9
+market 98
+V65 source equivalence to V66 review baseline
+C obstruction low predicted flow 1 10
+C leak residual 1 10
+C sensor loss sensor loss 1 10
+C flooding residual 1 41
+C shutdown shutdown 1 10
+D obstruction low predicted flow 1 10
+D leak residual 1 10
+D sensor loss sensor loss 1 10
+D flooding residual 1 43
+D shutdown shutdown 1 10
+{
+  head: 379.9999999999999,
+  before: 21.303198824950698,
+  after: 2.617407210750208e-14
+}
+PASS · 4 replay files byte-identical to retained V65 files
+[["C","first",2.043520908046048e-11,9.735039181897609e-9,1.9552730534666551e-7,0.19915337331219432,136.6188464871002],["C","last",2.120259523508139e-11,9.735039181030247e-9,1.955273053744211e-7,0.19921411255813068,133.26109260831305],["D","first",1.929834070324432e-11,9.735039181897609e-9,1.955273053744211e-7,0.19901327113106276,144.37171507986275],["D","last",1.8474111129762605e-11,9.73503918276497e-9,1.9552730534666551e-7,0.1989644770272967,147.07440980599347]]
+V66 numerical replay only, not physical verification
+[]
+[
+  true, true, true, true,
+  true, true, true, true,
+  true, true, true, true,
+  true, true, true, true
+]
+Chrome entry point passed
+PASS · browser CSV hold, synthetic intersection and basis invalidation [ true, true, true, true ]
+PASS · reset clears measurements
+Footer clearance px [
+  133.734375,       21.5,
+    105.4375, 105.390625,
+      88.875,   124.5625,
+   43.484375
+]
+PASS · report page frames 7
+Pages:           7
+PASS · frozen software inputs, archive digests, source links, BOM exclusions, open physical requirements and blank measurement templates
+DECISION · software checks only. 0 physical records. All 10 physical acceptance stages remain open.

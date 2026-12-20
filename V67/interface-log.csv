@@ -1,0 +1,1 @@
+run_id,setup_revision,phase,medium_lot,fluid_C,fill_g,orientation,port_datum_mm,observed_mode,upstream_gauge_Pa,downstream_gauge_Pa,effective_available_Pa,required_at_measured_demand_Pa,leakage_onset_Pa,pressure_bound_Pa,demand_g_s,transfer_g,leak_blank_g,leak_bound_g,observation_s,calibration_id,split,notes

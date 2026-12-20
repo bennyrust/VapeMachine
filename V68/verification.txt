@@ -1,0 +1,26 @@
+PASS · frozen software inputs, archive digests, source links, BOM exclusions, open physical requirements and blank measurement templates
+DECISION · software checks only. 0 physical records. All 10 physical acceptance stages remain open.
+{'layout': 'C', 'routing': 'trial', 'order': 'last', 'feed_m': 2.5536760404724554, 'drain_m': 0.916248770939418, 'feed_drop_mm': -1015.0000000000001, 'drain_drop_mm': 480.0000000000001, 'hold_mL': 20.358849032532994, 'physical_status': 'unqualified geometry'}
+{'layout': 'D', 'routing': 'trial', 'order': 'last', 'feed_m': 1.1532689142896784, 'drain_m': 0.5620856768844524, 'feed_drop_mm': 295.00000000000017, 'drain_drop_mm': 240, 'hold_mL': 11.057845949245356, 'physical_status': 'unqualified geometry'}
+{'xPG': 0.5018, 'T_C': 20, 'rho': 1151.6, 'mu': 355.98, 'nu': 309.11774921847865, 'u_screen': 3.2423950175909417, 'kclass': 'restricted', 'near_limit': False, 'mu_ratio': 1.0, 'Pa_per_cm': 112.93338139999997}
+{'xPG': 0.5018, 'T_C': 25, 'rho': 1148.4, 'mu': 242.21, 'nu': 210.91083246255658, 'u_screen': 2.212442143907517, 'kclass': 'restricted', 'near_limit': False, 'mu_ratio': 0.6804033934490702, 'Pa_per_cm': 112.61956860000001}
+{'xPG': 0.5018, 'T_C': 30, 'rho': 1145.3, 'mu': 168.87, 'nu': 147.4460839954597, 'u_screen': 1.5468084222811425, 'kclass': 'ordinary', 'near_limit': False, 'mu_ratio': 0.47438058317883025, 'Pa_per_cm': 112.31556245}
+{'xPG': 0.5018, 'T_C': 35, 'rho': 1141.7, 'mu': 120.5, 'nu': 105.54436366821406, 'u_screen': 1.1073213214830047, 'kclass': 'ordinary', 'near_limit': False, 'mu_ratio': 0.33850216304286757, 'Pa_per_cm': 111.96252305}
+{'xPG': 0.5018, 'T_C': 40, 'rho': 1138.3, 'mu': 87.747, 'nu': 77.0860054467188, 'u_screen': 0.8088122653856479, 'kclass': 'ordinary', 'near_limit': False, 'mu_ratio': 0.24649418506657675, 'Pa_per_cm': 111.62909694999999}
+Near a nominal limit [151.30651182082124]
+Verified raw sources and 8 archived geometry checks. No physical runs.
+V68 comparison and records written. No observations entered.
+[
+  'Seat change 141.2 Pa　 /　 F at equal volume change 564.7 Pa',
+  '86.9%',
+  'Trapped gas pressure change　+3.98%',
+  'Unknown. Four measured bounds required.',
+  'C\t2.554 m\t-11.46 kPa\t1904.5\t8.84 mL\nD\t1.153 m\t3.33 kPa\t860.1\t3.99 mL',
+  '20 °C\t1151.6\t355.98\t309.1\trestricted\n30 °C\t1145.3\t168.87\t147.4\tordinary'
+]
+Browser passed equal-volume area change, head reversal, F direct, E loss of isolation, local level, G heat, 90% fill, T reference, bore change, uncertainty flag, empty, equality, signed and reset cases. Grid 90
+Report bottom gaps (px) [ 29, 52, 25, 42, 26, 36 ]
+PASS · browser checks, mobile width, report frame clearance.
+PASS · 90 browser grid states checked, 180 friction rows, 180 gas-volume rows, limiting cases and 45 unit conversions.
+PASS · 144 static sensitivity cases. Area / barrier equivalence, signed head reversal and local offset checked. No hardware runs.
+PASS · links, six pages and key results. All validation stages remain open.

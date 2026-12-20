@@ -1,0 +1,13 @@
+ref,function,manufacturer or definition,source,known input,release blocker,status
+I1,Control device,Vaporesso XROS 4 Nano or Uwell CALIBURN original,XROS4Nano VM-101 R11,Use intact exact variants as comparators only,No proven sealed inlet. Record onset release liquid demand and cutoff for each variant before comparing,Hold
+I2,Cold storage comparator,Thermo Scientific SH3066212,R12,100 mL nominal. One 300 mm C-Flex line 3.2 mm ID 6.4 mm OD and separate MPC insert,Pressure versus fill and support hysteresis unknown. Never apply rigid tank law,Hold
+I3,Isolation candidate for separate cold fixture,Clippard NPV3-1C-05-24,NPV3 NPVSeries,2-way normally closed 24 VDC. 05 medical silicone 1/8 x 1/4 inch 50 Shore A,Do not substitute C-Flex by size. Check declared tube tolerances division of pressure leak and power loss over service cycles,Hold
+I4,Cold transfer comparator only,KNF SIMDOS 02 FEM 1.02 TT.18 RC candidate,R3 VM-106,30 µL minimum command. 150 cSt normal and limited mode to about 500 cSt with 4 mL/min maximum,Confirm exact order. Prove command repeatability at installed differential. Pump stop does not guarantee isolation,Hold
+I5,Custom local chamber for E and G,No controlled drawing,gap,Separate level and pressure boundaries,Material tolerances air compliance retained mass overflow isolation cleaning and leak limits absent,Missing
+I6,Shared chamber F,No controlled drawing,gap,Alternative to I5 and independent bulk storage,Wetted surfaces and free surface area versus fill. Pressure boundary. Leakage through seat,Missing
+I7,Thermal path G,No heater selection,gap,No approved temperature or power,Independent limit and isolation. Housing temperature and fault evidence. A7 mandatory,Deferred
+I8,Feed seat and airway,Custom if modified,gap,Reference both sides to same datum,Pressure and airflow curves. Containment. Fit materials tolerance thermal duty and change control missing,Missing
+I9,Enclosure,No controlled drawing,gap,Retain solid plinth concept and visible liquid levels,Independent load paths. Access to seat seals and controls. Spill isolation. Stability and heat rejection,Missing
+I10,Measurement and protection,V67 H2 H3,gap,No current wet pressure or mass instrument released,Select traceable range uncertainty response and compatibility after envelope review. Independent stop and deliberate reset,Missing
+I11,Dry geometry dimensions only,Festo 197389 and 197384,F197389 R2,2.1 and 4 mm bore in comparison,Do not assume compatible feed tubing. Verify bend collapse and actual ID and all ends,Hold
+I12,Recovery boundary,V67 C1 or C2 with separate receiver,V67 BOM,Hold gas route and receiver fixed for comparison,Drain under suction and reverse pulses unknown. Recovered liquid kept out of feed until separately reviewed,Hold

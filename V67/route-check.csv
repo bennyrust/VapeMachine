@@ -1,0 +1,257 @@
+layout,order,routing,feed_mm,drain_mm,gas_mm,housing,element,filled_feed_drain_mL,min_radius_mm,status
+C,first,old,2.1,2.1,2.1,33G,100-12,11.331324099614113,18.26880783847818,unqualified
+C,first,old,2.1,2.1,2.1,33G,100-25,,,series mismatch
+C,first,old,2.1,2.1,2.1,45G,100-12,,,series mismatch
+C,first,old,2.1,2.1,2.1,45G,100-25,11.331324099614113,18.26880783847818,unqualified
+C,first,old,2.1,2.1,4,33G,100-12,11.331324099614113,18.26880783847818,tight
+C,first,old,2.1,2.1,4,33G,100-25,,,series mismatch
+C,first,old,2.1,2.1,4,45G,100-12,,,series mismatch
+C,first,old,2.1,2.1,4,45G,100-25,11.331324099614113,18.26880783847818,tight
+C,first,old,2.1,4,2.1,33G,100-12,18.611597010959724,18.26880783847818,unqualified
+C,first,old,2.1,4,2.1,33G,100-25,,,series mismatch
+C,first,old,2.1,4,2.1,45G,100-12,,,series mismatch
+C,first,old,2.1,4,2.1,45G,100-25,18.611597010959724,18.26880783847818,unqualified
+C,first,old,2.1,4,4,33G,100-12,18.611597010959724,18.26880783847818,tight
+C,first,old,2.1,4,4,33G,100-25,,,series mismatch
+C,first,old,2.1,4,4,45G,100-12,,,series mismatch
+C,first,old,2.1,4,4,45G,100-25,18.611597010959724,18.26880783847818,tight
+C,first,old,4,2.1,2.1,33G,100-12,33.831107041902875,18.26880783847818,unqualified
+C,first,old,4,2.1,2.1,33G,100-25,,,series mismatch
+C,first,old,4,2.1,2.1,45G,100-12,,,series mismatch
+C,first,old,4,2.1,2.1,45G,100-25,33.831107041902875,18.26880783847818,unqualified
+C,first,old,4,2.1,4,33G,100-12,33.831107041902875,18.26880783847818,tight
+C,first,old,4,2.1,4,33G,100-25,,,series mismatch
+C,first,old,4,2.1,4,45G,100-12,,,series mismatch
+C,first,old,4,2.1,4,45G,100-25,33.831107041902875,18.26880783847818,tight
+C,first,old,4,4,2.1,33G,100-12,41.11137995324849,18.26880783847818,unqualified
+C,first,old,4,4,2.1,33G,100-25,,,series mismatch
+C,first,old,4,4,2.1,45G,100-12,,,series mismatch
+C,first,old,4,4,2.1,45G,100-25,41.11137995324849,18.26880783847818,unqualified
+C,first,old,4,4,4,33G,100-12,41.11137995324849,18.26880783847818,tight
+C,first,old,4,4,4,33G,100-25,,,series mismatch
+C,first,old,4,4,4,45G,100-12,,,series mismatch
+C,first,old,4,4,4,45G,100-25,41.11137995324849,18.26880783847818,tight
+C,first,trial,2.1,2.1,2.1,33G,100-12,11.526051553635252,44.42583555086728,unqualified
+C,first,trial,2.1,2.1,2.1,33G,100-25,,,series mismatch
+C,first,trial,2.1,2.1,2.1,45G,100-12,,,series mismatch
+C,first,trial,2.1,2.1,2.1,45G,100-25,11.526051553635252,44.42583555086728,unqualified
+C,first,trial,2.1,2.1,4,33G,100-12,11.526051553635252,44.42583555086728,unqualified
+C,first,trial,2.1,2.1,4,33G,100-25,,,series mismatch
+C,first,trial,2.1,2.1,4,45G,100-12,,,series mismatch
+C,first,trial,2.1,2.1,4,45G,100-25,11.526051553635252,44.42583555086728,unqualified
+C,first,trial,2.1,4,2.1,33G,100-12,18.57236196586855,44.42583555086728,unqualified
+C,first,trial,2.1,4,2.1,33G,100-25,,,series mismatch
+C,first,trial,2.1,4,2.1,45G,100-12,,,series mismatch
+C,first,trial,2.1,4,2.1,45G,100-25,18.57236196586855,44.42583555086728,unqualified
+C,first,trial,2.1,4,4,33G,100-12,18.57236196586855,44.42583555086728,unqualified
+C,first,trial,2.1,4,4,33G,100-25,,,series mismatch
+C,first,trial,2.1,4,4,45G,100-12,,,series mismatch
+C,first,trial,2.1,4,4,45G,100-25,18.57236196586855,44.42583555086728,unqualified
+C,first,trial,4,2.1,2.1,33G,100-12,34.77156370526422,44.42583555086728,unqualified
+C,first,trial,4,2.1,2.1,33G,100-25,,,series mismatch
+C,first,trial,4,2.1,2.1,45G,100-12,,,series mismatch
+C,first,trial,4,2.1,2.1,45G,100-25,34.77156370526422,44.42583555086728,unqualified
+C,first,trial,4,2.1,4,33G,100-12,34.77156370526422,44.42583555086728,unqualified
+C,first,trial,4,2.1,4,33G,100-25,,,series mismatch
+C,first,trial,4,2.1,4,45G,100-12,,,series mismatch
+C,first,trial,4,2.1,4,45G,100-25,34.77156370526422,44.42583555086728,unqualified
+C,first,trial,4,4,2.1,33G,100-12,41.81787411749752,44.42583555086728,unqualified
+C,first,trial,4,4,2.1,33G,100-25,,,series mismatch
+C,first,trial,4,4,2.1,45G,100-12,,,series mismatch
+C,first,trial,4,4,2.1,45G,100-25,41.81787411749752,44.42583555086728,unqualified
+C,first,trial,4,4,4,33G,100-12,41.81787411749752,44.42583555086728,unqualified
+C,first,trial,4,4,4,33G,100-25,,,series mismatch
+C,first,trial,4,4,4,45G,100-12,,,series mismatch
+C,first,trial,4,4,4,45G,100-25,41.81787411749752,44.42583555086728,unqualified
+C,last,old,2.1,2.1,2.1,33G,100-12,11.331324099614113,3.740246482891203,limits
+C,last,old,2.1,2.1,2.1,33G,100-25,,,series mismatch
+C,last,old,2.1,2.1,2.1,45G,100-12,,,series mismatch
+C,last,old,2.1,2.1,2.1,45G,100-25,11.331324099614113,3.740246482891203,limits
+C,last,old,2.1,2.1,4,33G,100-12,11.331324099614113,3.740246482891203,limits
+C,last,old,2.1,2.1,4,33G,100-25,,,series mismatch
+C,last,old,2.1,2.1,4,45G,100-12,,,series mismatch
+C,last,old,2.1,2.1,4,45G,100-25,11.331324099614113,3.740246482891203,limits
+C,last,old,2.1,4,2.1,33G,100-12,18.611597010959724,3.740246482891203,limits
+C,last,old,2.1,4,2.1,33G,100-25,,,series mismatch
+C,last,old,2.1,4,2.1,45G,100-12,,,series mismatch
+C,last,old,2.1,4,2.1,45G,100-25,18.611597010959724,3.740246482891203,limits
+C,last,old,2.1,4,4,33G,100-12,18.611597010959724,3.740246482891203,limits
+C,last,old,2.1,4,4,33G,100-25,,,series mismatch
+C,last,old,2.1,4,4,45G,100-12,,,series mismatch
+C,last,old,2.1,4,4,45G,100-25,18.611597010959724,3.740246482891203,limits
+C,last,old,4,2.1,2.1,33G,100-12,33.831107041902875,3.740246482891203,limits
+C,last,old,4,2.1,2.1,33G,100-25,,,series mismatch
+C,last,old,4,2.1,2.1,45G,100-12,,,series mismatch
+C,last,old,4,2.1,2.1,45G,100-25,33.831107041902875,3.740246482891203,limits
+C,last,old,4,2.1,4,33G,100-12,33.831107041902875,3.740246482891203,limits
+C,last,old,4,2.1,4,33G,100-25,,,series mismatch
+C,last,old,4,2.1,4,45G,100-12,,,series mismatch
+C,last,old,4,2.1,4,45G,100-25,33.831107041902875,3.740246482891203,limits
+C,last,old,4,4,2.1,33G,100-12,41.11137995324849,3.740246482891203,limits
+C,last,old,4,4,2.1,33G,100-25,,,series mismatch
+C,last,old,4,4,2.1,45G,100-12,,,series mismatch
+C,last,old,4,4,2.1,45G,100-25,41.11137995324849,3.740246482891203,limits
+C,last,old,4,4,4,33G,100-12,41.11137995324849,3.740246482891203,limits
+C,last,old,4,4,4,33G,100-25,,,series mismatch
+C,last,old,4,4,4,45G,100-12,,,series mismatch
+C,last,old,4,4,4,45G,100-25,41.11137995324849,3.740246482891203,limits
+C,last,trial,2.1,2.1,2.1,33G,100-12,12.01845205138464,28.482541843947455,unqualified
+C,last,trial,2.1,2.1,2.1,33G,100-25,,,series mismatch
+C,last,trial,2.1,2.1,2.1,45G,100-12,,,series mismatch
+C,last,trial,2.1,2.1,2.1,45G,100-25,12.01845205138464,28.482541843947455,unqualified
+C,last,trial,2.1,2.1,4,33G,100-12,12.01845205138464,28.482541843947455,unqualified
+C,last,trial,2.1,2.1,4,33G,100-25,,,series mismatch
+C,last,trial,2.1,2.1,4,45G,100-12,,,series mismatch
+C,last,trial,2.1,2.1,4,45G,100-25,12.01845205138464,28.482541843947455,unqualified
+C,last,trial,2.1,4,2.1,33G,100-12,20.358849032532994,28.482541843947455,unqualified
+C,last,trial,2.1,4,2.1,33G,100-25,,,series mismatch
+C,last,trial,2.1,4,2.1,45G,100-12,,,series mismatch
+C,last,trial,2.1,4,2.1,45G,100-25,20.358849032532994,28.482541843947455,unqualified
+C,last,trial,2.1,4,4,33G,100-12,20.358849032532994,28.482541843947455,unqualified
+C,last,trial,2.1,4,4,33G,100-25,,,series mismatch
+C,last,trial,2.1,4,4,45G,100-12,,,series mismatch
+C,last,trial,2.1,4,4,45G,100-25,20.358849032532994,28.482541843947455,unqualified
+C,last,trial,4,2.1,2.1,33G,100-12,35.26396420301361,28.482541843947455,unqualified
+C,last,trial,4,2.1,2.1,33G,100-25,,,series mismatch
+C,last,trial,4,2.1,2.1,45G,100-12,,,series mismatch
+C,last,trial,4,2.1,2.1,45G,100-25,35.26396420301361,28.482541843947455,unqualified
+C,last,trial,4,2.1,4,33G,100-12,35.26396420301361,28.482541843947455,unqualified
+C,last,trial,4,2.1,4,33G,100-25,,,series mismatch
+C,last,trial,4,2.1,4,45G,100-12,,,series mismatch
+C,last,trial,4,2.1,4,45G,100-25,35.26396420301361,28.482541843947455,unqualified
+C,last,trial,4,4,2.1,33G,100-12,43.60436118416196,28.482541843947455,unqualified
+C,last,trial,4,4,2.1,33G,100-25,,,series mismatch
+C,last,trial,4,4,2.1,45G,100-12,,,series mismatch
+C,last,trial,4,4,2.1,45G,100-25,43.60436118416196,28.482541843947455,unqualified
+C,last,trial,4,4,4,33G,100-12,43.60436118416196,28.482541843947455,unqualified
+C,last,trial,4,4,4,33G,100-25,,,series mismatch
+C,last,trial,4,4,4,45G,100-12,,,series mismatch
+C,last,trial,4,4,4,45G,100-25,43.60436118416196,28.482541843947455,unqualified
+D,first,old,2.1,2.1,2.1,33G,100-12,4.421775241808066,6.889911945014192,tight
+D,first,old,2.1,2.1,2.1,33G,100-25,,,series mismatch
+D,first,old,2.1,2.1,2.1,45G,100-12,,,series mismatch
+D,first,old,2.1,2.1,2.1,45G,100-25,4.421775241808066,6.889911945014192,tight
+D,first,old,2.1,2.1,4,33G,100-12,4.421775241808066,6.889911945014192,limits
+D,first,old,2.1,2.1,4,33G,100-25,,,series mismatch
+D,first,old,2.1,2.1,4,45G,100-12,,,series mismatch
+D,first,old,2.1,2.1,4,45G,100-25,4.421775241808066,6.889911945014192,limits
+D,first,old,2.1,4,2.1,33G,100-12,9.536756668279796,6.889911945014192,tight
+D,first,old,2.1,4,2.1,33G,100-25,,,series mismatch
+D,first,old,2.1,4,2.1,45G,100-12,,,series mismatch
+D,first,old,2.1,4,2.1,45G,100-25,9.536756668279796,6.889911945014192,tight
+D,first,old,2.1,4,4,33G,100-12,9.536756668279796,6.889911945014192,limits
+D,first,old,2.1,4,4,33G,100-25,,,series mismatch
+D,first,old,2.1,4,4,45G,100-12,,,series mismatch
+D,first,old,2.1,4,4,45G,100-25,9.536756668279796,6.889911945014192,limits
+D,first,old,4,2.1,2.1,33G,100-12,10.92774053927182,6.889911945014192,tight
+D,first,old,4,2.1,2.1,33G,100-25,,,series mismatch
+D,first,old,4,2.1,2.1,45G,100-12,,,series mismatch
+D,first,old,4,2.1,2.1,45G,100-25,10.92774053927182,6.889911945014192,tight
+D,first,old,4,2.1,4,33G,100-12,10.92774053927182,6.889911945014192,limits
+D,first,old,4,2.1,4,33G,100-25,,,series mismatch
+D,first,old,4,2.1,4,45G,100-12,,,series mismatch
+D,first,old,4,2.1,4,45G,100-25,10.92774053927182,6.889911945014192,limits
+D,first,old,4,4,2.1,33G,100-12,16.042721965743553,6.889911945014192,tight
+D,first,old,4,4,2.1,33G,100-25,,,series mismatch
+D,first,old,4,4,2.1,45G,100-12,,,series mismatch
+D,first,old,4,4,2.1,45G,100-25,16.042721965743553,6.889911945014192,tight
+D,first,old,4,4,4,33G,100-12,16.042721965743553,6.889911945014192,limits
+D,first,old,4,4,4,33G,100-25,,,series mismatch
+D,first,old,4,4,4,45G,100-12,,,series mismatch
+D,first,old,4,4,4,45G,100-25,16.042721965743553,6.889911945014192,limits
+D,first,trial,2.1,2.1,2.1,33G,100-12,6.382983456503825,26.456324995200955,unqualified
+D,first,trial,2.1,2.1,2.1,33G,100-25,,,series mismatch
+D,first,trial,2.1,2.1,2.1,45G,100-12,,,series mismatch
+D,first,trial,2.1,2.1,2.1,45G,100-25,6.382983456503825,26.456324995200955,unqualified
+D,first,trial,2.1,2.1,4,33G,100-12,6.382983456503825,26.456324995200955,unqualified
+D,first,trial,2.1,2.1,4,33G,100-25,,,series mismatch
+D,first,trial,2.1,2.1,4,45G,100-12,,,series mismatch
+D,first,trial,2.1,2.1,4,45G,100-25,6.382983456503825,26.456324995200955,unqualified
+D,first,trial,2.1,4,2.1,33G,100-12,12.660281043744769,26.456324995200955,unqualified
+D,first,trial,2.1,4,2.1,33G,100-25,,,series mismatch
+D,first,trial,2.1,4,2.1,45G,100-12,,,series mismatch
+D,first,trial,2.1,4,2.1,45G,100-25,12.660281043744769,26.456324995200955,unqualified
+D,first,trial,2.1,4,4,33G,100-12,12.660281043744769,26.456324995200955,unqualified
+D,first,trial,2.1,4,4,33G,100-25,,,series mismatch
+D,first,trial,2.1,4,4,45G,100-12,,,series mismatch
+D,first,trial,2.1,4,4,45G,100-25,12.660281043744769,26.456324995200955,unqualified
+D,first,trial,4,2.1,2.1,33G,100-12,16.88091903499516,26.456324995200955,unqualified
+D,first,trial,4,2.1,2.1,33G,100-25,,,series mismatch
+D,first,trial,4,2.1,2.1,45G,100-12,,,series mismatch
+D,first,trial,4,2.1,2.1,45G,100-25,16.88091903499516,26.456324995200955,unqualified
+D,first,trial,4,2.1,4,33G,100-12,16.88091903499516,26.456324995200955,unqualified
+D,first,trial,4,2.1,4,33G,100-25,,,series mismatch
+D,first,trial,4,2.1,4,45G,100-12,,,series mismatch
+D,first,trial,4,2.1,4,45G,100-25,16.88091903499516,26.456324995200955,unqualified
+D,first,trial,4,4,2.1,33G,100-12,23.158216622236104,26.456324995200955,unqualified
+D,first,trial,4,4,2.1,33G,100-25,,,series mismatch
+D,first,trial,4,4,2.1,45G,100-12,,,series mismatch
+D,first,trial,4,4,2.1,45G,100-25,23.158216622236104,26.456324995200955,unqualified
+D,first,trial,4,4,4,33G,100-12,23.158216622236104,26.456324995200955,unqualified
+D,first,trial,4,4,4,33G,100-25,,,series mismatch
+D,first,trial,4,4,4,45G,100-12,,,series mismatch
+D,first,trial,4,4,4,45G,100-25,23.158216622236104,26.456324995200955,unqualified
+D,last,old,2.1,2.1,2.1,33G,100-12,4.421775241808066,12.952992690968877,unqualified
+D,last,old,2.1,2.1,2.1,33G,100-25,,,series mismatch
+D,last,old,2.1,2.1,2.1,45G,100-12,,,series mismatch
+D,last,old,2.1,2.1,2.1,45G,100-25,4.421775241808066,12.952992690968877,unqualified
+D,last,old,2.1,2.1,4,33G,100-12,4.421775241808066,12.952992690968877,unqualified
+D,last,old,2.1,2.1,4,33G,100-25,,,series mismatch
+D,last,old,2.1,2.1,4,45G,100-12,,,series mismatch
+D,last,old,2.1,2.1,4,45G,100-25,4.421775241808066,12.952992690968877,unqualified
+D,last,old,2.1,4,2.1,33G,100-12,9.536756668279796,12.952992690968877,unqualified
+D,last,old,2.1,4,2.1,33G,100-25,,,series mismatch
+D,last,old,2.1,4,2.1,45G,100-12,,,series mismatch
+D,last,old,2.1,4,2.1,45G,100-25,9.536756668279796,12.952992690968877,unqualified
+D,last,old,2.1,4,4,33G,100-12,9.536756668279796,12.952992690968877,unqualified
+D,last,old,2.1,4,4,33G,100-25,,,series mismatch
+D,last,old,2.1,4,4,45G,100-12,,,series mismatch
+D,last,old,2.1,4,4,45G,100-25,9.536756668279796,12.952992690968877,unqualified
+D,last,old,4,2.1,2.1,33G,100-12,10.92774053927182,12.952992690968877,tight
+D,last,old,4,2.1,2.1,33G,100-25,,,series mismatch
+D,last,old,4,2.1,2.1,45G,100-12,,,series mismatch
+D,last,old,4,2.1,2.1,45G,100-25,10.92774053927182,12.952992690968877,tight
+D,last,old,4,2.1,4,33G,100-12,10.92774053927182,12.952992690968877,tight
+D,last,old,4,2.1,4,33G,100-25,,,series mismatch
+D,last,old,4,2.1,4,45G,100-12,,,series mismatch
+D,last,old,4,2.1,4,45G,100-25,10.92774053927182,12.952992690968877,tight
+D,last,old,4,4,2.1,33G,100-12,16.042721965743553,12.952992690968877,tight
+D,last,old,4,4,2.1,33G,100-25,,,series mismatch
+D,last,old,4,4,2.1,45G,100-12,,,series mismatch
+D,last,old,4,4,2.1,45G,100-25,16.042721965743553,12.952992690968877,tight
+D,last,old,4,4,4,33G,100-12,16.042721965743553,12.952992690968877,tight
+D,last,old,4,4,4,33G,100-25,,,series mismatch
+D,last,old,4,4,4,45G,100-12,,,series mismatch
+D,last,old,4,4,4,45G,100-25,16.042721965743553,12.952992690968877,tight
+D,last,trial,2.1,2.1,2.1,33G,100-12,5.941312283582425,44.356690115268755,unqualified
+D,last,trial,2.1,2.1,2.1,33G,100-25,,,series mismatch
+D,last,trial,2.1,2.1,2.1,45G,100-12,,,series mismatch
+D,last,trial,2.1,2.1,2.1,45G,100-25,5.941312283582425,44.356690115268755,unqualified
+D,last,trial,2.1,2.1,4,33G,100-12,5.941312283582425,44.356690115268755,unqualified
+D,last,trial,2.1,2.1,4,33G,100-25,,,series mismatch
+D,last,trial,2.1,2.1,4,45G,100-12,,,series mismatch
+D,last,trial,2.1,2.1,4,45G,100-25,5.941312283582425,44.356690115268755,unqualified
+D,last,trial,2.1,4,2.1,33G,100-12,11.057845949245356,44.356690115268755,unqualified
+D,last,trial,2.1,4,2.1,33G,100-25,,,series mismatch
+D,last,trial,2.1,4,2.1,45G,100-12,,,series mismatch
+D,last,trial,2.1,4,2.1,45G,100-25,11.057845949245356,44.356690115268755,unqualified
+D,last,trial,2.1,4,4,33G,100-12,11.057845949245356,44.356690115268755,unqualified
+D,last,trial,2.1,4,4,33G,100-25,,,series mismatch
+D,last,trial,2.1,4,4,45G,100-12,,,series mismatch
+D,last,trial,2.1,4,4,45G,100-25,11.057845949245356,44.356690115268755,unqualified
+D,last,trial,4,2.1,2.1,33G,100-12,16.439247862073756,44.356690115268755,unqualified
+D,last,trial,4,2.1,2.1,33G,100-25,,,series mismatch
+D,last,trial,4,2.1,2.1,45G,100-12,,,series mismatch
+D,last,trial,4,2.1,2.1,45G,100-25,16.439247862073756,44.356690115268755,unqualified
+D,last,trial,4,2.1,4,33G,100-12,16.439247862073756,44.356690115268755,unqualified
+D,last,trial,4,2.1,4,33G,100-25,,,series mismatch
+D,last,trial,4,2.1,4,45G,100-12,,,series mismatch
+D,last,trial,4,2.1,4,45G,100-25,16.439247862073756,44.356690115268755,unqualified
+D,last,trial,4,4,2.1,33G,100-12,21.55578152773669,44.356690115268755,unqualified
+D,last,trial,4,4,2.1,33G,100-25,,,series mismatch
+D,last,trial,4,4,2.1,45G,100-12,,,series mismatch
+D,last,trial,4,4,2.1,45G,100-25,21.55578152773669,44.356690115268755,unqualified
+D,last,trial,4,4,4,33G,100-12,21.55578152773669,44.356690115268755,unqualified
+D,last,trial,4,4,4,33G,100-25,,,series mismatch
+D,last,trial,4,4,4,45G,100-12,,,series mismatch
+D,last,trial,4,4,4,45G,100-25,21.55578152773669,44.356690115268755,unqualified
