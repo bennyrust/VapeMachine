@@ -1,0 +1,943 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vape Machine · V72</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230000ff'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#fbfbfa;color:#191a1c;font:14px Arial,sans-serif;max-width:1600px;padding:18px 3vw 45px;--b:#0000ff;--l:#c7c8ca}header, .row,.controls,.numbers,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-block:2px solid var(--b);padding:13px 0;margin-bottom:22px;justify-content:space-between}header b,small,h3,.key,b.tag{font:600 11px/1.5 Arial;letter-spacing:.07em;text-transform:uppercase}header b,a,.blue,b.tag{color:var(--b)}
+h1,h2{font:normal 30px/1.13 Georgia;margin:0}h2{font-size:22px}h3{margin:0 0 7px}button,select,input{font:inherit;accent-color:var(--b)}button,select{border:1px solid #999;background:white;color:#17181a;padding:8px 10px;border-radius:0;cursor:pointer}
+button.on,button:hover,.main{color:white;background:var(--b);border-color:var(--b)}.stage{display:grid;grid-template-columns:245px minmax(0,1fr);gap:3vw}aside{border-right:1px solid var(--l);padding-right:22px}
+label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-top:12px}aside input[type=range],select{width:100%}aside select{margin-bottom:11px;font-size:13px}output{color:var(--b);font-variant-numeric:tabular-nums}
+#arch,#meth{display:flex;margin-bottom:18px}#arch button,#meth button{flex:1;padding:8px 4px;margin-right:-1px}hr{border:none;border-top:1px solid var(--l);margin:16px 0}p{line-height:1.42;margin:9px 0}aside p,.note{font-size:12px;color:#505156}
+.row{justify-content:space-between}#drawing{width:100%;display:block;margin:3px 0 6px}svg text{font-family:Arial;fill:#191a1c}svg .lit{stroke:var(--b);stroke-width:2.8;stroke-dasharray:7 4}#summary{padding:10px 12px;background:#efefff;border-left:3px solid var(--b);line-height:1.45;margin-bottom:14px}
+.controls{margin:9px 0 12px}#time{flex:1;min-width:90px}#clock{font:14px monospace;min-width:67px}.numbers{justify-content:space-between;align-items:start;gap:12px;border-block:1px solid var(--l);padding:13px 0;margin:10px 0}.numbers em{display:block;font:24px Georgia;font-variant-numeric:tabular-nums;margin-top:3px}
+canvas{width:100%;height:188px;display:block;cursor:crosshair}.key{font-size:10px;gap:18px;margin-top:6px}.key span:before{content:'';display:inline-block;width:18px;border-top:2px solid;margin-right:5px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:7px;text-align:right;border-bottom:1px solid #ddd}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}th{font-size:11px;color:var(--b);border-bottom:1px solid var(--b)}.tbl{overflow-x:auto}tr.pick{background:#eaeaff}td button{padding:3px 7px;border:none;color:var(--b);background:none}details{margin-top:16px;font-size:13px;line-height:1.5}summary{cursor:pointer;color:var(--b)}.main:hover{background:#151518}header small{color:#444}.foot{border-top:1px solid #aaa;margin-top:20px;padding-top:12px;font-size:12px}.foot a{margin-right:16px}
+@media(max-width:820px){.stage{display:flex;flex-direction:column}aside{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}aside .wide{grid-column:1/-1}aside hr{display:none}#meth,#arch{margin-bottom:4px}aside p{margin:2px}.numbers em{font-size:19px}canvas{height:210px}h1{font-size:26px}.row{gap:6px}.controls{gap:7px}label{margin-top:2px}}
+@media(max-width:520px){aside{gap:6px 11px}aside select{margin-bottom:3px}.numbers>div{width:30%}header{margin-bottom:12px}header small{font-size:9px}#drawing{min-width:555px}.visual{overflow-x:auto}#clock{min-width:55px}.controls button{padding:6px}h1{font-size:23px}#meth{font-size:12px}}
+.numbers small,.key{text-transform:none;letter-spacing:.015em}#tuning{display:block} #tuning label{font-weight:500}
+@media(max-width:820px){aside{display:contents}.stage{display:grid;grid-template-columns:1fr 1fr;gap:11px}aside>div{min-width:0}aside .wide,main{grid-column:1/-1;min-width:0}main{grid-row:3}#tuning{display:grid;grid-template-columns:47% 49%;gap:6px 4%;align-items:center}#tuning select{margin:0}#tuning label{font-size:12px}#drawing{min-width:0}.numbers{gap:7px}.row h2{font-size:19px}}
+[hidden]{display:none!important}#viewport{background:#e9e8e6;min-height:330px;height:clamp(408px,52vh,690px);position:relative}#three{width:100%;height:100%;display:block;border:0}#modes{display:flex;align-items:center;gap:5px}#modes button,#expand{font-size:12px;padding:6px 11px}.modelbar{margin:9px 0}.modelbar small{font-weight:400;color:#383943;letter-spacing:.01em;text-transform:none;font-size:12px}.micro{font-size:12px;color:#3b404b;line-height:1.4;flex-wrap:wrap;gap:5px}#routePhase{color:#0000ff;font-weight:600}#modelArea.big{position:fixed;inset:0;z-index:20;background:#fff;padding:10px 2vw;height:100dvh;display:flex;flex-direction:column;overflow:auto}#modelArea.big #viewport{flex:1;min-height:150px;height:auto}#mode{width:auto;padding:5px 8px;font-size:12px;margin:0}#routeData,#inventoryNow{font-variant-numeric:tabular-nums;white-space:pre-wrap}#routeData{color:#1b1c20}.foot{line-height:2}.topnav{font-size:13px}.dataRow{border-bottom:1px solid #ccc;padding-bottom:7px;line-height:1.4;margin-bottom:6px}#tuning input{margin-left:0}h1{font-size:27px}.labelrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#title{font-size:clamp(21px,2.2vw,30px)}
+@media(max-width:820px){#viewport{height:clamp(370px,48vh,525px)}.modelbar small{font-size:11px}.topnav{font-size:12px}header{gap:7px}header small{order:3;width:100%}.stage{gap:7px}#modes button,#expand{font-size:12px;padding:6px 8px}.micro{font-size:11px}.modelbar{gap:4px}body{padding-top:10px}.controls{gap:6px}#clock{min-width:47px}#mode{max-width:128px}#tube{font-size:11px}.dataRow{gap:4px}#routeData{width:100%}.modelbar small{width:100%;order:3}#time{min-width:40px}}
+</style></head><body>
+<header><b>Vape Machine &nbsp; / &nbsp; V72</b><small>Transient study &nbsp; · &nbsp; 0 measurements &nbsp; · &nbsp; A1–A10 open</small><div class="row topnav"><a href="Review.pdf">Study PDF</a><a href="VapeMachine-V72-3D.zip" download>3D files ↓</a></div></header>
+<div class="stage"><aside>
+<div><h3>Architecture</h3><div id="arch"></div></div>
+<div><h3>Return</h3><div id="meth"></div></div>
+<div class="wide"><h3>Challenge</h3><select id="preset" aria-label="Challenge"></select></div>
+<div id="tuning" class="wide"></div><div class="wide"><hr><div class="row"><button id="reset">Reset</button><button id="save">Save trace ↓</button></div>
+<p id="status"></p><p>Every setting is a sensitivity test. No flow rating, exposure limit or physical approval follows.</p></div>
+</aside>
+<main><div class="row"><h1 id="title"></h1><b id="phase" class="tag"></b></div>
+<section id="modelArea">
+<div class="row modelbar"><div id="modes"><button id="scene" class="on">3D model</button><button id="sketch">Diagram</button></div><small>Proposed geometry · Blue return · Drag to orbit</small><button id="expand">Expand</button></div>
+<div id="viewport"><iframe title="V72 3D sculpture" id="three"></iframe></div>
+<div class="visual" id="diagram" hidden><svg id="drawing" viewBox="0 0 900 205" role="img" aria-label="Closed carrier circuit and recovered liquid route"></svg></div>
+<div class="row micro" style="margin-top:6px"><span id="inventoryNow"></span><span id="routePhase"></span></div><div class="controls"><button id="play" class="main">Run</button><button id="next">Next draw</button><input type="range" id="time" aria-label="Elapsed seconds" step=".05" min="0" max="900"><span id="clock"></span><button id="speed">10×</button></div>
+</section>
+<div class="row micro dataRow"><div class="labelrow"><select id="mode" aria-label="Return length basis"><option value="drawn">3D lengths</option><option value="study">Study lengths</option></select><span id="tube"></span></div><span id="routeData"></span></div>
+<div class="numbers" id="meters"></div>
+<div id="summary"></div>
+<div class="row"><h2>Pressure and inventory</h2><button id="zoom">First 15 s</button></div>
+<div class="key"><span class="blue">Draw differential · Pa</span><span>Inlet margin · Pa</span><span id="inventoryLegend" style="color:#646572">Collector · µL</span></div>
+<canvas id="graph" aria-label="Pressure and pending inventory over time"></canvas>
+<p class="note">The cursor follows the selected run. The gray curve tracks liquid awaiting transfer, including the receiver in batch mode. Negative inlet margin blocks forward liquid flow in this model. The batch outlet has a separate pressure balance. A full line starts with its own inventory.</p>
+</main></div>
+<hr><div class="row"><h2>Comparison · eight hours</h2><button id="compare">Apply settings to all 15</button></div>
+<p class="note" id="caption">Fixed reference cases. Choose a row to load it. The short replay above and this day comparison have separate clocks.</p>
+<div class="tbl"><table><thead><tr><th>Case</th><th>Starts / requests</th><th>Demand shortfall · µL</th><th>Collector peak · µL</th><th>To storage · µL</th><th>After prime · µL</th><th>First exception</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<details><summary>Model boundaries and required measurements</summary>
+<p>The default 3D lengths include the drawn bends and 90 mm between pump seats where present, treated as a straight equivalent passage. Study lengths reproduce the PDF and archived sweeps. Changing length changes line inventory and friction. The inlet and outlet elevations remain those of the study. Local rises, bubbles, fittings, wetting and the actual pump cavity could change the result.</p>
+<p>Blue identifies the proposed liquid return, including paths that stall. Moving marks indicate gas flow or liquid transfer only. Their speed and spacing are illustrative. Tank levels, tube jackets, clamps, valves and assist housings are concepts. The modeled receiver level varies over a 65 mm range above the outlet. No source-level change is inferred from the static surfaces. Use the numerical trace for inventories.</p>
+<p>G = gravity, P = assisted direct, B = isolated batch with an assisted discharge. C has a metered feed. D uses a raised bag. E and G have a separate local chamber. F uses one shared volume. G stays cold unless a thermal challenge is selected. No receiver or pump selection is implied.</p>
+<p>Inventory uses µL equivalent at 20 °C. “To storage” includes displaced prime. “After prime” assumes ideal plug displacement through a full line. Either measure can differ from the actual recovered mass. The carrier driver is a hypothetical pressure source. An intact device’s draw thresholds, installed curves, airborne transport, receiver pressure and heat balance all need measurements.</p><p id="params"></p>
+</details>
+<div class="foot"><a href="Review.pdf">Technical study</a><a href="experiments.csv">Scenario results</a><a href="endurance.csv">7 / 30 / 90 days</a><a href="acceptance.csv">Open requirements</a><a href="routes.csv">Route comparison</a><a href="Return-study-V71.pdf">V71 return study</a><a href="../reservoirs.html">V68 reservoirs</a><a href="../V67/">V70 workbench</a><a href="index3d.html" id="link3" target="_blank" rel="noopener">Static 3D view</a></div>
+<script>
+'use strict'
+// V72 • Closed carrier circuit and liquid-equivalent ledger. No device command path.
+// G / P / B = direct, assisted direct, isolated receiver. Cold reference unless stated.
+function model72(DB){
+ const P0=100000,T0=293.15,HOUR=3600,eps=1e-8
+ const base={id:'F-B',day:1,seconds:0,period:150,duration:5,step:.05,rest:2,overnight:60,
+   drive:3000,Rpump:500,Rseat:500,Rfilter:500,loading:1,Vgas:100,onset:500,release:100,
+   rate:1,cut:8,capture:.85,mixed:false,settle:20,thermal:0,bulkHeat:0,rigid:false,gasPocket:10000,
+   bagSlope:0,bulk0:90000,level:50,feedID:4,fillBoost:1000,stroke:'knf',lift:13000,
+   isolation:.25,local0:30,leak:4000,entry:0,capacity:30,ID:4,boost:4000,limit:1,crack:0,
+   batch:10,receiverGas:0,reset:2,extra:0,preload:0,trackPrime:true,trace:false,
+   fault:'none',faultAt:4,stop:true,topup:0}
+ function liquid(T){
+  if(!(T>=20-1e-8&&T<=40+1e-8))throw Error('Outside reference data')
+  let j=Math.min(3,Math.max(0,Math.floor((T-20)/5))),a=DB.prop[j],b=DB.prop[j+1],w=(T-a[0])/5
+  return {rho:a[1]+w*(b[1]-a[1]),mu:a[2]+w*(b[2]-a[2])}
+ }
+ function K(mu,L,d){return 128e0*mu*L/(Math.PI*d**4)} // mPa s, m, mm, Pa per µL/s
+ function H(rho,z){return .00980665*rho*z}
+ function charge(L,d){return Math.PI*d*d*L*250}
+ function rigid(v0,v,gas,T,rho){const pocket=gas+v0-v*DB.prop[0][1]/rho
+  if(!(pocket>0))throw Error('No positive headspace')
+  return P0*((1+(T-20)/T0)*gas/pocket-1)
+ }
+ function dry(key,kPa){let a=DB.curves[key];if(!a||kPa<a[0][0]||kPa>a.at(-1)[0])return null
+  let j=Math.max(1,a.findIndex(r=>r[0]>=kPa)),[x,y]=a[j-1],[b,c,u]=a[j]
+  return [y+(c-y)*(kPa-x)/(b-x),u]}
+ // Standard mL of gas shifted from low to high. Exact frozen-coefficient relaxation.
+ function gas(x,wet,T,dt,running,c,factor){
+  const scale=P0*(1+T/T0),A=scale/c.Vgas,B=scale/(c.Vgas-wet/1000)
+  const R=c.Rseat+c.Rfilter*factor*(1+c.loading*wet/c.capacity),C=A+B
+  const eq=(running?c.drive*R/(R+c.Rpump):0),tau=1/(C*(1/R+(running?1/c.Rpump:0)))
+  const dp0=A*(c.Vgas+x)-B*(c.Vgas-x)
+  const dp=eq+(dp0-eq)*Math.exp(-dt/tau)
+  const shift=(dp-(A-B)*c.Vgas)/C
+  const high=A*(c.Vgas+shift)-P0, low=B*(c.Vgas-shift)-P0
+  const q=dp/R, tap=q*c.Rseat
+  return {shift,high,low,q,tap,tap0:dp0*c.Rseat/R,target:eq*c.Rseat/R,airway:high-tap,dp,tau}
+ }
+ function run(opts={}){
+  for(let k of Object.keys(opts))if(!(k in base))throw Error('Unknown input '+k)
+  let c={...base,...opts}
+  if(!DB.cases.includes(c.id)||!DB.shots[c.stroke])throw Error('Unknown case')
+  for(let [k,v] of Object.entries(base))if(typeof v==='number'&&(!Number.isFinite(c[k])||c[k]<0))throw Error(k)
+  if(![2.1,4].includes(c.ID)||![2.1,4].includes(c.feedID)||c.capture>1||c.isolation>1||c.onset<=c.release||c.period<=c.duration||c.day>90||!Number.isInteger(c.day)||!c.day||c.bulkHeat>20||c.thermal>20||c.duration<=0||c.rate<=0||c.Vgas*1000<=c.capacity||c.seconds>28800||c.batch<=0||c.gasPocket<=0||c.step<=0||c.rest<=0||c.overnight<=0||c.receiverGas>0&&c.receiverGas<=c.batch||!['none','block','sensor','zero','stuck','load','miss','gas-loss'].includes(c.fault))throw Error('Invalid challenge')
+  for(let k of ['Rseat','Rfilter','Rpump','settle','capacity','local0','bulk0'])if(c[k]<=0)throw Error(k)
+  const [a,m]=c.id.split('-'),l=DB.legs[a],bag='CD'.includes(a),split='EG'.includes(a),local=a!='F'&&a!='D',batch=m=='B'
+  let bulk=c.bulk0,localVol=local?c.local0:0,bowl=0,air=0,wall=0,spill=0,tank=0,
+    prime=c.trackPrime?charge((batch?l.L1+l.L2:l.L)+c.extra,c.ID):0
+  const prime0=prime,initial=bulk+localVol+prime0
+  let phase='fill',resetAt=0,mode=false,age=0,x=0,heat=0,Tbulk=20,activeFault=false,
+    last=-1,attempt=0,started=false,tripped=false,t=0,delivered=0,gross=0,replenished=0,feedDebt=0,
+    add=0,remainingShot=0,missedOnce=false,completed=0,first=-1,unreleased=false
+  const trace=[],checkpoints=[],events=[]
+  let stats={id:c.id,scheduled:0,active:0,missed:0,restarts:0,cutoffs:0,unreleased:0,lowestPeak:Infinity,peakGas:0,minGas:0,peakFlow:0,preTap:0,
+    lowSeat:Infinity,idleSeat:-Infinity,peakSeat:-Infinity,minDrive:Infinity,minOut:Infinity,peakBulk:-Infinity,minBulk:Infinity,stallS:0,
+    minFillWindow:Infinity,highBowl:0,highReceiver:0,events:0,emptyS:0,peakT:20,swallowed:0,maxShot:0,blockedOut:0,attemptVolume:0,minFeed:Infinity,firstIssue:'',firstTime:null,
+    stopReason:'',peakErr:0,peakGasErr:0,firstDelivery:null,firstFresh:null,maxGap:0,wetRelease:false}
+  let r=stats,peak=0,lastEvent=0,activeSecs=0,cycle=null,now=0
+  function issue(msg,stop=false){
+   if(!r.firstIssue){r.firstIssue=msg;r.firstTime=now}
+   if(stop&&c.stop&&!tripped){tripped=true;r.stopReason=msg}
+  }
+  function close(){
+   if(!cycle)return
+   r.lowestPeak=Math.min(r.lowestPeak,peak)
+   if(!started){r.missed++;issue('No onset')}
+   if(mode){r.unreleased++;issue('No release')}
+   cycle.peakTap=peak;cycle.activated=started;cycle.drawn=gross-cycle.drawn;cycle.returned=delivered-cycle.returned;cycle.finalBowl=bowl;cycle.finalTank=tank
+   if(c.trace)events.push(cycle)
+   cycle=null
+  }
+  function inventory(){
+   const residual=initial+add-bulk-localVol-wall-air-bowl-tank-spill-prime0
+   r.peakErr=Math.max(r.peakErr,Math.abs(residual))
+   const fresh=delivered-prime0
+   return {stock:bulk,local:localVol,air,wall,bowl,tank,leak:spill,drawn:gross,transferred:delivered,primeLeft:prime,fresh:Math.max(0,fresh),added:add,feed:replenished,residual}
+  }
+  // Microscale time for gas and switches. Slow steps occur only during quiet holds.
+  function advance(end,on,night){
+   while(!tripped&&t<end-1e-8){
+    let busy=on||mode||age>0||Math.abs(x+bowl/2000)>.0015||phase!='fill'||remainingShot>eps||bowl>.0001||air>.005||local&&localVol<c.local0-.0001&&split
+    let dt=Math.min(end-t,on||mode||Math.abs(x+bowl/2000)>.0015||remainingShot>eps&&!night||phase!='fill'&&!night?c.step:busy?Math.min(c.rest,night?5:.5):night?c.overnight:c.rest)
+    if(phase=='reset'&&resetAt>t)dt=Math.min(dt,resetAt-t)
+    now=t+dt
+    const fl=activeFault?c.fault:'none'
+    if(fl=='sensor'){now=t;issue('Sensor loss',true);if(tripped)break}
+    // Thermal offsets are bounded imposed boundary conditions, with 30 s and 120 s time constants.
+    heat+=((mode?c.thermal:0)-heat)*(-Math.expm1(-dt/30))
+    Tbulk+=((20+(a=='G'&&!night?c.bulkHeat:0))-Tbulk)*(-Math.expm1(-dt/120))
+    let g=gas(x,bowl,heat,dt,on&&fl!='gas-loss',c,fl=='load'?20:1)
+    x=g.shift
+    r.peakGasErr=Math.max(r.peakGasErr,Math.abs(((g.high+P0)*c.Vgas+(g.low+P0)*(c.Vgas-bowl/1000))/(P0*(1+heat/T0))-2*c.Vgas))
+    const f=liquid(Tbulk),cold=DB.prop[0],k0=K(cold[2],1,c.ID)
+    let gasB=bag?c.bagSlope*(bulk-c.bulk0):c.rigid?rigid(c.bulk0,bulk,c.gasPocket,Tbulk,f.rho):0
+    let dh=bag?0:(bulk*cold[1]/f.rho-c.bulk0)/(a=='F'?4000:1000)
+    let bh=gasB+H(f.rho,dh),coup=fl=='stuck'?1:c.isolation
+    let seat0=a=='D'?gasB+H(cold[1],l.feed):a=='F'?bh+H(cold[1],c.level):
+       H(cold[1],c.level+(localVol-c.local0)/10)+(split?coup*bh:0)
+    let seat=seat0-g.airway+c.preload
+    r.peakBulk=Math.max(r.peakBulk,gasB);r.minBulk=Math.min(r.minBulk,gasB)
+    r.peakT=Math.max(r.peakT,20+heat,Tbulk)
+    r.peakGas=Math.max(r.peakGas,g.high,g.low);r.minGas=Math.min(r.minGas,g.high,g.low)
+    r.peakFlow=Math.max(r.peakFlow,g.q);peak=Math.max(peak,g.tap)
+    r.peakSeat=Math.max(r.peakSeat,seat)
+    // Locate crossings analytically on the frozen gas trajectory to avoid quantized dose bias.
+    let begin=0,finish=dt,closing=false
+    if(g.tap0<=c.release){mode=false;age=0;unreleased=false}
+    if(!mode&&!unreleased&&Math.max(g.tap,g.tap0)>=c.onset){
+     if(g.tap0<c.onset)begin=Math.max(0,Math.min(dt,-g.tau*Math.log((c.onset-g.target)/(g.tap0-g.target))))
+     mode=true
+     if(!started){started=true;r.active++;if(cycle)cycle.onset=t+begin-cycle.start;r.maxGap=Math.max(r.maxGap,t+begin-lastEvent);lastEvent=t+begin}
+     else r.restarts++
+    }
+    if(mode&&g.tap<=c.release&&g.tap0>c.release){
+     finish=Math.min(dt,-g.tau*Math.log((c.release-g.target)/(g.tap0-g.target)));closing=true
+    }
+    let draw=0,feed=0,del=0,toTank=0
+    if(mode){
+     const km=K(cold[2],1,c.feedID)
+     let wish=Math.min(Math.max(0,finish-begin),Math.max(0,c.cut-age))
+     draw=Math.min(c.rate,Math.max(0,(seat-c.entry)/km))*wish
+     draw=Math.min(draw,local?localVol:bulk)
+     if(draw+eps<c.rate*wish){r.emptyS+=wish-draw/c.rate;issue('Feed deficit')}
+     if(local)localVol-=draw;else bulk-=draw
+     r.lowSeat=Math.min(r.lowSeat,seat);r.minFeed=Math.min(r.minFeed,seat-c.entry-c.rate*km)
+     r.attemptVolume+=wish*c.rate;gross+=draw;activeSecs+=wish;age+=wish;feedDebt+=c.rate*wish-draw
+     if(age>=c.cut){mode=false;unreleased=true;r.cutoffs++;issue('Cutoff')}
+     if(closing){mode=false;age=0;unreleased=false}
+    }else{
+     r.idleSeat=Math.max(r.idleSeat,seat)
+     if(seat>c.leak){issue('Idle leakage',true);let loss=Math.min(bulk,local?localVol:bulk,(seat-c.leak)*dt/K(cold[2],1,c.feedID));spill+=loss;if(local)localVol-=loss;else bulk-=loss}
+    }
+    if(!mode&&local&&!tripped&&draw===0){
+     if(a=='C'){
+      let v=DB.shots[c.stroke]
+      if(remainingShot<=eps&&c.local0-localVol>=v-eps&&bulk>=v)remainingShot=v
+      let head=c.lift+gasB+H(cold[1],l.feed)-seat0
+      if(remainingShot>eps)feed=Math.min(remainingShot,bulk,dt*5,Math.max(0,head)*dt/K(cold[2],1,c.feedID))
+      if(feed>0)r.maxShot=Math.max(r.maxShot,feed);remainingShot=Math.max(0,remainingShot-feed)
+     }else{
+      let avail=c.fillBoost+bh-seat0
+      feed=Math.min(bulk,Math.max(0,c.local0-localVol),dt*2,dt*Math.max(0,avail)/K(f.mu,1,c.feedID)*f.rho/cold[1])
+     }
+     bulk-=feed;localVol+=feed;replenished+=feed
+    }
+    // Exact airborne survival and constant source within this step.
+    const passes=Math.max(0,g.q)/(2*c.Vgas)
+    const sink=c.mixed?1/c.settle+passes:1/c.settle
+    const u=dt*sink,stay=Math.exp(-u),next=air*stay+draw*(-Math.expm1(-u))/u
+    let removed=Math.max(0,air+draw-next),caught=removed*(fl=='zero'?0:c.capture)*(c.mixed?passes/sink:1)
+    r.swallowed+=caught;air=next;wall+=removed-caught;bowl+=caught
+    r.highBowl=Math.max(r.highBowl,bowl)
+    if(bowl>c.capacity+eps)issue('Collector capacity',true)
+    if(bulk<=eps)issue('Storage depleted',true)
+    const cap=c.limit*dt
+    let margin,outMargin=null,open=true
+    const Rgas=c.receiverGas===0?0:P0*tank/(c.receiverGas-tank)
+    if(!batch){
+     margin=g.low-gasB+H(cold[1],l.fall)+(m=='P'?c.boost:0)-c.crack
+     if(fl!='block'&&!tripped)del=Math.min(bowl,cap,Math.max(0,margin)*dt/(k0*(l.L+c.extra)))
+     bowl-=del
+    }else{
+     margin=g.low-Rgas+H(cold[1],l.z1)-c.crack
+     outMargin=Rgas-gasB+H(cold[1],l.z2+65*tank/c.batch)+c.boost-c.crack
+     if(phase=='reset'&&t>=resetAt-eps)phase='fill'
+     open=phase=='fill'
+     if(open){
+      if(!tripped)toTank=Math.min(bowl,Math.max(0,c.batch-tank),cap,Math.max(0,margin)*dt/(k0*l.L1))
+      tank+=toTank;bowl-=toTank
+      if(tank>=c.batch-eps){
+       phase='empty'
+       if(fl=='miss'&&!missedOnce){phase='reset';resetAt=now+c.period;missedOnce=true}
+      }
+     }else if(phase=='empty'){
+      r.minOut=Math.min(r.minOut,outMargin);if(outMargin<=0)r.blockedOut+=dt
+      if(fl!='block'&&!tripped)del=Math.min(tank,cap,Math.max(0,outMargin)*dt/(k0*(l.L2+c.extra)))
+      tank-=del
+      if(tank<=eps){phase='reset';resetAt=now+c.reset;r.events++}
+     }
+    }
+    if(open&&margin>0)r.minFillWindow=Math.min(r.minFillWindow,margin);if(open&&bowl>eps&&margin<=0)r.stallS+=dt
+    r.minDrive=Math.min(r.minDrive,margin);r.highReceiver=Math.max(r.highReceiver,tank)
+    bulk+=del;delivered+=del;prime=Math.max(0,prime-del)
+    if(del>eps&&r.firstDelivery===null)r.firstDelivery=now
+    if(prime<=eps&&delivered>prime0+eps&&r.firstFresh===null)r.firstFresh=now
+    const inv=inventory()
+    if(c.trace&&(!night||t%3600<dt))trace.push({s:now,on:+on,draw:+(draw>0),q:g.q,tap:g.tap,pHigh:g.high,pDrain:g.low,seat,pTank:gasB,pReceiver:Rgas,margin,outMargin,bulkC:Tbulk,gasC:20+heat,phase:batch?phase:'direct',dose:draw,drain:toTank,arrival:del,...inv})
+    t=now
+    if(!Number.isFinite(bulk+heat+x+seat+air+delivered)||r.peakErr>.0001||Math.min(bulk,wall,bowl,air,tank,localVol)<-1e-7)throw Error('Invalid state')
+   }
+  }
+  for(let day=1;day<=c.day&&!tripped;day++){
+   let start=(day-1)*86400,end=start+(c.seconds||28800)
+   lastEvent=start
+   if(day>1&&c.topup>0){let adj=Math.min(c.topup,Math.max(0,c.bulk0-bulk));bulk+=adj;add+=adj}
+   for(let i=0;start+i*c.period<end-eps&&!tripped;i++){
+    let t0=start+i*c.period;r.scheduled++;attempt++
+    if(attempt>=c.faultAt)activeFault=true
+    let p=gas(x,bowl,heat,0,false,c,1)
+    r.preTap=Math.max(r.preTap,Math.abs(p.tap))
+    started=false;peak=0;cycle={start:t0,preTap:p.tap,preBulk:bulk,preLocal:localVol,preBowl:bowl,preTank:tank,drawn:gross,returned:delivered}
+    advance(Math.min(end,t0+c.duration),true,false)
+    advance(Math.min(end,t0+c.period),false,false)
+    close()
+   }
+   r.maxGap=Math.max(r.maxGap,t-Math.max(lastEvent,start))
+   if([1,7,30,90,c.day].includes(day)||tripped)checkpoints.push({day,s:t,stop:r.stopReason,active:r.active,deficit:feedDebt,...inventory()})
+   if(day<c.day&&!tripped){advance(day*86400,false,true);if(tripped)checkpoints.push({day:day+0.5,s:t,stop:r.stopReason,active:r.active,deficit:feedDebt,...inventory()})}
+  }
+  Object.assign(r,inventory(),{seconds:t,activeSecs,deficit:feedDebt,prime0,phase,reason:r.firstIssue||'No threshold crossed',sentinel:tripped})
+  for(let k in r)if(typeof r[k]=='number'&&!Number.isFinite(r[k]))r[k]=null
+  return {r,checkpoints,trace,events}
+ }
+ return {base,run,liquid,gas,dry,K,H,charge,rigid}
+}
+if(typeof module!='undefined')module.exports=model72
+const LENGTHS={
+  "C-G": {
+    "L": 0.9162852974150751
+  },
+  "C-P": {
+    "L": 1.1078085859968738
+  },
+  "C-B": {
+    "L1": 0.3900225915127265,
+    "L2": 0.5992691666297276
+  },
+  "D-G": {
+    "L": 0.5621157946217925
+  },
+  "D-P": {
+    "L": 0.8194155218071785
+  },
+  "D-B": {
+    "L1": 0.40881822940911083,
+    "L2": 0.34584130657778234
+  },
+  "E-G": {
+    "L": 1.1578926003935233
+  },
+  "E-P": {
+    "L": 1.2074760252315946
+  },
+  "E-B": {
+    "L1": 0.07699999999999996,
+    "L2": 1.1070972367102645
+  },
+  "F-G": {
+    "L": 1.0725934445859473
+  },
+  "F-P": {
+    "L": 1.0754417671182732
+  },
+  "F-B": {
+    "L1": 0.07699999999999996,
+    "L2": 0.9665138090109008
+  },
+  "G-G": {
+    "L": 1.1578926003935233
+  },
+  "G-P": {
+    "L": 1.2074760252315946
+  },
+  "G-B": {
+    "L1": 0.07699999999999996,
+    "L2": 1.1070972367102645
+  }
+},DRAWN=[{"id":"C-G","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":530.7868925799986,"idleSeat":564.6669070000132,"peakSeat":564.6669070000132,"minDrive":4420.802307200103,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":4420.802307200103,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":6.7959231159515,"peakT":20,"swallowed":979.2574723589812,"maxShot":0.25,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":474.1309159381457,"firstIssue":"Feed deficit","firstTime":605.9999999999945,"stopReason":"","peakErr":2.1445885067805648e-9,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89839.2574723569,"local":17.92846396719265,"air":0.003921492846595601,"wall":172.81014218098974,"bowl":0,"tank":0,"leak":0,"drawn":1152.0715360322924,"transferred":979.2574723589812,"primeLeft":10535.123163446446,"fresh":0,"added":0,"feed":1140,"residual":2.0718289306387305e-9,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":6.7959231159515,"prime0":11514.380635806156,"phase":"fill","reason":"Feed deficit","sentinel":false},{"id":"C-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":530.7868925799986,"idleSeat":564.6669070000132,"peakSeat":564.6669070000132,"minDrive":8420.802307200103,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":8420.802307200103,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":6.7959231159515,"peakT":20,"swallowed":979.2574723589812,"maxShot":0.25,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":474.1309159381457,"firstIssue":"Feed deficit","firstTime":605.9999999999945,"stopReason":"","peakErr":2.1500454749912024e-9,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89839.2574723569,"local":17.92846396719265,"air":0.003921492846595601,"wall":172.81014218098974,"bowl":0,"tank":0,"leak":0,"drawn":1152.0715360322924,"transferred":979.2574723589812,"primeLeft":12941.875789046191,"fresh":0,"added":0,"feed":1140,"residual":2.077285898849368e-9,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":6.7959231159515,"prime0":13921.133261405901,"phase":"fill","reason":"Feed deficit","sentinel":false},{"id":"C-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4569004244032,"peakGas":1002.5968115917494,"minGas":-1002.1449414420204,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":530.3100224026512,"idleSeat":564.6669070000132,"peakSeat":564.6669070000132,"minDrive":1025.0092546879803,"minOut":6030.824531025501,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":1027.1541961301025,"highBowl":2.1360024135270894,"highReceiver":10,"events":97,"emptyS":6.811179945730273,"peakT":20,"swallowed":979.2574723589668,"maxShot":0.25,"blockedOut":0,"attemptVolume":1158.8827159780164,"minFeed":473.6540457607982,"firstIssue":"Feed deficit","firstTime":605.9999999999945,"stopReason":"","peakErr":5.644687917083502e-8,"peakGasErr":0,"firstDelivery":213.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89830.00000005645,"local":17.92846396719265,"air":0.003921492846595579,"wall":172.81014218099003,"bowl":0,"tank":9.257472358973047,"leak":0,"drawn":1152.0715360322927,"transferred":969.9999999996471,"primeLeft":11461.806878563188,"fresh":0,"added":0,"feed":1140,"residual":-5.644506018143147e-8,"seconds":28800,"activeSecs":1158.8827159780164,"deficit":6.811179945730273,"prime0":12431.806878549056,"phase":"fill","reason":"Feed deficit","sentinel":false},{"id":"D-G","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":3331.5347512999892,"idleSeat":3331.5347513000147,"peakSeat":3331.534751300015,"minDrive":1710.4011536001017,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":1710.4011536001017,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":3274.8787746581365,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.028666004771367e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":6078.721396394596,"fresh":0,"added":0,"feed":0,"residual":7.02520992490463e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":7063.755403402449,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"D-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":3331.5347512999892,"idleSeat":3331.5347513000147,"peakSeat":3331.534751300015,"minDrive":5710.401153600102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":5710.401153600102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":3274.8787746581365,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.02857505530119e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":9312.045127177702,"fresh":0,"added":0,"feed":0,"residual":7.025118975434452e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":10297.079134187514,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"D-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4217490917944,"peakGas":1002.6158817350224,"minGas":-1002.1608626712987,"peakFlow":1.9988483965370532,"preTap":0,"lowSeat":3323.686900055086,"idleSeat":3331.534751300016,"peakSeat":3331.534751300016,"minDrive":-330.20724334129875,"minOut":4675.6239542255,"peakBulk":0,"minBulk":0,"stallS":969.599999998924,"minFillWindow":61.78925852134023,"highBowl":2.4139189887176977,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":986.0095820174901,"maxShot":0,"blockedOut":0,"attemptVolume":1160.015198997053,"minFeed":3267.0309234132333,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":1.0255462257191539e-8,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89819.98480099242,"local":0,"air":0.003926035755622406,"wall":174.00169094426946,"bowl":0,"tank":6.009582017531327,"leak":0,"drawn":1160.015198997053,"transferred":979.9999999996561,"primeLeft":8503.331416885883,"fresh":0,"added":0,"feed":0,"residual":1.0020812624134123e-8,"seconds":28800,"activeSecs":1160.015198997053,"deficit":0,"prime0":9483.331416871622,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"E-G","scheduled":6,"active":6,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":774.7146677971566,"peakGas":1126.9511077762145,"minGas":-1100.6856345837878,"peakFlow":1.9988475835848862,"preTap":0.00004665871162337253,"lowSeat":204.3306636347395,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-1665.3525415837876,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":779.3499999997698,"minFillWindow":null,"highBowl":30.001460825024733,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":30.001460825024733,"maxShot":0,"blockedOut":0,"attemptVolume":37.00576065864946,"minFeed":147.6746869928866,"firstIssue":"Collector capacity","firstTime":779.4499999997697,"stopReason":"Collector capacity","peakErr":2.1445885067805648e-9,"peakGasErr":0,"firstDelivery":null,"firstFresh":null,"maxGap":150.01773806627295,"wetRelease":false,"stock":89962.99423933921,"local":30,"air":1.7099243939143054,"wall":5.294375439710223,"bowl":30.001460825024733,"tank":0,"leak":0,"drawn":37.00576065864946,"transferred":0,"primeLeft":14550.507548169098,"fresh":0,"added":0,"feed":37.00576065864968,"residual":2.142769517377019e-9,"seconds":779.4499999997697,"activeSecs":37.00576065864946,"deficit":0,"prime0":14550.507548169098,"phase":"fill","reason":"Collector capacity","sentinel":true},{"id":"E-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":557.365719112677,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":2435.333093000102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":2435.333093000102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":500.70974247082404,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":5.072070052847266e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654780804,"local":30,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":14188.557234003714,"fresh":0,"added":0,"feed":1158.8674591487768,"residual":5.068613972980529e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":15173.591241013526,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"E-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4297506400517,"peakGas":1002.6115619412158,"minGas":-1002.1572560385684,"peakFlow":1.9988638497320739,"preTap":0,"lowSeat":550.8700625377421,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-132.5702192585685,"minOut":1202.9224761754995,"peakBulk":0,"minBulk":0,"stallS":911.9999999989764,"minFillWindow":34.88592500158677,"highBowl":2.5374474994139917,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":985.7475857064577,"maxShot":0,"blockedOut":0,"attemptVolume":1159.7069667950598,"minFeed":494.2140858958892,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.457856554538012e-9,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89820.29303321165,"local":30,"air":0.003924787981747499,"wall":173.9554563011365,"bowl":0,"tank":5.747585706443669,"leak":0,"drawn":1159.7069667950598,"transferred":979.9999999996561,"primeLeft":13899.804719954025,"fresh":0,"added":0,"feed":1159.7069667955982,"residual":-7.208655006252229e-9,"seconds":28800,"activeSecs":1159.7069667950598,"deficit":0,"prime0":14879.804719939764,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"F-G","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":564.1636189675455,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":324.1438969151018,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":324.1438969151018,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":507.5076423256926,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.029120752122253e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":12493.57273618932,"fresh":0,"added":0,"feed":0,"residual":7.025664672255516e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":13478.606743199132,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"F-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":564.1636189675455,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":4324.143896915102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":4324.143896915102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":507.5076423256926,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.029120752122253e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":12529.365812759757,"fresh":0,"added":0,"feed":0,"residual":7.025664672255516e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":13514.39981976957,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"F-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4297506400517,"peakGas":1002.6115619412158,"minGas":-1002.1572560385684,"peakFlow":1.9988638497320739,"preTap":0,"lowSeat":556.3161498172597,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-132.5702192585685,"minOut":3091.7332800904996,"peakBulk":0,"minBulk":0,"stallS":911.9999999989764,"minFillWindow":34.88592500158677,"highBowl":2.5374474994139917,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":985.7475857064577,"maxShot":0,"blockedOut":0,"attemptVolume":1159.7069667950598,"minFeed":499.6601731754067,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":1.024636731017381e-8,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89820.29303319442,"local":0,"air":0.003924787981747499,"wall":173.9554563011365,"bowl":0,"tank":5.747585706443669,"leak":0,"drawn":1159.7069667950598,"transferred":979.9999999996561,"primeLeft":12133.181265246854,"fresh":0,"added":0,"feed":0,"residual":1.0011717677116394e-8,"seconds":28800,"activeSecs":1159.7069667950598,"deficit":0,"prime0":13113.181265232593,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"G-G","scheduled":6,"active":6,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":774.7146677971566,"peakGas":1126.9511077762145,"minGas":-1100.6856345837878,"peakFlow":1.9988475835848862,"preTap":0.00004665871162337253,"lowSeat":204.3306636347395,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-1665.3525415837876,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":779.3499999997698,"minFillWindow":null,"highBowl":30.001460825024733,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":30.001460825024733,"maxShot":0,"blockedOut":0,"attemptVolume":37.00576065864946,"minFeed":147.6746869928866,"firstIssue":"Collector capacity","firstTime":779.4499999997697,"stopReason":"Collector capacity","peakErr":2.1445885067805648e-9,"peakGasErr":0,"firstDelivery":null,"firstFresh":null,"maxGap":150.01773806627295,"wetRelease":false,"stock":89962.99423933921,"local":30,"air":1.7099243939143054,"wall":5.294375439710223,"bowl":30.001460825024733,"tank":0,"leak":0,"drawn":37.00576065864946,"transferred":0,"primeLeft":14550.507548169098,"fresh":0,"added":0,"feed":37.00576065864968,"residual":2.142769517377019e-9,"seconds":779.4499999997697,"activeSecs":37.00576065864946,"deficit":0,"prime0":14550.507548169098,"phase":"fill","reason":"Collector capacity","sentinel":true},{"id":"G-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":557.365719112677,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":2435.333093000102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":2435.333093000102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":500.70974247082404,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":5.072070052847266e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654780804,"local":30,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":14188.557234003714,"fresh":0,"added":0,"feed":1158.8674591487768,"residual":5.068613972980529e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":15173.591241013526,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"id":"G-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4297506400517,"peakGas":1002.6115619412158,"minGas":-1002.1572560385684,"peakFlow":1.9988638497320739,"preTap":0,"lowSeat":550.8700625377421,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-132.5702192585685,"minOut":1202.9224761754995,"peakBulk":0,"minBulk":0,"stallS":911.9999999989764,"minFillWindow":34.88592500158677,"highBowl":2.5374474994139917,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":985.7475857064577,"maxShot":0,"blockedOut":0,"attemptVolume":1159.7069667950598,"minFeed":494.2140858958892,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.457856554538012e-9,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89820.29303321165,"local":30,"air":0.003924787981747499,"wall":173.9554563011365,"bowl":0,"tank":5.747585706443669,"leak":0,"drawn":1159.7069667950598,"transferred":979.9999999996561,"primeLeft":13899.804719954025,"fresh":0,"added":0,"feed":1159.7069667955982,"residual":-7.208655006252229e-9,"seconds":28800,"activeSecs":1159.7069667950598,"deficit":0,"prime0":14879.804719939764,"phase":"fill","reason":"No threshold crossed","sentinel":false}];const DATA={
+  "legs": {
+    "C": {
+      "fall": 480.0000000000001,
+      "L": 0.916248770939418,
+      "feed": -1015.0000000000001,
+      "z1": 179.50000000000006,
+      "z2": 179.50000000000006,
+      "L1": 0.458124385469709,
+      "L2": 0.458124385469709
+    },
+    "D": {
+      "fall": 240.0,
+      "L": 0.5620856768844524,
+      "feed": 295.00000000000017,
+      "z1": 59.5,
+      "z2": 59.5,
+      "L1": 0.2810428384422262,
+      "L2": 0.2810428384422262
+    },
+    "E": {
+      "fall": -50.0,
+      "L": 0.8295082880839709,
+      "feed": 0,
+      "z1": 77.0,
+      "z2": -248.0,
+      "L1": 0.077,
+      "L2": 0.8643425246972406
+    },
+    "F": {
+      "fall": 117.25,
+      "L": 0.7423183700407798,
+      "feed": 0,
+      "z1": 77.0,
+      "z2": -80.75,
+      "L1": 0.077,
+      "L2": 0.7374344462391216
+    },
+    "G": {
+      "fall": -50.0,
+      "L": 0.8295082880839709,
+      "feed": 0,
+      "z1": 77.0,
+      "z2": -248.0,
+      "L1": 0.077,
+      "L2": 0.8643425246972406
+    }
+  },
+  "prop": [
+    [
+      20.0,
+      1151.6,
+      355.98
+    ],
+    [
+      25.0,
+      1148.4,
+      242.21
+    ],
+    [
+      30.0,
+      1145.3,
+      168.87
+    ],
+    [
+      35.0,
+      1141.7,
+      120.5
+    ],
+    [
+      40.0,
+      1138.3,
+      87.747
+    ]
+  ],
+  "curves": {
+    "820": [
+      [
+        -50.0,
+        0.31,
+        0.1
+      ],
+      [
+        -40.0,
+        0.59,
+        0.1
+      ],
+      [
+        -30.0,
+        0.86,
+        0.1
+      ],
+      [
+        -20.0,
+        1.13,
+        0.1
+      ],
+      [
+        -10.0,
+        1.4,
+        0.1
+      ],
+      [
+        0.0,
+        1.7,
+        0.1
+      ],
+      [
+        25.0,
+        1.28,
+        0.1
+      ],
+      [
+        50.0,
+        0.86,
+        0.1
+      ],
+      [
+        75.0,
+        0.43,
+        0.1
+      ],
+      [
+        90.0,
+        0.17,
+        0.1
+      ]
+    ],
+    "830": [
+      [
+        -60.0,
+        0.34,
+        0.25
+      ],
+      [
+        -50.0,
+        0.68,
+        0.25
+      ],
+      [
+        -40.0,
+        1.02,
+        0.25
+      ],
+      [
+        -30.0,
+        1.4,
+        0.25
+      ],
+      [
+        -20.0,
+        1.81,
+        0.25
+      ],
+      [
+        -10.0,
+        2.36,
+        0.25
+      ],
+      [
+        0.0,
+        3.0,
+        0.25
+      ],
+      [
+        10.0,
+        2.62,
+        0.25
+      ],
+      [
+        20.0,
+        2.26,
+        0.25
+      ],
+      [
+        30.0,
+        2.03,
+        0.25
+      ],
+      [
+        40.0,
+        1.87,
+        0.25
+      ],
+      [
+        50.0,
+        1.74,
+        0.25
+      ],
+      [
+        75.0,
+        1.4,
+        0.25
+      ],
+      [
+        90.0,
+        1.17,
+        0.25
+      ]
+    ],
+    "05": [
+      [
+        -10.0,
+        0.19,
+        0.025
+      ],
+      [
+        -5.0,
+        0.22,
+        0.025
+      ],
+      [
+        0.0,
+        0.25,
+        0.025
+      ],
+      [
+        5.0,
+        0.228,
+        0.025
+      ],
+      [
+        10.0,
+        0.205,
+        0.025
+      ]
+    ]
+  },
+  "shots": {
+    "knf": 30.0,
+    "lee": 25.0,
+    "mcp": 5.0
+  },
+  "cases": [
+    "C-G",
+    "C-P",
+    "C-B",
+    "D-G",
+    "D-P",
+    "D-B",
+    "E-G",
+    "E-P",
+    "E-B",
+    "F-G",
+    "F-P",
+    "F-B",
+    "G-G",
+    "G-P",
+    "G-B"
+  ],
+  "gates": [
+    "Interfaces",
+    "Protection",
+    "Dry instrumentation",
+    "Dry gas",
+    "Cold liquid",
+    "Collection",
+    "Process review",
+    "Integration",
+    "Day",
+    "Endurance"
+  ]
+},BATCH=[{"probe":"reference","id":"C-G","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":530.7868925799986,"idleSeat":564.6669070000132,"peakSeat":564.6669070000132,"minDrive":4420.802307200103,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":4420.802307200103,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":6.7959231159515,"peakT":20,"swallowed":979.2574723589812,"maxShot":0.25,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":474.1309159381457,"firstIssue":"Feed deficit","firstTime":605.9999999999945,"stopReason":"","peakErr":2.1482264855876565e-9,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89839.2574723569,"local":17.92846396719265,"air":0.003921492846595601,"wall":172.81014218098974,"bowl":0,"tank":0,"leak":0,"drawn":1152.0715360322924,"transferred":979.2574723589812,"primeLeft":10534.664158216103,"fresh":0,"added":0,"feed":1140,"residual":2.0754669094458222e-9,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":6.7959231159515,"prime0":11513.921630575813,"phase":"fill","reason":"Feed deficit","sentinel":false},{"probe":"reference","id":"C-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":530.7868925799986,"idleSeat":564.6669070000132,"peakSeat":564.6669070000132,"minDrive":8420.802307200103,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":8420.802307200103,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":6.7959231159515,"peakT":20,"swallowed":979.2574723589812,"maxShot":0.25,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":474.1309159381457,"firstIssue":"Feed deficit","firstTime":605.9999999999945,"stopReason":"","peakErr":2.1482264855876565e-9,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89839.2574723569,"local":17.92846396719265,"air":0.003921492846595601,"wall":172.81014218098974,"bowl":0,"tank":0,"leak":0,"drawn":1152.0715360322924,"transferred":979.2574723589812,"primeLeft":10534.664158216103,"fresh":0,"added":0,"feed":1140,"residual":2.0754669094458222e-9,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":6.7959231159515,"prime0":11513.921630575813,"phase":"fill","reason":"Feed deficit","sentinel":false},{"probe":"reference","id":"C-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4569004244032,"peakGas":1002.5968115917494,"minGas":-1002.1449414420204,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":530.3100224026512,"idleSeat":564.6669070000132,"peakSeat":564.6669070000132,"minDrive":1025.0092546879803,"minOut":6030.824531025501,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":1027.1541961301025,"highBowl":2.1360024135270894,"highReceiver":10,"events":97,"emptyS":6.811179945730273,"peakT":20,"swallowed":979.2574723589668,"maxShot":0.25,"blockedOut":0,"attemptVolume":1158.8827159780164,"minFeed":473.6540457607982,"firstIssue":"Feed deficit","firstTime":605.9999999999945,"stopReason":"","peakErr":5.6448698160238564e-8,"peakGasErr":0,"firstDelivery":213.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89830.00000005645,"local":17.92846396719265,"air":0.003921492846595579,"wall":172.81014218099003,"bowl":0,"tank":9.257472358973047,"leak":0,"drawn":1152.0715360322927,"transferred":969.9999999996471,"primeLeft":10543.921630589946,"fresh":0,"added":0,"feed":1140,"residual":-5.644687917083502e-8,"seconds":28800,"activeSecs":1158.8827159780164,"deficit":6.811179945730273,"prime0":11513.921630575813,"phase":"fill","reason":"Feed deficit","sentinel":false},{"probe":"reference","id":"D-G","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":3331.5347512999892,"idleSeat":3331.5347513000147,"peakSeat":3331.534751300015,"minDrive":1710.4011536001017,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":1710.4011536001017,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":3274.8787746581365,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.029029802652076e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":6078.342925745115,"fresh":0,"added":0,"feed":0,"residual":7.025573722785339e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":7063.376932752968,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"D-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":3331.5347512999892,"idleSeat":3331.5347513000147,"peakSeat":3331.534751300015,"minDrive":5710.401153600102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":5710.401153600102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":3274.8787746581365,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.029029802652076e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":6078.342925745115,"fresh":0,"added":0,"feed":0,"residual":7.025573722785339e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":7063.376932752968,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"D-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4217490917944,"peakGas":1002.6158817350224,"minGas":-1002.1608626712987,"peakFlow":1.9988483965370532,"preTap":0,"lowSeat":3323.686900055086,"idleSeat":3331.534751300016,"peakSeat":3331.534751300016,"minDrive":-330.20724334129875,"minOut":4675.6239542255,"peakBulk":0,"minBulk":0,"stallS":969.599999998924,"minFillWindow":61.78925852134023,"highBowl":2.4139189887176977,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":986.0095820174901,"maxShot":0,"blockedOut":0,"attemptVolume":1160.015198997053,"minFeed":3267.0309234132333,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":1.0266376193612814e-8,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89819.98480099242,"local":0,"air":0.003926035755622406,"wall":174.00169094426946,"bowl":0,"tank":6.009582017531327,"leak":0,"drawn":1160.015198997053,"transferred":979.9999999996561,"primeLeft":6083.376932749403,"fresh":0,"added":0,"feed":0,"residual":1.0032636055257171e-8,"seconds":28800,"activeSecs":1160.015198997053,"deficit":0,"prime0":7063.376932752968,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"E-G","scheduled":6,"active":6,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":774.7146677971566,"peakGas":1126.9511077762145,"minGas":-1100.6856345837878,"peakFlow":1.9988475835848862,"preTap":0.00004665871162337253,"lowSeat":204.3306636347395,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-1665.3525415837876,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":779.3499999997698,"minFillWindow":null,"highBowl":30.001460825024733,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":30.001460825024733,"maxShot":0,"blockedOut":0,"attemptVolume":37.00576065864946,"minFeed":147.6746869928866,"firstIssue":"Collector capacity","firstTime":779.4499999997697,"stopReason":"Collector capacity","peakErr":2.140950527973473e-9,"peakGasErr":0,"firstDelivery":null,"firstFresh":null,"maxGap":150.01773806627295,"wetRelease":false,"stock":89962.99423933921,"local":30,"air":1.7099243939143054,"wall":5.294375439710223,"bowl":30.001460825024733,"tank":0,"leak":0,"drawn":37.00576065864946,"transferred":0,"primeLeft":10423.908575745794,"fresh":0,"added":0,"feed":37.00576065864968,"residual":2.1391315385699272e-9,"seconds":779.4499999997697,"activeSecs":37.00576065864946,"deficit":0,"prime0":10423.908575745794,"phase":"fill","reason":"Collector capacity","sentinel":true},{"probe":"reference","id":"E-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":557.365719112677,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":2435.333093000102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":2435.333093000102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":500.70974247082404,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":5.07261574966833e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654780804,"local":30,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":9438.874568735982,"fresh":0,"added":0,"feed":1158.8674591487768,"residual":5.069159669801593e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":10423.908575745794,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"E-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4297506400517,"peakGas":1002.6115619412158,"minGas":-1002.1572560385684,"peakFlow":1.9988638497320739,"preTap":0,"lowSeat":550.8700625377421,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-132.5702192585685,"minOut":1202.9224761754995,"peakBulk":0,"minBulk":0,"stallS":911.9999999989764,"minFillWindow":34.88592500158677,"highBowl":2.5374474994139917,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":985.7475857064577,"maxShot":0,"blockedOut":0,"attemptVolume":1159.7069667950598,"minFeed":494.2140858958892,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.466951501555741e-9,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89820.29303321165,"local":30,"air":0.003924787981747499,"wall":173.9554563011365,"bowl":0,"tank":5.747585706443669,"leak":0,"drawn":1159.7069667950598,"transferred":979.9999999996561,"primeLeft":10849.259040416338,"fresh":0,"added":0,"feed":1159.7069667955982,"residual":-7.2177499532699585e-9,"seconds":28800,"activeSecs":1159.7069667950598,"deficit":0,"prime0":11829.259040402078,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"F-G","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":564.1636189675455,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":324.1438969151018,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":324.1438969151018,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":507.5076423256926,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.027665560599416e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":8343.213744769642,"fresh":0,"added":0,"feed":0,"residual":7.02420948073268e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":9328.247751779454,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"F-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":564.1636189675455,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":4324.143896915102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":4324.143896915102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":507.5076423256926,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.027665560599416e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654778848,"local":0,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":8343.213744769642,"fresh":0,"added":0,"feed":0,"residual":7.02420948073268e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":9328.247751779454,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"F-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4297506400517,"peakGas":1002.6115619412158,"minGas":-1002.1572560385684,"peakFlow":1.9988638497320739,"preTap":0,"lowSeat":556.3161498172597,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-132.5702192585685,"minOut":3091.7332800904996,"peakBulk":0,"minBulk":0,"stallS":911.9999999989764,"minFillWindow":34.88592500158677,"highBowl":2.5374474994139917,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":985.7475857064577,"maxShot":0,"blockedOut":0,"attemptVolume":1159.7069667950598,"minFeed":499.6601731754067,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":1.0242729331366718e-8,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89820.29303319442,"local":0,"air":0.003924787981747499,"wall":173.9554563011365,"bowl":0,"tank":5.747585706443669,"leak":0,"drawn":1159.7069667950598,"transferred":979.9999999996561,"primeLeft":9254.485092555442,"fresh":0,"added":0,"feed":0,"residual":1.0008079698309302e-8,"seconds":28800,"activeSecs":1159.7069667950598,"deficit":0,"prime0":10234.485092541181,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"G-G","scheduled":6,"active":6,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":774.7146677971566,"peakGas":1126.9511077762145,"minGas":-1100.6856345837878,"peakFlow":1.9988475835848862,"preTap":0.00004665871162337253,"lowSeat":204.3306636347395,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-1665.3525415837876,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":779.3499999997698,"minFillWindow":null,"highBowl":30.001460825024733,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":30.001460825024733,"maxShot":0,"blockedOut":0,"attemptVolume":37.00576065864946,"minFeed":147.6746869928866,"firstIssue":"Collector capacity","firstTime":779.4499999997697,"stopReason":"Collector capacity","peakErr":2.140950527973473e-9,"peakGasErr":0,"firstDelivery":null,"firstFresh":null,"maxGap":150.01773806627295,"wetRelease":false,"stock":89962.99423933921,"local":30,"air":1.7099243939143054,"wall":5.294375439710223,"bowl":30.001460825024733,"tank":0,"leak":0,"drawn":37.00576065864946,"transferred":0,"primeLeft":10423.908575745794,"fresh":0,"added":0,"feed":37.00576065864968,"residual":2.1391315385699272e-9,"seconds":779.4499999997697,"activeSecs":37.00576065864946,"deficit":0,"prime0":10423.908575745794,"phase":"fill","reason":"Collector capacity","sentinel":true},{"probe":"reference","id":"G-P","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.999999999903,"peakGas":999.9999999998981,"minGas":-999.9999999998981,"peakFlow":1.9999999999998062,"preTap":0,"lowSeat":557.365719112677,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":2435.333093000102,"minOut":null,"peakBulk":0,"minBulk":0,"stallS":0,"minFillWindow":2435.333093000102,"highBowl":0.09825833462017623,"highReceiver":0,"events":0,"emptyS":0,"peakT":20,"swallowed":985.0340070075547,"maxShot":0,"blockedOut":0,"attemptVolume":1158.8674591482375,"minFeed":500.70974247082404,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":5.07261574966833e-8,"peakGasErr":0,"firstDelivery":0.15000000000000002,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89826.16654780804,"local":30,"air":0.00392149288756304,"wall":173.82953064838068,"bowl":0,"tank":0,"leak":0,"drawn":1158.8674591482375,"transferred":985.0340070075547,"primeLeft":9438.874568735982,"fresh":0,"added":0,"feed":1158.8674591487768,"residual":5.069159669801593e-8,"seconds":28800,"activeSecs":1158.8674591482375,"deficit":0,"prime0":10423.908575745794,"phase":"fill","reason":"No threshold crossed","sentinel":false},{"probe":"reference","id":"G-B","scheduled":192,"active":192,"missed":0,"restarts":0,"cutoffs":0,"unreleased":0,"lowestPeak":999.4297506400517,"peakGas":1002.6115619412158,"minGas":-1002.1572560385684,"peakFlow":1.9988638497320739,"preTap":0,"lowSeat":550.8700625377421,"idleSeat":564.666907000009,"peakSeat":564.666907000009,"minDrive":-132.5702192585685,"minOut":1202.9224761754995,"peakBulk":0,"minBulk":0,"stallS":911.9999999989764,"minFillWindow":34.88592500158677,"highBowl":2.5374474994139917,"highReceiver":10,"events":98,"emptyS":0,"peakT":20,"swallowed":985.7475857064577,"maxShot":0,"blockedOut":0,"attemptVolume":1159.7069667950598,"minFeed":494.2140858958892,"firstIssue":"","firstTime":null,"stopReason":"","peakErr":7.466951501555741e-9,"peakGasErr":0,"firstDelivery":212.35000000000076,"firstFresh":null,"maxGap":150.00000000000068,"wetRelease":false,"stock":89820.29303321165,"local":30,"air":0.003924787981747499,"wall":173.9554563011365,"bowl":0,"tank":5.747585706443669,"leak":0,"drawn":1159.7069667950598,"transferred":979.9999999996561,"primeLeft":10849.259040416338,"fresh":0,"added":0,"feed":1159.7069667955982,"residual":-7.2177499532699585e-9,"seconds":28800,"activeSecs":1159.7069667950598,"deficit":0,"prime0":11829.259040402078,"phase":"fill","reason":"No threshold crossed","sentinel":false}],PROBES={
+  "base": {
+    "id": "F-B",
+    "day": 1,
+    "seconds": 0,
+    "period": 150,
+    "duration": 5,
+    "step": 0.05,
+    "rest": 2,
+    "overnight": 60,
+    "drive": 3000,
+    "Rpump": 500,
+    "Rseat": 500,
+    "Rfilter": 500,
+    "loading": 1,
+    "Vgas": 100,
+    "onset": 500,
+    "release": 100,
+    "rate": 1,
+    "cut": 8,
+    "capture": 0.85,
+    "mixed": false,
+    "settle": 20,
+    "thermal": 0,
+    "bulkHeat": 0,
+    "rigid": false,
+    "gasPocket": 10000,
+    "bagSlope": 0,
+    "bulk0": 90000,
+    "level": 50,
+    "feedID": 4,
+    "fillBoost": 1000,
+    "stroke": "knf",
+    "lift": 13000,
+    "isolation": 0.25,
+    "local0": 30,
+    "leak": 4000,
+    "entry": 0,
+    "capacity": 30,
+    "ID": 4,
+    "boost": 4000,
+    "limit": 1,
+    "crack": 0,
+    "batch": 10,
+    "receiverGas": 0,
+    "reset": 2,
+    "extra": 0,
+    "preload": 0,
+    "trackPrime": true,
+    "trace": false,
+    "fault": "none",
+    "faultAt": 4,
+    "stop": true,
+    "topup": 0
+  },
+  "probes": {
+    "reference": {},
+    "transport limited": {
+      "mixed": true
+    },
+    "no capture": {
+      "capture": 0
+    },
+    "perfect fraction": {
+      "capture": 1
+    },
+    "narrow return": {
+      "ID": 2.1
+    },
+    "narrow feed": {
+      "feedID": 2.1
+    },
+    "high suction": {
+      "drive": 8000
+    },
+    "low drive": {
+      "drive": 1000
+    },
+    "weak return": {
+      "boost": 1500
+    },
+    "receiver gas 1 mL": {
+      "receiverGas": 1000
+    },
+    "receiver gas 0.5 mL": {
+      "receiverGas": 500
+    },
+    "storage stiffness": {
+      "rigid": true,
+      "bagSlope": 10
+    },
+    "stiff weak coupling": {
+      "rigid": true,
+      "bagSlope": 10,
+      "isolation": 0
+    },
+    "stiff strong coupling": {
+      "rigid": true,
+      "bagSlope": 10,
+      "isolation": 1
+    },
+    "pulse heat": {
+      "thermal": 2
+    },
+    "warm split": {
+      "bulkHeat": 10
+    },
+    "warm rigid": {
+      "bulkHeat": 10,
+      "rigid": true
+    },
+    "zero buffer drive": {
+      "fillBoost": 0,
+      "lift": 0
+    },
+    "5 unit shot": {
+      "stroke": "mcp"
+    },
+    "25 unit shot": {
+      "stroke": "lee"
+    },
+    "double buffer": {
+      "local0": 60
+    },
+    "lower seat head": {
+      "level": 10
+    },
+    "lower leakage bound": {
+      "leak": 3000
+    },
+    "high entry threshold": {
+      "entry": 600
+    },
+    "sparse": {
+      "period": 450
+    },
+    "long pulse": {
+      "duration": 10
+    },
+    "crowded": {
+      "duration": 5,
+      "period": 5.5,
+      "seconds": 90
+    },
+    "dry sensor failure": {
+      "fault": "sensor"
+    },
+    "gas loss": {
+      "fault": "gas-loss"
+    },
+    "loading": {
+      "fault": "load"
+    },
+    "isolation fault": {
+      "rigid": true,
+      "fault": "stuck"
+    },
+    "blocked": {
+      "fault": "block"
+    },
+    "missed batch": {
+      "fault": "miss"
+    },
+    "slow transfer": {
+      "limit": 0.025
+    },
+    "slow feed through": {
+      "fillBoost": 600,
+      "feedID": 2.1
+    },
+    "add receiver gas 2 mL": {
+      "receiverGas": 2000
+    },
+    "bag pressure retention": {
+      "bagSlope": 10
+    },
+    "stiff no loss": {
+      "rigid": true,
+      "capture": 1
+    },
+    "fast sequence": {
+      "period": 30
+    },
+    "slow sequence": {
+      "period": 300
+    },
+    "trigger high": {
+      "onset": 1050
+    },
+    "high residual": {
+      "release": 25
+    },
+    "longer line and crack": {
+      "extra": 0.5,
+      "crack": 500
+    }
+  }
+};
+(function app(){
+ const $=k=>document.getElementById(k),baseModel=model72(DATA)
+ const mapped=Object.fromEntries(DATA.cases.map(id=>{const db=structuredClone(DATA);Object.assign(db.legs[id[0]],LENGTHS[id]);return [id,model72(db)]}))
+ const M={base:baseModel.base,run:({routed=true,...o})=>(routed?mapped[o.id]:baseModel).run(o)}
+ const three=$('three'),send=msg=>three.contentWindow?.postMessage(msg,'*')
+ let frameReady=false,lastSent=-1,display3d=true
+ const initial=new URLSearchParams(location.search)
+ const modeName=()=>state.routed===false?'Study lengths':'3D lengths'
+ let A="F",B="B",state={},run,sec=0,anim=false,last=0,speed=10,zoom=false,matrix=DRAWN,compare={}
+ const labs={C:"Metered",D:"Raised bag",E:"Split tank",F:"Shared tank",G:"Thermal study"},ways={G:"Gravity",P:"Pump",B:"Batch"}
+ const cases={'Reference':{},'Stiff storage':{rigid:true,bagSlope:10},'Transport limited':{mixed:true},'Pressure rise · receiver':{receiverGas:1000},'High gas load':{fault:"load"},'No capture':{capture:0},'Blocked return':{fault:"block"},'Missed transfer':{fault:"miss"},'Sensor loss':{fault:"sensor"},'Crowded draws':{period:5.5},'G · warm, rigid':{bulkHeat:10,rigid:true}}
+ for(let k of Object.keys(cases))$('preset').add(new Option(k,k))
+ function group(key,choices,selected,cb){
+  $(key).innerHTML=''
+  for(let k in choices){let b=document.createElement('button');b.textContent=choices[k];b.dataset.value=k;b.className=k===selected?'on':'';b.setAttribute('aria-pressed',k===selected);b.onclick=()=>{cb(k);choice()};$(key).append(b)}
+ }
+ function choice(){
+  group('arch',{C:"C",D:"D",E:"E",F:"F",G:"G"},A,k=>A=k)
+  group('meth',ways,B,k=>B=k);redraw()
+ }
+ function redraw(){
+  let c={...M.base,...state}
+  let items=[['period','Spacing · s',5.5,450,.5],['drive','Gas drive · Pa',0,8000,100],['capture','Capture fraction',0,1,.05],['limit','Transfer cap · µL/s',.025,2,.025],['ID','Return bore · mm',[2.1,4]],['feedID','Feed bore · mm',[2.1,4]]]
+  if(B!=='G')items.push(['boost','Return lift · Pa',0,6000,100])
+  if(B==='B')items.push(['receiverGas','Receiver pocket · mL',[0,500,1000,2000,10000]])
+  if(A==='C')items.push(['stroke','Meter floor',['knf','lee','mcp']])
+  if('EG'.includes(A))items.push(['isolation','Pressure coupling',0,1,.05])
+  if(A==='G')items.push(['bulkHeat','Bulk offset · K',0,20,1])
+  $('tuning').innerHTML=items.map(([k,l,a,b,s])=>Array.isArray(a)?`<label for="${k}">${l}</label><select id="${k}">${a.map(v=>`<option value="${v}" ${v===c[k]?'selected':''}>${k=='receiverGas'?v?v/1000:'Fixed pressure':k=='stroke'?({knf:'KNF · 30 µL',lee:'Lee · 25 µL',mcp:'MCP · 5 µL'})[v]:v}</option>`).join('')}</select>`:`<label for="${k}">${l}<output id="${k}val">${c[k]}</output></label><input style="width:100%" id="${k}" type="range" min="${a}" max="${b}" step="${s}" value="${c[k]}">`).join('')
+  for(let [k] of items){
+   $(k).oninput=()=>{if($(k+'val'))$(k+'val').value=$(k).value}
+   $(k).onchange=()=>{state[k]=k=='stroke'?$(k).value:+$(k).value;refresh()}
+  }
+  refresh()
+ }
+ function refresh(){
+  stop();let id=A+'-'+B
+  run=M.run({...state,id,seconds:900,trace:true})
+  $('title').textContent=id+'   /   '+labs[A]+' · '+ways[B]
+  if(!zoom)$('zoom').textContent='First 15 s';sec=Math.min(run.r.seconds,3);$('time').max=run.r.seconds
+  $('status').textContent=`15 min replay · ${run.r.scheduled} requests reached. Changes recalculate from the initial state.`
+  let v=run.r
+  $('mode').value=state.routed===false?'study':'drawn'
+  const leg=DATA.legs[A],paper=B==='B'?leg.L1+leg.L2:leg.L,actual=Object.values(LENGTHS[id]).reduce((a,b)=>a+b,0)
+  const inv=l=>(Math.PI*(state.ID||4)**2*l/4).toFixed(2)
+  $('routeData').textContent='3D '+actual.toFixed(3)+' m · '+inv(actual)+' mL    /    Study '+paper.toFixed(3)+' m · '+inv(paper)+' mL'
+  $('tube').textContent=modeName()+' · filled line'
+  sendCase()
+  try{let url=new URL(location.href);url.searchParams.set('case',id);if(state.routed===false)url.searchParams.set('length','study');else url.searchParams.delete('length');history.replaceState(null,'',url)}catch{}
+  $('link3').href='index3d.html?case='+id
+  $('inventoryLegend').textContent=B==='B'?'Collector + receiver · µL':'Collector · µL'
+  $('summary').textContent='Replay total   /   '+(v.stopReason?'Stopped · '+v.stopReason:v.firstIssue?'First exception · '+v.firstIssue:'No stop or feed fault in this replay')+`   /   ${v.active} starts · ${v.transferred.toFixed(2)} µL to storage · ${v.fresh.toFixed(2)} µL after prime. `+(v.minDrive<0?'Inlet pressure margin fell below zero. ':'')+(v.swallowed<.0001?'No collected liquid. ':'')+(v.maxGap>300?'A gap exceeds five minutes. ':'')+(A=='G'?state.bulkHeat?'Imposed bulk temperature only.':'G is cold. ':'')+(state.receiverGas&&B!='B'?'Receiver is bypassed. ':'')+(state.fault=='miss'&&B!='B'?'No batch event here.':'')
+  $('params').textContent='Active inputs · '+Object.entries({...M.base,...state,id,seconds:900,trace:true}).map(([k,v])=>k+' '+v).join('  /  ')
+  $('caption').textContent=JSON.stringify(compare||{})!==JSON.stringify(state)?'Previous calculation. Apply settings to update all 15 cases.':modeName()+' · '+compareName+'. Select any row to replay the first 15 minutes.'
+  paint();renderTable()
+ }
+ function renderTable(){
+  $('matrix').innerHTML=matrix.map(s=>`<tr class="${s.id==A+'-'+B?'pick':''}"><td><button data-case="${s.id}">${s.id}</button></td><td>${s.active} / ${s.scheduled}</td><td>${s.deficit.toFixed(2)}</td><td>${s.highBowl.toFixed(2)}</td><td>${s.transferred.toFixed(2)}</td><td>${s.fresh.toFixed(2)}</td><td>${s.firstIssue||(!s.transferred?'No transfer':'—')}</td></tr>`).join('')
+  for(let b of $('matrix').querySelectorAll("button"))b.onclick=()=>{[A,B]=b.dataset.case.split('-');state={...compare};$('preset').value=compare?.title||'Reference';if(compare)$('preset').value=compareName;choice();window.scrollTo(0,0)}
+ }
+ function position(){
+  let a=run.trace,i=0,j=a.length-1;while(i<j){let p=(i+j)>>1;if(a[p].s>=sec)j=p;else i=p+1}
+  if(sec<a[0].s)return {...a[0],s:0,on:0,draw:0,arrival:0,drain:0,dose:0,tap:0,q:0,pHigh:0,pDrain:0,air:0,margin:a[0].margin-a[0].pDrain}
+  return a[i].s>sec&&i>0?a[i-1]:a[i]
+ }
+ const f=v=>Math.abs(v)<.005?'0':v.toFixed(2)
+ function paint(){
+  const row=position(),id=A+'-'+B
+  if(frameReady&&display3d&&(!anim||performance.now()-lastSent>55||sec>=run.r.seconds)){
+   lastSent=performance.now();const start=sec<=0,ok=!start&&!(run.r.stopReason&&sec>=run.r.seconds)
+   send({action:'motion',id,t:sec,draw:ok&&!!row.draw,gas:ok&&row.q>.001,in:ok&&row.drain>0,out:ok&&row.arrival>0,direct:ok&&row.arrival>0})
+  }
+  $('inventoryNow').textContent=(B==='B'?'Receiver '+f(row.tank)+' µL   /   ':'')+'Collector '+f(row.bowl)+' µL'
+  $('routePhase').textContent=run.r.stopReason&&sec>=run.r.seconds?'Stopped':row.arrival>0&&sec>0?'To storage':row.drain>0&&sec>0?'Filling receiver':row.margin<=0?'Inlet stalled':B==='B'&&row.phase==='reset'?'Isolated':'No return flow'
+  $('time').value=sec;$('clock').textContent=sec.toFixed(1)+' s'
+  $('phase').textContent=sec>=run.r.seconds&&run.r.stopReason?'Stop':row.draw?'Drawing':row.on?'Driver on':row.phase=='empty'?'Transferring':row.phase=='reset'?'Isolated':'Rest'
+  let svg=`<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3L0 6Z" fill="#0000FF"/></marker></defs>`
+  const line=(d,l)=>svg+=`<path class="${l?'lit':''}" d="${d}" fill="none" stroke="${l?'#0000ff':'#818286'}" stroke-width="1.6" marker-end="url(#arr)"/>`
+  const box=(x,y,title,value,on=true)=>svg+=`<rect x="${x}" y="${y}" width="202" height="58" fill="${on?'#eeeefe':'#fbfbfa'}" stroke="${on?'#0000ff':'#8f9091'}"/><text x="${x+12}" y="${y+22}" font-weight="bold" font-size="15">${title}</text><text x="${x+12}" y="${y+43}" font-size="15">${value}</text>`
+  let local='CEG'.includes(A),gas=row.q>.001
+  line('M204 56 H348',gas);line('M551 56 H696',gas);line('M798 27 V7 H103 V27',gas)
+  line('M798 85 V136',row.dose>0||row.air>0);line('M697 165 H552',row.drain>0||B!='B'&&row.arrival>0);line('M348 165 H205',row.arrival>0);line('M103 136 V85',row.draw||row.dose>0)
+  box(2,27,'Source · '+A,f(row.seat)+' Pa at seat',row.draw)
+  box(349,27,'In transit',f(row.air)+' µL',gas)
+  box(697,27,'Collector',f(row.bowl)+' µL held',row.bowl>.001)
+  box(697,136,'Liquid drain',f(row.margin)+' Pa margin',row.margin>0)
+  box(349,136,B==='B'?'Receiver · '+row.phase:B==='P'?'Assisted line':'Gravity line',B==='B'?f(row.tank)+' µL':f(row.transferred)+' µL passed',row.arrival>0||row.drain>0)
+  box(2,136,'Storage',f(row.stock/1000)+' mL',row.arrival>0)
+  svg+=`<text x="450" y="12" font-size="13" text-anchor="middle" style="paint-order:stroke;stroke:#fbfbfa;stroke-width:9px">Carrier flow · ${f(row.q)} mL/s</text><text x="450" y="114" font-size="14" text-anchor="middle">${local?'Local inventory '+f(row.local)+' µL':'Direct feed'}  /  ${f(row.pTank)} Pa storage  /  ${row.bulkC.toFixed(1)} °C</text>`
+  if(window.innerWidth<=650){
+   const small=(x,y,title,value)=>'<rect x="'+x+'" y="'+y+'" width="148" height="48" fill="#f1f1ff" stroke="#0000ff"/><text x="'+(x+7)+'" y="'+(y+18)+'" font-size="13" font-weight="bold">'+title+'</text><text x="'+(x+7)+'" y="'+(y+36)+'" font-size="12">'+value+'</text>'
+   svg=small(2,8,'Source '+A,f(row.seat)+' Pa at seat')+small(206,8,'Collector',f(row.bowl)+' µL held')+small(206,95,B=='B'?'Receiver · '+row.phase:ways[B],B=='B'?f(row.tank)+' µL':f(row.transferred)+' µL')+small(2,95,'Storage',f(row.stock/1000)+' mL')+'<text fill="blue" x="178" y="37" text-anchor="middle">⇄</text><text x="276" y="82">↓</text><text x="74" y="82">↑</text><text x="178" y="126" text-anchor="middle">←</text><text x="178" y="167" text-anchor="middle" font-size="12">Flow '+f(row.q)+' mL/s · Inlet '+f(row.margin)+' Pa · '+f(row.bulkC)+' °C</text>'
+   $('drawing').setAttribute('viewBox','0 0 356 178')
+  }else $('drawing').setAttribute('viewBox','0 0 900 205')
+  $('drawing').innerHTML=svg
+  $('meters').innerHTML=[['Draw · Pa',row.tap],['Drain · Pa',row.pDrain],['Drawn · µL',row.drawn],['To tank · µL',row.transferred],['Retained · µL',row.wall],['Prime · mL',row.primeLeft/1000]].map(([k,v])=>`<div><small>${k}</small><em>${f(v)}</em></div>`).join('')
+  plot()
+ }
+ function limit(){return Math.min(zoom?15:900,run.r.seconds)}
+ function plot(){
+  let c=$('graph'),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1
+  c.width=w*d;c.height=h*d;let g=c.getContext('2d');g.scale(d,d)
+  const left=52,right=w-46,top=14,bot=h-23,X=t=>left+(right-left)*t/limit()
+  let lo=0,hi=500,bMax=1
+  for(let p of run.trace){if(p.s>limit())break;lo=Math.min(lo,p.tap,p.margin);hi=Math.max(hi,p.tap,p.margin);bMax=Math.max(bMax,p.bowl+p.tank)}
+  const Y=v=>bot-(bot-top)*(v-lo)/(hi-lo),Z=v=>bot-(bot-top)*v/bMax
+  g.font='11px Arial';g.lineWidth=1
+  for(let y of new Set([lo,0,hi])){if(y==0&&lo<0&&Y(lo)-Y(0)<12)continue;g.strokeStyle='#cbcdd0';g.beginPath();g.moveTo(left,Y(y));g.lineTo(right,Y(y));g.stroke();g.fillStyle='#373842';g.textAlign='right';g.fillText(Math.round(y),left-6,Y(y)+4)}
+  g.textAlign='center'
+  for(let j=0;j<=5;j++)g.fillText((limit()*j/5).toFixed(limit()<6?1:0)+' s',X(limit()*j/5),h-5)
+  g.fillText(bMax.toFixed(2),right+23,top+4);g.fillText('0',right+15,bot)
+  for(let [k,col,ys] of [['bowl','#7c7e8c',Z],['margin','#16171a',Y],['tap','#0000ff',Y]]){
+   g.beginPath();g.strokeStyle=col;g.lineWidth=k=='bowl'?2:1.55;for(let p of run.trace){if(p.s>limit())break;g.lineTo(X(p.s),ys(k=='bowl'?p.bowl+p.tank:p[k]))}g.stroke()
+  }
+  if(sec<=limit()){g.fillStyle='#0000ff';g.fillRect(X(sec),top,1,bot-top)}
+ }
+ function stop(){anim=false;$('play').textContent='Run'}
+ function tick(t){if(!anim)return;sec=Math.min(run.r.seconds,sec+Math.min(.2,(t-last)/1000)*speed);last=t;paint();if(sec>=run.r.seconds)stop();else requestAnimationFrame(tick)}
+ $('play').onclick=()=>{if(anim)return stop();if(sec>=run.r.seconds)sec=0;anim=true;last=performance.now();$('play').textContent='Pause';requestAnimationFrame(tick)}
+ $('next').onclick=()=>{stop();const next=run.events.find(ev=>ev.start>sec+.1);sec=next?Math.min(next.start+2,run.r.seconds):2;paint()}
+ $('speed').onclick=()=>{speed=speed==1?10:speed==10?60:1;$('speed').textContent=speed+'×'}
+ $('time').oninput=()=>{stop();sec=+$('time').value;paint()}
+ $('zoom').onclick=()=>{zoom=!zoom;if(zoom&&sec>15)sec=3;$('zoom').textContent=zoom?'Full trace':'First 15 s';paint()}
+ $('graph').onclick=e=>{stop();sec=limit()*Math.max(0,Math.min(1,(e.offsetX-52)/($('graph').clientWidth-98)));paint()}
+ $('preset').onchange=()=>{let n=$('preset').value;state={...(state.routed===false?{routed:false}:{}),...cases[n]};if(n.startsWith('G ·'))A='G';if(state.receiverGas||state.fault=='miss')B='B';choice()}
+ let compareName='Reference'
+ $('compare').onclick=()=>{stop();$('compare').disabled=true;$('caption').textContent='Calculating…';setTimeout(()=>{compare={...state};compareName=$('preset').value;matrix=DATA.cases.map(id=>M.run({...compare,id}).r);renderTable();$('compare').disabled=false;$('caption').textContent='Eight-hour comparison · '+modeName()+' · '+compareName+' with current adjustments. Limits apply only where the part is present.'},10)}
+ $('reset').onclick=()=>{A='F';B='B';state={};matrix=DRAWN;compare={};compareName='Reference';speed=10;$('speed').textContent='10×';zoom=false;$('zoom').textContent='First 15 s';$('caption').textContent='Reference comparison · eight hours';$('preset').value='Reference';choice();sec=0;paint()}
+ $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({lineLengths:state.routed===false?DATA.legs[A]:LENGTHS[A+'-'+B],scenario:{routed:true,...M.base,...state,seconds:900,id:A+'-'+B,trace:true},result:run})],{type:'application/json'}));a.download='V72-'+A+'-'+B+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ const sendCase=()=>{if(frameReady)send({layout:A,method:B,liquid:state.ID||4,feed:state.feedID||4})}
+ const toggle=on=>{
+  display3d=on;$('viewport').hidden=!on;$('diagram').hidden=on
+  $('scene').classList.toggle('on',on);$('sketch').classList.toggle('on',!on)
+  $('scene').setAttribute('aria-pressed',String(on));$('sketch').setAttribute('aria-pressed',String(!on))
+  $('expand').hidden=!on;paint()
+ }
+ const expand=on=>{$('modelArea').classList.toggle('big',on);document.documentElement.style.overflow=on?'hidden':'';$('expand').textContent=on?'Close ×':'Expand';paint()}
+ $('scene').onclick=()=>toggle(true)
+ $('sketch').onclick=()=>{expand(false);toggle(false)}
+ $('expand').onclick=()=>expand(!$('modelArea').classList.contains('big'))
+ $('mode').onchange=()=>{
+  if($('mode').value==='study')state.routed=false;else delete state.routed
+  let clean=Object.keys(state).every(k=>k==='routed')
+  if(clean){compare={...state};compareName='Reference';matrix=state.routed===false?BATCH:DRAWN}
+  refresh()
+ }
+ window.addEventListener('message',e=>{
+  if(e.source!==three.contentWindow)return
+  if(e.data==='ready72'){frameReady=true;sendCase();paint()}
+  if(e.data==='exit3D')expand(false)
+ })
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)})
+ window.addEventListener('resize',paint)
+ let req=initial.get('case')
+ if(DATA.cases.includes(req))[A,B]=req.split('-')
+ else if(/^[C-G]$/.test(initial.get('layout')||''))A=initial.get('layout')
+ if(initial.get('length')==='study'){state={routed:false};compare={...state};matrix=BATCH}
+ three.src='index3d.html?case='+A+'-'+B
+ choice()
+ toggle(initial.get('view')!=='diagram')
+})()
+</script></body></html>

@@ -1,0 +1,11 @@
+ID,Stage,Dependent claim,Prerequisites,Acceptance evidence,Current status,Physical record
+A1,Interfaces,Physical fit and compatible materials,,Controlled drawings and complete purchased variants plus documented pressure and media limits on every joint,OPEN,
+A2,Protection,Safe failure and isolation,A1,Independent review of containment and pressure envelope plus verified de-energized isolation and deliberate reset under each fault,OPEN,
+A3,Dry instrumentation,Acceptable range and pressure burden,A1,Traceable calibration and independent simultaneous reference plus measured instrument pressure loss and pulse response,OPEN,
+A4,Dry gas,Installed pulse response,A2 A3,Independent inlet and outlet pressure and flow traces at held-out points inside predeclared bounds including rests and start-up,OPEN,
+A5,Cold liquid,Stable feed and leakage,A1 A2,Paired supply extremes and blank-corrected transfer measurements and overnight rest across orientation and temperature,OPEN,
+A6,Collection,Recovery and retention,A2 A3 A5,Inventory closure including prime and blanks plus measured wet loss and carryover versus loading and time to drain,OPEN,
+A7,Process review,Permission to progress to heated process evaluation,A1 A2 A4 A5 A6,Qualified materials and occupational exposure and electrical and thermal and fire review for actual lot and intended enclosure,OPEN,
+A8,Integration,Cycle envelope,A7,Measured onset and release plus synchronized pressure and mass and temperature under normal and fault trials with held-out verification,OPEN,
+A9,Day,Uninterrupted eight hours and detectable return,A8,Full continuous record with no unplanned stops and positive corrected return beyond error and measured breathing over short visits,OPEN,
+A10,Endurance,Multi-day capability,A9,Continuous inventories including overnight conditions and logged top-offs and 7 30 and 90 day checkpoints without routine daily maintenance,OPEN,

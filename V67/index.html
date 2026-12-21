@@ -8,7 +8,7 @@
 .vmnav .brand{color:#0000ff;font:bold 13px Arial,sans-serif;letter-spacing:.025em}.vmnav a{color:#262628;text-decoration:none;white-space:nowrap}.vmnav>div{display:flex;gap:10px 23px;flex-wrap:wrap}.vmnav a:hover,.vmnav a[aria-current]{color:#0000ff;text-decoration:underline;text-underline-offset:5px}.vmnav a:focus-visible{outline:2px solid #0000ff}
 @media(max-width:650px){.vmnav>div{gap:11px 16px}.vmnav{font-size:13px;padding-bottom:5px}}
 @media print{.vmnav,.noprint{display:none!important}}
-</style><style>.vmnav{max-width:1320px;margin:20px auto 0;padding:12px 4vw 0} @media(max-width:560px){header{height:auto;flex-wrap:wrap;padding-top:20px;padding-bottom:14px;gap:7px}header b{font-size:17px}header .tag{font-size:11px}}</style><div class="vmnav"><a class="brand" href="../index.html">VAPE MACHINE　/　V70</a><div><a href="../index.html">Reservoirs</a><a href="../V68/Review.html">Full study</a><a href="../V68/records.html">Data & sources</a><a aria-current="page" href="../V67/index.html">3D workbench</a><a href="../gallery.html">V60 replay</a></div></div><header><b>3D workbench <span>/ 70</span></b><span class=tag>Design study · unqualified</span><button id=reset>Reset</button></header>
+</style><style>.vmnav{max-width:1320px;margin:20px auto 0;padding:12px 4vw 0} @media(max-width:560px){header{height:auto;flex-wrap:wrap;padding-top:20px;padding-bottom:14px;gap:7px}header b{font-size:17px}header .tag{font-size:11px}}</style><div class="vmnav"><a class="brand" href="../index.html">VAPE MACHINE　/　V70</a><div><a href="../reservoirs.html">Reservoirs</a><a href="../index.html">V72 3D</a><a href="../V68/Review.html">Full study</a><a href="../V68/records.html">Data & sources</a><a aria-current="page" href="../V67/index.html">3D workbench</a><a href="../gallery.html">V60 replay</a></div></div><header><b>3D workbench <span>/ 70</span></b><span class=tag>Design study · unqualified</span><button id=reset>Reset</button></header>
 <nav id=tabs></nav><main>
 <style>
 [hidden]{display:none!important}section[data-n=Assembly]{grid-template-columns:minmax(0,1.93fr) minmax(300px,1fr);gap:2.7%;margin-top:18px}
@@ -48,7 +48,7 @@
 <div id=areaCtl><label class="slider">Area relative to E<output id="footValue"></output><input id="foot" type="range" min="1" max="5" step="0.25" value="4"></label></div><div id=localCtl><label class="slider">Local level change<output id="deltaLValue"></output><input id="deltaL" type="range" min="-30" max="30" step="1" value="0"></label><label class="slider">Pressure transmitted<output id="passValue"></output><input id="pass" type="range" min="0" max="100" step="5" value="25"></label></div>
 <div class=reading><h2>Static pressure change at seat</h2><div id=bias3d></div><div id=biasInfo></div></div>
 <div id=hotCtl><h2>Separate thermal sensitivity</h2><label>Sample temperature<select id=temperature><option value=20>20 °C</option><option value=25>25 °C</option><option value=30 selected>30 °C</option><option value=35>35 °C</option><option value=40>40 °C</option></select></label><label class="slider">Resistance warmed<output id="shareValue"></output><input id="share" type="range" min="0" max="100" step="5" value="25"></label><label class="slider">Rigid vessel fill<output id="fullValue"></output><input id="full" type="range" min="25" max="90" step="5" value="50"></label><p id=thermalNote></p></div>
-<p>PG and glycerol reference only. Relative levels are illustrative. Gas and flow effects are excluded from the static result.</p><a id="compare" href="../index.html">Compare in the V68 study ↗</a>
+<p>PG and glycerol reference only. Relative levels are illustrative. Gas and flow effects are excluded from the static result.</p><a id="compare" href="../reservoirs.html">Compare in the V68 study ↗</a>
 <hr><small>V67 component checks remain independent. No assembly is qualified.</small></div><div id="oldParts" hidden>
 <label>Gas driver<select id=order><option value=last>After collector</option><option value=first>Before collector</option></select></label>
 <label>Routing<select id=routing><option value="old">Original</option><option value="trial">Bend trial</option></select></label><label>Housing<select id=filter><option>45G</option><option>33G</option></select></label>
@@ -402,7 +402,7 @@ function tune(){
  const f=p.fill/100
  $('thermalNote').textContent=(p.warm*(1-warm.mu/cold.mu)).toFixed(1)+'% lower tube friction at fixed flow. Separate rigid tank limit, +'+Math.max(0,100*((1-f)*(273.15+p.temp)/293.15/(1-f*cold.rho/warm.rho)-1)).toFixed(2)+'% absolute gas pressure.'
  let q=new URLSearchParams({layout,...p})
- $('compare').href='../index.html?'+q
+ $('compare').href='../reservoirs.html?'+q
  $('scene').contentWindow?.postMessage({layout,area:p.area,head:p.head,local:p.local},'*')
  return true
 }

@@ -1,0 +1,198 @@
+{
+  "base": {
+    "id": "F-B",
+    "day": 1,
+    "seconds": 0,
+    "period": 150,
+    "duration": 5,
+    "step": 0.05,
+    "rest": 2,
+    "overnight": 60,
+    "drive": 3000,
+    "Rpump": 500,
+    "Rseat": 500,
+    "Rfilter": 500,
+    "loading": 1,
+    "Vgas": 100,
+    "onset": 500,
+    "release": 100,
+    "rate": 1,
+    "cut": 8,
+    "capture": 0.85,
+    "mixed": false,
+    "settle": 20,
+    "thermal": 0,
+    "bulkHeat": 0,
+    "rigid": false,
+    "gasPocket": 10000,
+    "bagSlope": 0,
+    "bulk0": 90000,
+    "level": 50,
+    "feedID": 4,
+    "fillBoost": 1000,
+    "stroke": "knf",
+    "lift": 13000,
+    "isolation": 0.25,
+    "local0": 30,
+    "leak": 4000,
+    "entry": 0,
+    "capacity": 30,
+    "ID": 4,
+    "boost": 4000,
+    "limit": 1,
+    "crack": 0,
+    "batch": 10,
+    "receiverGas": 0,
+    "reset": 2,
+    "extra": 0,
+    "preload": 0,
+    "trackPrime": true,
+    "trace": false,
+    "fault": "none",
+    "faultAt": 4,
+    "stop": true,
+    "topup": 0
+  },
+  "probes": {
+    "reference": {},
+    "transport limited": {
+      "mixed": true
+    },
+    "no capture": {
+      "capture": 0
+    },
+    "perfect fraction": {
+      "capture": 1
+    },
+    "narrow return": {
+      "ID": 2.1
+    },
+    "narrow feed": {
+      "feedID": 2.1
+    },
+    "high suction": {
+      "drive": 8000
+    },
+    "low drive": {
+      "drive": 1000
+    },
+    "weak return": {
+      "boost": 1500
+    },
+    "receiver gas 1 mL": {
+      "receiverGas": 1000
+    },
+    "receiver gas 0.5 mL": {
+      "receiverGas": 500
+    },
+    "storage stiffness": {
+      "rigid": true,
+      "bagSlope": 10
+    },
+    "stiff weak coupling": {
+      "rigid": true,
+      "bagSlope": 10,
+      "isolation": 0
+    },
+    "stiff strong coupling": {
+      "rigid": true,
+      "bagSlope": 10,
+      "isolation": 1
+    },
+    "pulse heat": {
+      "thermal": 2
+    },
+    "warm split": {
+      "bulkHeat": 10
+    },
+    "warm rigid": {
+      "bulkHeat": 10,
+      "rigid": true
+    },
+    "zero buffer drive": {
+      "fillBoost": 0,
+      "lift": 0
+    },
+    "5 unit shot": {
+      "stroke": "mcp"
+    },
+    "25 unit shot": {
+      "stroke": "lee"
+    },
+    "double buffer": {
+      "local0": 60
+    },
+    "lower seat head": {
+      "level": 10
+    },
+    "lower leakage bound": {
+      "leak": 3000
+    },
+    "high entry threshold": {
+      "entry": 600
+    },
+    "sparse": {
+      "period": 450
+    },
+    "long pulse": {
+      "duration": 10
+    },
+    "crowded": {
+      "duration": 5,
+      "period": 5.5,
+      "seconds": 90
+    },
+    "dry sensor failure": {
+      "fault": "sensor"
+    },
+    "gas loss": {
+      "fault": "gas-loss"
+    },
+    "loading": {
+      "fault": "load"
+    },
+    "isolation fault": {
+      "rigid": true,
+      "fault": "stuck"
+    },
+    "blocked": {
+      "fault": "block"
+    },
+    "missed batch": {
+      "fault": "miss"
+    },
+    "slow transfer": {
+      "limit": 0.025
+    },
+    "slow feed through": {
+      "fillBoost": 600,
+      "feedID": 2.1
+    },
+    "add receiver gas 2 mL": {
+      "receiverGas": 2000
+    },
+    "bag pressure retention": {
+      "bagSlope": 10
+    },
+    "stiff no loss": {
+      "rigid": true,
+      "capture": 1
+    },
+    "fast sequence": {
+      "period": 30
+    },
+    "slow sequence": {
+      "period": 300
+    },
+    "trigger high": {
+      "onset": 1050
+    },
+    "high residual": {
+      "release": 25
+    },
+    "longer line and crack": {
+      "extra": 0.5,
+      "crack": 500
+    }
+  }
+}
